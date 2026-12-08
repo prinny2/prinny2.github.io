@@ -141,7 +141,7 @@ footer p { color: var(--lilac); max-width: 38em; }
       <li>Fluent English</li>
     </ul>
     <ul class="toc">
-      <li><a href="#resonanza"><b>ResonAnza</b><span>A curated base of Brazil's public well data, used first for water</span></a></li>
+      <li><a href="#resonanza"><b>ResonAnza</b><span>Groundwater intelligence from old oil-exploration records</span></a></li>
       <li><a href="#questions"><b>Question engine</b><span>LLM output that must quote its legal source</span></a></li>
       <li><a href="#decibel"><b>Decibel</b><span>Real-time audio leveling in C on macOS</span></a></li>
     </ul>
@@ -164,45 +164,46 @@ footer p { color: var(--lilac); max-width: 38em; }
 <article id="resonanza">
   <div class="wrap">
     <p class="kicker">Case study 1 · Data platform</p>
-    <h2>ResonAnza: a curated base of Brazil's public well data, used first for water</h2>
+    <h2>ResonAnza: groundwater intelligence from old oil-exploration records</h2>
     <p class="meta">Founder and sole engineer · May 2026 to now</p>
     <ul class="facts">
-      <li><b>31,348</b><span>oil and gas wells from the regulator, cleaned and merged</span></li>
-      <li><b>~69k</b><span>public well-log and report files (~260 GB), inventoried by basin</span></li>
-      <li><b>1,280</b><span>abandoned or injection wells flagged within 1 km of fresh water</span></li>
-      <li><b>637</b><span>pytest tests in CI</span></li>
+      <li><b>~52,000</b><span>public ANP well documents read by OCR</span></li>
+      <li><b>156,000</b><span>public water wells</span></li>
+      <li><b>451</b><span>legacy oil-well records behind the Açu aquifer map</span></li>
+      <li><b>24 m</b><span>median error on the aquifer top in a blind test</span></li>
     </ul>
     <h3>Problem</h3>
-    <p>Brazil publishes decades of well data, but it is scattered across scanned PDF reports, AGP sheets and LAS logs from the oil regulator (ANP), plus a separate national groundwater registry (SIAGAS). Oil wells and water wells live in different registries, so nobody checks one against the other. The data exists. It just isn't usable.</p>
+    <p>Brazil has published decades of oil-exploration records from its regulator (ANP): scanned well reports, sheets and logs. They were collected to find oil, but they also describe the rock and the water above it. Water wells sit in a separate national registry (SIAGAS), so near onshore oil fields nobody reads one against the other. The data exists. It just isn't usable.</p>
     <h3>Architecture</h3>
     <ol class="flow" aria-label="ResonAnza pipeline">
-      <li><b>Sources</b>ANP well registry, REATE log archive, SIAGAS water wells, IBGE census</li>
-      <li><b>Ingest</b>Claude reads scanned reports into schema-checked records; own parsers for AGP, LAS and DLIS; Apple Vision OCR</li>
-      <li><b>Quality</b>Horner temperature correction with rules, evidence labels, known traps in the source kept out</li>
-      <li><b>Model</b>Gaussian-process maps with per-source noise and stated uncertainty; blind tests</li>
-      <li><b>Use</b>Water-risk screening, cacimba water-quality protocol, API, CLI and native map app</li>
+      <li><b>Sources</b>ANP public well documents and log archive, SIAGAS water wells</li>
+      <li><b>Ingest</b>OCR on ~52,000 public well documents into structured records</li>
+      <li><b>Quality</b>Every value keeps its source and is labeled measured or modeled; known traps in the public data become rules</li>
+      <li><b>Model</b>Kriging and Gaussian processes on a 1-km grid, with prediction intervals and blind tests by 15-km spatial block</li>
+      <li><b>Use</b>Aquifer maps with their uncertainty, and the best places to measure next</li>
     </ol>
-    <p class="caption">A scheduled machine runs this loop every 30 minutes, saves the state of each step and resumes where it stopped.</p>
+    <p class="caption">Orquestra is the machine: a Swift app on macOS and Python jobs scheduled with launchd that download, read, retest and rebuild on their own.</p>
     <h3>How I kept it honest</h3>
     <ul>
-      <li>I found traps in the public data, like a field named "gradient" that is not a gradient and temperatures that were never measured, and turned each one into a pipeline rule.</li>
-      <li>The first plan was electricity from hot wells. Measured gradients came back at 24 to 29 °C/km onshore, below what power generation needs, so I dropped it.</li>
-      <li>Blind tests against 828 public water wells around Belém showed that salt is rarely the problem there, while pH follows depth. I moved the water thesis to quality instead of defending the first idea.</li>
-      <li>A skeptical multi-agent review of 27 analyses kept only the 3 that held up.</li>
+      <li>The blind test hides whole 15-km blocks, so nearby wells cannot leak into the score.</li>
+      <li>Base and thickness of the aquifer still differ by about 84 m from published studies, so they are labeled preliminary.</li>
+      <li>An older geothermal conclusion rested on 5 to 12 wells. With 2,910 wells the gradients come out at about 26–29 °C/km (assuming INMET surface temperatures), and I corrected it.</li>
+      <li>Salinity from well logs does not yet beat a baseline that uses depth alone, so I paused it.</li>
     </ul>
     <h3>Results</h3>
     <ul>
-      <li>A water-risk screen crossing 24,059 onshore oil wells with 138,990 water wells: 1,012 abandoned and 268 injection or disposal wells sit within 1 km of a fresh-water well, in 20 basins. It says where to measure first; proximity is not proof of contamination.</li>
-      <li>A heat-recovery model showing two Potiguar fields too shallow (34–37 °C against a 48.8 °C floor), with one deeper zone worth a look.</li>
-      <li>Submitted to BNDES Garagem 2026, the startup program of Brazil's national development bank.</li>
+      <li>A map of the Açu aquifer from 451 legacy oil-well records on a 1-km grid: 24 m median error on the aquifer top in the blind test, and the 90% prediction interval covered 89% of the hidden wells.</li>
+      <li>About 7,600 oil wells reach deeper than the aquifer; casing and cement are documented for 63 of them. That is a documentation gap, not evidence of failure.</li>
+      <li>Geothermal gradients from 2,910 wells, at about 26–29 °C/km.</li>
     </ul>
-    <p class="status"><b>Where it stands:</b> a registered company at the study stage. The base and the screening run in production since November 2026. No paying customer yet; the screening is open for pilots.</p>
+    <figure style="margin:28px 0 0"><img src="acu-infographic.jpg" alt="Map of the Açu aquifer in the onshore Potiguar Basin from 451 oil-well records on a 1-km grid: depth to the aquifer top, the 90% prediction interval, and the best places to measure next." width="1080" height="1350" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;border-radius:12px"></figure>
+    <p class="status"><b>Where it stands:</b> early stage. The results above are preliminary and published with their uncertainty.</p>
     <ul class="evidence">
       <li><a href="https://resonanza.com.br">resonanza.com.br</a></li>
       <li><a href="https://github.com/prinny2/resonanza-architecture">Architecture docs and the Horner module with tests (MIT)</a></li>
       <li>Product code is private; I'll walk through it in an interview.</li>
     </ul>
-    <p class="stack"><b>Stack:</b> Python, pandas, NumPy, Gaussian processes, FastAPI, SQLAlchemy, Postgres, SQLite, Typer, React 19, Swift, SwiftUI, MapKit, Apple Vision, launchd, AWS Lightsail, Cloud Run, Docker, Caddy, GitHub Actions, Claude API.</p>
+    <p class="stack"><b>Stack:</b> Python, Swift/macOS, local LLM (Ollama), OCR, geostatistics (kriging, Gaussian processes), launchd automation.</p>
   </div>
 </article>
 

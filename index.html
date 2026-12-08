@@ -110,22 +110,11 @@ h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24p
 .rz .tag, .rz .grid p, .rz .story p { color: #cde3da; }
 .rz .links a { color: var(--mint); }
 .rz .status { background: var(--forest2); }
-.chart { background: var(--forest2); border-radius: 14px; padding: 20px 20px 14px; margin-bottom: 52px; }
-.chart h3 { font-size: 1.2rem; letter-spacing: 0; }
-.chart .read { color: var(--mango); font-size: 1rem; min-height: 1.6em; margin: 2px 0 8px; }
-.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
-.chart text { fill: var(--pale); font: 500 11px "Hanken Grotesk", sans-serif; }
-.chart small { display: block; color: var(--pale); margin-top: 6px; font-size: .88rem; }
 .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; margin: 0 0 40px; align-items: center; }
+.rz .facts { margin: 0 0 26px; } .rz .facts b { color: var(--mint); } .rz .facts span { color: #cde3da; }
+.rz .info { margin: 0; max-width: 520px; justify-self: center; } .rz .info img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.rz .note { background: var(--forest2); border-radius: 14px; padding: 22px 22px 22px 8px; } .rz .note ul { margin: 0; color: #cde3da; } .rz .note li + li { margin-top: 10px; }
 .story h3 { font-size: 1.8rem; color: #fff; margin-bottom: 10px; line-height: 1.15; }
-.gauge { background: var(--forest2); border-radius: 14px; padding: 22px; }
-.gauge .track { position: relative; height: 34px; border-radius: 8px; background: rgba(255,255,255,.08); margin: 34px 0 34px; }
-.gauge .meas { position: absolute; top: 0; bottom: 0; left: 40%; width: 25%; background: var(--mint); border-radius: 8px; }
-.gauge .need { position: absolute; top: -8px; bottom: -8px; left: 75%; width: 3px; background: var(--mango); }
-.gauge .lab { position: absolute; font-size: .88rem; white-space: nowrap; }
-.gauge .l1 { top: -25px; left: 40%; color: var(--mint); }
-.gauge .l2 { bottom: -28px; left: 75%; transform: translateX(-50%); color: var(--mango); }
-.gauge p { margin: 0; color: var(--pale); font-size: .94rem; }
 
 .more h2 { font-size: clamp(2rem, 4.4vw, 2.9rem); margin-bottom: 30px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -193,7 +182,7 @@ h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24p
           <div><b>Vinícius Freire</b><span>AI engineer from Belém, Brazil</span></div>
         </div>
         <h1>I build whole products on my own.</h1>
-        <p class="lede">From the database to the checkout page. This year I shipped an AI sales tool for clinics and a data platform that looks for energy in old oil well records.</p>
+        <p class="lede">From the database to the checkout page. This year I shipped an AI sales tool for clinics and a data platform that reads old oil-well records to map groundwater.</p>
         <p class="trip">I'm looking for a contract role in AI and Python, remote from Brazil (UTC−3), in fluent English. The <a href="case-studies.html">case studies</a> show how I work.</p>
         <div class="cta">
           <a class="btn primary" href="https://wa.me/5591992875776"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>WhatsApp me</a>
@@ -203,7 +192,7 @@ h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24p
         <ul class="facts">
           <li><b>3</b><span>products built in 2026</span></li>
           <li><b>1,000+</b><span>automated tests</span></li>
-          <li><b>31,244</b><span>wells in the dataset</span></li>
+          <li><b>~52,000</b><span>public well documents read by OCR</span></li>
         </ul>
       </div>
       <figure class="demo" aria-label="Interactive LeadBellus demo">
@@ -258,36 +247,35 @@ h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24p
     <div class="split">
       <div>
         <h2>ResonAnza</h2>
-        <p class="tag">Brazil's oil regulator publishes records for 31,244 wells. They were collected to find oil. ResonAnza reads them again to find energy, mainly heat.</p>
+        <p class="tag">Decades of public oil-exploration records, read again to find groundwater near Brazil's onshore oil fields. Orquestra is the machine that does the reading.</p>
+        <ul class="facts">
+          <li><b>~52,000</b><span>public ANP well documents read by OCR</span></li>
+          <li><b>156,000</b><span>public water wells</span></li>
+          <li><b>24 m</b><span>median error on the aquifer top, blind test</span></li>
+        </ul>
         <div class="links"><a href="https://resonanza.com.br">Visit the site</a><a href="case-studies.html#resonanza">Read the case study</a></div>
       </div>
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>resonanza.com.br</span></div>
-        <img src="rz.jpg" alt="ResonAnza website" width="1200" height="720" loading="lazy">
-      </div>
-    </div>
-    <div class="chart">
-      <h3>Water produced by three Potiguar fields, m³ per day</h3>
-      <p class="read" id="read">Move over the chart to read a month.</p>
-      <svg id="plot" viewBox="0 0 880 250" role="img" aria-label="Water produced per day from January 2025 to August 2026, around 100 to 115 thousand cubic meters, with a gap at March 2026."></svg>
-      <small>Regulator data. March 2026 was never published, so it stays a gap instead of a fake zero.</small>
+      <figure class="info"><img src="acu-infographic.jpg" alt="Map of the Açu aquifer in the onshore Potiguar Basin from 451 oil-well records on a 1-km grid: depth to the aquifer top, the 90% prediction interval, and the best places to measure next." width="1080" height="1350" loading="lazy"></figure>
     </div>
     <div class="story">
       <div>
-        <h3>The data killed my first plan, so I changed the plan.</h3>
-        <p>I started out to generate electricity from hot wells. Real well logs came back at 24 to 29 °C/km onshore, below the roughly 30 the turbines need. I dropped it. The focus now is direct heat from the water these fields already produce.</p>
+        <h3>A map, a blind test, and what is still preliminary.</h3>
+        <p>451 legacy oil-well records became a map of the Açu aquifer on a 1-km grid. I tested it blind, hiding whole 15-km blocks: 24 m median error on the aquifer top, and the 90% prediction interval covered 89% of the hidden wells. Base and thickness still sit about 84 m from published studies, so they stay labeled preliminary.</p>
       </div>
-      <div class="gauge">
-        <div class="track"><span class="lab l1">Measured: 24 to 29 °C/km</span><div class="meas"></div><div class="need"></div><span class="lab l2">Needed: about 30</span></div>
-        <p>Every number in ResonAnza is labeled measured or modeled, and keeps its source.</p>
+      <div class="note">
+        <ul>
+          <li>About 7,600 oil wells reach deeper than the aquifer; casing and cement are documented for 63. That is a documentation gap, not evidence of failure.</li>
+          <li>Geothermal gradients from 2,910 wells come out at about 26–29 °C/km (assuming INMET surface temperatures), correcting an older conclusion drawn from 5 to 12 wells.</li>
+          <li>Salinity from well logs does not yet beat a depth-only baseline, so it is paused.</li>
+        </ul>
       </div>
     </div>
     <div class="grid">
-      <div><h3>Extraction pipeline</h3><p>Python that reads scanned well reports with Claude, corrects bottom-hole temperatures with the Horner method and calibrates per basin.</p></div>
-      <div><h3>Service and field app</h3><p>FastAPI, a Typer CLI and a React 19 dashboard on Cloud Run with Postgres, plus a phone form for community water agents on AWS Lightsail, with Docker Compose and Caddy.</p></div>
-      <div><h3>Tests</h3><p>637 pytest tests, with ruff and coverage in CI.</p></div>
+      <div><h3>Orquestra, the machine</h3><p>A Swift app on macOS and Python jobs scheduled with launchd that download the public records, OCR them, rerun the blind tests and rebuild the maps.</p></div>
+      <div><h3>Models</h3><p>Geostatistics with kriging and Gaussian processes, a prediction interval for every cell, and blind tests by spatial block so nearby wells cannot leak into the score.</p></div>
+      <div><h3>Stack</h3><p>Python, Swift/macOS, local LLM (Ollama), OCR, geostatistics (kriging, Gaussian processes), launchd automation.</p></div>
     </div>
-    <p class="status"><b>Where it stands:</b> a registered company in Brazil at the study stage, with no paying customer or pilot yet. Submitted to BNDES Garagem 2026, the national development bank's startup program.</p>
+    <p class="status"><b>Where it stands:</b> early stage. Every number keeps its source and is labeled measured or modeled, and preliminary results are published as preliminary.</p>
   </div>
 </section>
 
@@ -388,34 +376,6 @@ h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24p
   lang.addEventListener('click', function () { L = L === 'en' ? 'pt' : 'en'; lang.textContent = L === 'en' ? 'See the Portuguese' : 'See the English'; clearTimeout(timer); chat.textContent = ''; bub('in', S[s].m[L]); reply(); });
   play();
 
-  var D = [["2025-01",103566],["2025-02",107263],["2025-03",109786],["2025-04",111219],["2025-05",112536],["2025-06",114959],["2025-07",114294],["2025-08",112218],["2025-09",107803],["2025-10",101855],["2025-11",103175],["2025-12",104040],["2026-01",104155],["2026-02",103550],["2026-03",null],["2026-04",101201],["2026-05",104970],["2026-06",108170],["2026-07",106027],["2026-08",107237]];
-  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var svg = document.getElementById('plot'), read = document.getElementById('read'), ns = 'http://www.w3.org/2000/svg';
-  var W = 880, x0 = 40, x1 = 872, y0 = 12, y1 = 222, lo = 90000, hi = 120000;
-  function X(i) { return x0 + (x1 - x0) * i / (D.length - 1); }
-  function Y(v) { return y1 - (y1 - y0) * (v - lo) / (hi - lo); }
-  function el(n, a, tx) { var e = document.createElementNS(ns, n); for (var k in a) e.setAttribute(k, a[k]); if (tx) e.textContent = tx; svg.appendChild(e); return e; }
-  [90000, 100000, 110000, 120000].forEach(function (v) { el('line', { x1: x0, x2: x1, y1: Y(v), y2: Y(v), stroke: 'rgba(255,255,255,.12)' }); el('text', { x: 0, y: Y(v) + 4 }, (v / 1000) + 'k'); });
-  [[0, 'Jan 2025'], [12, 'Jan 2026'], [19, 'Aug 2026']].forEach(function (p, j) { el('text', { x: X(p[0]), y: 244, 'text-anchor': j === 2 ? 'end' : 'start' }, p[1]); });
-  function seg(a, b) {
-    var p = 'M' + X(a) + ' ' + y1, l = '';
-    for (var i = a; i <= b; i++) { p += ' L' + X(i) + ' ' + Y(D[i][1]); l += (i === a ? 'M' : ' L') + X(i) + ' ' + Y(D[i][1]); }
-    el('path', { d: p + ' L' + X(b) + ' ' + y1 + ' Z', fill: 'rgba(79,224,173,.2)' });
-    el('path', { d: l, fill: 'none', stroke: '#4fe0ad', 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
-  }
-  seg(0, 13); seg(15, 19);
-  el('line', { x1: X(14), x2: X(14), y1: y0, y2: y1, stroke: '#ffb627', 'stroke-dasharray': '4 4' });
-  var dot = el('circle', { r: 5, fill: '#ffb627', opacity: 0 });
-  function pick(cx) {
-    var r = svg.getBoundingClientRect(), i = Math.round(((cx - r.left) / r.width * W - x0) / (x1 - x0) * (D.length - 1));
-    i = Math.max(0, Math.min(D.length - 1, i));
-    var d = D[i], name = M[+d[0].slice(5, 7) - 1] + ' ' + d[0].slice(0, 4);
-    if (d[1] === null) { read.textContent = name + ': not published'; dot.setAttribute('opacity', 0); return; }
-    read.textContent = name + ': ' + d[1].toLocaleString('en-US') + ' m³ per day';
-    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(d[1])); dot.setAttribute('opacity', 1);
-  }
-  svg.addEventListener('pointermove', function (e) { pick(e.clientX); });
-  svg.addEventListener('pointerdown', function (e) { pick(e.clientX); });
 })();
 </script>
 </body>
