@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Intelligence: estudo de caso · Vinícius Freire</title>
+<meta name="description" content="Biblioteca em Python que decide se um contato de vendas deve ser aceito, revisado ou descartado, e explica o motivo de cada decisão.">
+<link rel="canonical" href="https://prinny2.github.io/projetos/lead-intelligence/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vinícius Freire">
+<meta property="og:title" content="Lead Intelligence: estudo de caso · Vinícius Freire">
+<meta property="og:description" content="Biblioteca em Python que decide se um contato de vendas deve ser aceito, revisado ou descartado, e explica o motivo de cada decisão.">
+<meta property="og:url" content="https://prinny2.github.io/projetos/lead-intelligence/">
+<meta property="og:image" content="https://prinny2.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://prinny2.github.io/#negocio","name":"Vinícius Freire, desenvolvimento de software","url":"https://prinny2.github.io/","image":"https://prinny2.github.io/assets/img/og.jpg","telephone":"+5591992875776","email":"vpaes.freire02@gmail.com","areaServed":[{"@type":"City","name":"Belém"},{"@type":"Country","name":"Brasil"}],"address":{"@type":"PostalAddress","addressLocality":"Belém","addressRegion":"PA","addressCountry":"BR"},"founder":{"@type":"Person","name":"Vinícius Freire","jobTitle":"Desenvolvedor independente de software e soluções tecnológicas","sameAs":["https://github.com/prinny2","https://www.linkedin.com/in/viniciuspaesfreire/","https://resonanza.com.br"]},"priceRange":"R$ 490 a R$ 2.500 ou mais"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://prinny2.github.io/"},{"@type":"ListItem","position":2,"name":"Projetos","item":"https://prinny2.github.io/projetos/"},{"@type":"ListItem","position":3,"name":"Lead Intelligence","item":"https://prinny2.github.io/projetos/lead-intelligence/"}]}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="aviso-previa" role="note">Prévia: preços e textos aguardando aprovação. Esta versão ainda não está publicada.</div>
+  <div class="grade topo-linha">
+    <a class="marca" href="../../"><span class="marca-nome">Vinícius Freire</span><span class="marca-sub">Software e automação · Belém</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <ul><li><a href="../../servicos/">Serviços</a></li><li><a href="../../projetos/" aria-current="page">Projetos</a></li><li><a href="../../demonstracoes/">Demonstrações</a></li><li><a href="../../como-contratar/">Como contratar</a></li><li><a href="../../sobre/">Sobre</a></li></ul>
+      <a class="botao botao-acao" href="../../orcamento/" data-evento="cta_orcamento" data-local="menu">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<nav class="grade migalhas" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../projetos/">Projetos</a></li><li aria-current="page">Lead Intelligence</li></ol></nav>
+
+<article class="caso">
+  <header class="faixa faixa-topo">
+    <div class="grade caso-cabeca">
+      <p class="rotulo">Estudo de caso</p>
+      <h1>Lead Intelligence</h1>
+      <p class="caso-resumo">Biblioteca em Python que decide se um contato de vendas deve ser aceito, revisado ou descartado, e explica o motivo de cada decisão.</p>
+      <dl class="caso-ficha">
+        <div><dt>Status</dt><dd><span class="status status-codigo-aberto">Código aberto</span> Código aberto, com API e testes; não está hospedado como serviço</dd></div>
+        <div><dt>Tecnologias</dt><dd>Python, FastAPI, pytest, Docker</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/prinny2/lead-intelligence" target="_blank" rel="noopener">Código no GitHub</a></dd></div>
+      </dl>
+    </div>
+    
+  </header>
+  <div class="grade caso-corpo">
+    <section><h2>Contexto</h2><p>Empresas de energia solar recebem muitos contatos por formulário, e boa parte vem incompleta, com e-mail genérico ou sem intenção de compra.</p></section>
+    <section><h2>Problema</h2><p>O vendedor perde tempo ligando para contato inválido e demora a atender quem está pronto para comprar.</p></section>
+    <section><h2>Solução</h2><p>Regras claras que validam e-mail e telefone, pontuam o contato de 0 a 100 e devolvem uma decisão, aceitar, revisar ou descartar, com a lista de motivos em português.</p></section>
+    <section><h2>Minha contribuição</h2><p>Projeto individual: regras, API, testes e documentação de implantação.</p></section>
+    <section class="largo"><h2>Arquitetura</h2>
+      <ol class="arquitetura"><li><strong>Validação</strong><span>E-mail, telefone, domínio genérico e canal de contato válido</span></li><li><strong>Pontuação</strong><span>Soma de critérios de 0 a 100, com teto quando o contato está incompleto</span></li><li><strong>Decisão</strong><span>Aceitar, revisar ou descartar, sempre com motivos</span></li><li><strong>API</strong><span>FastAPI, pronta para Render, Railway ou Google Cloud</span></li></ol>
+    </section>
+    <section><h2>Decisões técnicas</h2><ul><li>Sem IA no núcleo: regras determinísticas, para a decisão ser auditável e igual toda vez.</li><li>Motivos em português em toda decisão, para o vendedor entender e discordar.</li></ul></section>
+    <section><h2>Evidências</h2><dl class="evidencias"><div><dt>Código público</dt><dd>Repositório lead-intelligence, com 22 arquivos de teste e cerca de 250 testes (contagem de 16/12/2026)</dd></div><div><dt>Licença</dt><dd>Código aberto sob licença MIT</dd></div></dl></section>
+    <section class="limites"><h2>Limitações</h2><ul><li>As regras foram pensadas para energia solar no Brasil; outros setores pedem ajuste.</li><li>Não há empresa usando em produção que eu possa citar.</li></ul></section>
+    <section><h2>Demonstração</h2><p>Uma versão simplificada, com dados fictícios, roda no navegador.</p><p><a class="botao botao-contorno" href="../../demonstracoes/#qualificacao" data-evento="demo_aberta" data-local="caso-lead-intelligence">Abrir a demonstração</a></p></section>
+  </div>
+  
+  <section class="faixa faixa-cinza">
+    <div class="grade">
+      <div class="secao-cabeca"><p class="rotulo">Serviços relacionados</p><h2>Quer algo parecido para o seu negócio?</h2></div>
+      <div class="servicos-grade"><article class="servico" id="automacao-empresarial">
+  <header><h3>Automação empresarial</h3><p class="preco"><span>a partir de</span> R$ 1.500</p></header>
+  <p class="servico-problema">Horas por semana vão para tarefas repetidas: copiar pedido para planilha, mandar lembrete, juntar número para o fechamento do mês.</p>
+  <p class="servico-prazo">5 a 15 dias úteis, conforme o fluxo</p>
+  <div class="acoes">
+    <a class="botao botao-acao" href="../../orcamento/?tipo=automacao-empresarial" data-evento="cta_orcamento" data-local="servico-automacao-empresarial">Pedir orçamento</a>
+    
+    <a class="link-seta" href="../../servicos/#automacao-empresarial">Detalhes</a>
+  </div>
+</article><article class="servico" id="integracao-dados">
+  <header><h3>Integração de APIs e dados</h3><p class="preco"><span></span> Sob consulta</p></header>
+  <p class="servico-problema">A mesma informação é digitada duas vezes, ou um relatório depende de alguém abrir dez arquivos.</p>
+  <p class="servico-prazo">Definido depois do diagnóstico</p>
+  <div class="acoes">
+    <a class="botao botao-acao" href="../../orcamento/?tipo=integracao-dados" data-evento="cta_orcamento" data-local="servico-integracao-dados">Pedir orçamento</a>
+    
+    <a class="link-seta" href="../../servicos/#integracao-dados">Detalhes</a>
+  </div>
+</article></div>
+    </div>
+  </section>
+</article>
+<section class="faixa faixa-escura chamada-final">
+  <div class="grade">
+    <h2>Conte o que você precisa. Eu respondo com prazo e preço.</h2>
+    <div class="acoes">
+      <a class="botao botao-acao" href="../../orcamento/" data-evento="cta_orcamento" data-local="chamada-final">Pedir orçamento</a>
+      <a class="botao botao-contorno-claro" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="chamada-final">Falar no WhatsApp</a>
+    </div>
+    <p class="nota-clara">Segunda a sexta, das 9h às 18h (horário de Belém). Respondo pedidos de orçamento em até 1 dia útil.</p>
+  </div>
+</section>
+</main>
+<footer class="rodape">
+  <div class="grade rodape-grade">
+    <div class="rodape-chamada">
+      <p class="rodape-titulo">Tem um processo que dá para resolver com tecnologia?</p>
+      <div class="acoes">
+        <a class="botao botao-acao" href="../../orcamento/" data-evento="cta_orcamento" data-local="rodape">Pedir orçamento</a>
+        <a class="botao botao-contorno-claro" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="rodape">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <p class="rodape-rotulo">Soluções</p>
+      <ul><li><a href="../../sites-para-restaurantes/">Sites para restaurantes</a></li><li><a href="../../sites-para-lojas/">Sites para lojas</a></li><li><a href="../../sites-institucionais/">Sites institucionais</a></li><li><a href="../../ia-para-clinicas/">IA para clínicas</a></li><li><a href="../../automacao-empresarial/">Automação empresarial</a></li><li><a href="../../sistemas-personalizados/">Sistemas personalizados</a></li><li><a href="../../desenvolvedor-belem/">Desenvolvedor em Belém</a></li></ul>
+    </div>
+    <div>
+      <p class="rodape-rotulo">Site</p>
+      <ul>
+        <li><a href="../../servicos/">Serviços</a></li><li><a href="../../projetos/">Projetos</a></li><li><a href="../../demonstracoes/">Demonstrações</a></li><li><a href="../../como-contratar/">Como contratar</a></li><li><a href="../../sobre/">Sobre</a></li>
+        <li><a href="../../perguntas-frequentes/">Perguntas frequentes</a></li>
+        <li><a href="../../contato/">Contato</a></li>
+        <li><a href="../../en/" hreflang="en" lang="en">Portfolio in English</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="rodape-rotulo">Contato</p>
+      <ul>
+        <li><a href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener">WhatsApp (91) 99287-5776</a></li>
+        <li><a href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a></li>
+        <li><a href="https://github.com/prinny2" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/viniciuspaesfreire/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grade rodape-base">
+    <p>Vinícius Freire · Belém, Pará · atendimento em todo o Brasil</p>
+    <p>Pesquisa em geociência: <a href="https://resonanza.com.br" target="_blank" rel="noopener">resonanza.com.br</a></p>
+  </div>
+  <a class="whats-fixo" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="fixo">WhatsApp</a>
+</footer>
+<script type="module" src="../../assets/js/site.js"></script>
+
+</body>
+</html>

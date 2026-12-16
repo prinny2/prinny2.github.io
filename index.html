@@ -1,382 +1,271 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vinícius Freire, AI engineer</title>
-<meta name="description" content="I build whole products on my own, from the database to the checkout page. Looking for an early engineering role, remote from Brazil.">
-<meta property="og:title" content="Vinícius Freire, AI engineer">
-<meta property="og:description" content="LeadBellus, ResonAnza and the rest of what I've built. Try the product right on the page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinícius Freire · Sites, sistemas e automações com IA em Belém</title>
+<meta name="description" content="Desenvolvedor independente em Belém do Pará. Sites, sistemas e automações com inteligência artificial para empresas que querem vender mais e trabalhar melhor. Preço fechado antes de começar.">
+<link rel="canonical" href="https://prinny2.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://prinny2.github.io/lb.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-:root {
-  --acai: #2b0f40; --acai2: #431a5f; --acai3: #5a2a7a;
-  --mango: #ffb627; --lilac: #e8dcf5;
-  --paper: #fbf9fe; --ink: #1d1029; --quiet: #5e5270; --line: #e4dcee;
-  --navy: #0b1a36; --navy2: #132748; --gold: #e0ad66;
-  --forest: #06211a; --forest2: #0c3227; --mint: #4fe0ad; --pale: #b4d6c9;
-  --wa: #1fa855;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Hanken Grotesk", system-ui, sans-serif; }
-h1, h2, h3 { font-family: "Familjen Grotesk", system-ui, sans-serif; font-weight: 700; margin: 0; letter-spacing: -.02em; }
-p { margin: 0 0 14px; }
-a { color: inherit; }
-img { display: block; max-width: 100%; height: auto; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: min(1160px, 100%); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
-
-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-nav .name { font: 700 1.15rem "Familjen Grotesk", sans-serif; text-decoration: none; }
-nav ul { display: flex; gap: 26px; margin: 0; padding: 0; list-style: none; font-weight: 500; }
-nav ul a { text-decoration: none; opacity: .85; }
-nav ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-
-.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .12s ease; }
-.btn:hover { transform: translateY(-1px); }
-.btn.primary { background: var(--mango); color: var(--ink); }
-.btn.line { border: 1.5px solid currentColor; }
-.btn svg { width: 19px; height: 19px; fill: currentColor; }
-
-.hero { background: var(--acai); color: #fff; background-image: radial-gradient(900px 500px at 88% -5%, var(--acai3), transparent 70%); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; padding: 34px 0 84px; }
-.who { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-.who img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mango); }
-.who b { display: block; font-size: 1.1rem; }
-.who span { color: var(--lilac); font-size: .98rem; }
-h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24px; }
-.lede { font-size: clamp(1.16rem, 2.1vw, 1.36rem); line-height: 1.45; color: #f3ecfa; max-width: 34em; }
-.trip { color: var(--lilac); max-width: 36em; margin-bottom: 26px; }
-.trip a { color: var(--mango); font-weight: 600; text-underline-offset: 3px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
-.facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; padding: 22px 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,.2); }
-.facts b { display: block; font: 700 1.9rem/1.1 "Familjen Grotesk", sans-serif; color: var(--mango); }
-.facts span { color: var(--lilac); font-size: .95rem; }
-
-.demo { margin: 0; }
-.phone { width: min(372px, 100%); margin: 0 auto; background: #0b141a; border-radius: 34px; border: 9px solid #15101d; box-shadow: 0 30px 70px rgba(0,0,0,.45); overflow: hidden; color: #e9edef; }
-.ph-head { display: flex; align-items: center; gap: 10px; padding: 12px 15px; background: #202c33; }
-.ph-head i { width: 36px; height: 36px; border-radius: 50%; background: var(--acai3); display: grid; place-items: center; font: 600 1rem "Hanken Grotesk", sans-serif; }
-.ph-head b { display: block; font-size: .98rem; line-height: 1.2; }
-.ph-head small { color: #8696a0; }
-.ph-body { min-height: 330px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; background: #0b141a; font-size: .96rem; line-height: 1.42; }
-.bub { max-width: 88%; padding: 8px 11px; border-radius: 10px; animation: pop .22s ease both; }
-.bub.in { align-self: flex-start; background: #202c33; border-top-left-radius: 2px; }
-.bub.out { align-self: flex-end; background: #005c4b; border-top-right-radius: 2px; }
-.bub small { display: block; margin-top: 4px; color: #a9c9c1; font-size: .76rem; }
-.dots { display: inline-flex; gap: 4px; padding: 3px 1px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: #8696a0; animation: blink 1s infinite; }
-.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
-@keyframes blink { 50% { opacity: .3; } }
-@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.ph-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #202c33; }
-.ph-tabs button { background: none; border: 0; border-top: 2.5px solid transparent; color: #aebac1; padding: 12px 4px; font: 600 .86rem "Hanken Grotesk", sans-serif; cursor: pointer; }
-.ph-tabs button[aria-pressed="true"] { color: var(--mango); border-top-color: var(--mango); }
-.ctl { width: min(372px, 100%); margin: 16px auto 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.chips button { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 7px 13px; font: 500 .9rem "Hanken Grotesk", sans-serif; cursor: pointer; }
-.chips button[aria-pressed="true"] { background: var(--mango); border-color: var(--mango); color: var(--ink); }
-.ctl p { font-size: .88rem; color: var(--lilac); margin: 0; }
-.ctl button.lang { background: none; border: 0; color: var(--mango); padding: 0; font: 600 .88rem "Hanken Grotesk", sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-
-.room { padding: 92px 0; }
-.room h2 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; margin-bottom: 14px; }
-.tag { font-size: 1.14rem; max-width: 40em; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; font-weight: 600; }
-.split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 52px; align-items: center; margin-bottom: 52px; }
-.browser { border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
-.browser .bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; background: #e7e3ec; color: #4b4556; font-size: .8rem; }
-.browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #c6bfd0; }
-.browser .bar span { margin-left: 10px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; }
-.grid h3 { font-size: 1.14rem; letter-spacing: -.01em; margin-bottom: 5px; }
-.grid p { margin: 0; font-size: 1rem; }
-.status { margin: 48px 0 0; padding: 18px 22px; border-radius: 12px; font-size: 1.06rem; }
-.status b { font-weight: 600; }
-
-.lb { background: var(--navy); color: #f2f4f9; background-image: radial-gradient(800px 420px at 95% 0, var(--navy2), transparent 70%); }
-.lb h2, .lb .grid h3 { color: var(--gold); }
-.lb .tag, .lb .grid p { color: #d6ddea; }
-.lb .links a { color: var(--gold); }
-.lb .status { background: var(--navy2); }
-
-.rz { background: var(--forest); color: #edf8f3; background-image: radial-gradient(800px 420px at 5% 0, var(--forest2), transparent 70%); }
-.rz h2, .rz .grid h3 { color: var(--mint); }
-.rz .tag, .rz .grid p, .rz .story p { color: #cde3da; }
-.rz .links a { color: var(--mint); }
-.rz .status { background: var(--forest2); }
-.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; margin: 0 0 40px; align-items: center; }
-.rz .facts { margin: 0 0 26px; } .rz .facts b { color: var(--mint); } .rz .facts span { color: #cde3da; }
-.rz .info { margin: 0; max-width: 520px; justify-self: center; } .rz .info img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
-.rz .note { background: var(--forest2); border-radius: 14px; padding: 22px 22px 22px 8px; } .rz .note ul { margin: 0; color: #cde3da; } .rz .note li + li { margin-top: 10px; }
-.story h3 { font-size: 1.8rem; color: #fff; margin-bottom: 10px; line-height: 1.15; }
-
-.more h2 { font-size: clamp(2rem, 4.4vw, 2.9rem); margin-bottom: 30px; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-.card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--acai); }
-.card p { margin: 0; color: var(--quiet); font-size: 1rem; }
-.card a { color: var(--acai2); font-weight: 600; }
-.dec { display: flex; gap: 6px; margin-bottom: 14px; }
-.dec span { padding: 3px 10px; border-radius: 999px; font: 600 .8rem "Hanken Grotesk", sans-serif; }
-.dec .a { background: #d6f5e6; color: #0d6b45; } .dec .r { background: #fff0cc; color: #7a5600; } .dec .x { background: #fbdcdc; color: #8f2424; }
-
-.stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
-.stack div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
-.stack b { font-weight: 600; color: var(--acai); }
-.bg { max-width: 44em; margin-top: 34px; color: var(--quiet); }
-
-.contact { background: var(--acai); color: #fff; padding: 88px 0; background-image: radial-gradient(800px 420px at 12% 110%, var(--acai3), transparent 70%); }
-.contact h2 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); line-height: 1; margin-bottom: 14px; }
-.contact .say { color: var(--lilac); max-width: 38em; font-size: 1.14rem; }
-.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
-.ways a { display: block; height: 100%; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.08); text-decoration: none; transition: background .12s ease; }
-.ways a:hover { background: rgba(255,255,255,.16); }
-.ways a.wa { background: var(--wa); }
-.ways a.wa:hover { background: #24bb60; }
-.ways b { display: block; font-weight: 600; margin-bottom: 2px; }
-.ways span { color: #f3ecfa; font-size: .98rem; overflow-wrap: anywhere; }
-
-@media (max-width: 920px) {
-  .hero-grid, .split, .story { grid-template-columns: 1fr; gap: 40px; }
-  .hero-grid { padding: 16px 0 60px; }
-  .grid, .cards, .ways { grid-template-columns: repeat(2, 1fr); }
-  .stack { grid-template-columns: 1fr; }
-  .room { padding: 68px 0; }
-}
-@media (max-width: 560px) {
-  nav ul li:not(:last-child) { display: none; }
-  .grid, .cards, .ways { grid-template-columns: 1fr; }
-  .stack div { grid-template-columns: 1fr; gap: 0; }
-  .facts { gap: 12px 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .bub, .dots i, .btn { animation: none; transition: none; }
-}
-</style>
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vinícius Freire">
+<meta property="og:title" content="Vinícius Freire · Sites, sistemas e automações com IA em Belém">
+<meta property="og:description" content="Desenvolvedor independente em Belém do Pará. Sites, sistemas e automações com inteligência artificial para empresas que querem vender mais e trabalhar melhor. Preço fechado antes de começar.">
+<meta property="og:url" content="https://prinny2.github.io/">
+<meta property="og:image" content="https://prinny2.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://prinny2.github.io/#negocio","name":"Vinícius Freire, desenvolvimento de software","url":"https://prinny2.github.io/","image":"https://prinny2.github.io/assets/img/og.jpg","telephone":"+5591992875776","email":"vpaes.freire02@gmail.com","areaServed":[{"@type":"City","name":"Belém"},{"@type":"Country","name":"Brasil"}],"address":{"@type":"PostalAddress","addressLocality":"Belém","addressRegion":"PA","addressCountry":"BR"},"founder":{"@type":"Person","name":"Vinícius Freire","jobTitle":"Desenvolvedor independente de software e soluções tecnológicas","sameAs":["https://github.com/prinny2","https://www.linkedin.com/in/viniciuspaesfreire/","https://resonanza.com.br"]},"priceRange":"R$ 490 a R$ 2.500 ou mais"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa começar?","acceptedAnswer":{"@type":"Answer","text":"O menor projeto é a landing page comercial, a partir de R$ 490. O valor final sai depois de entender o que você precisa, e você recebe o preço fechado antes de pagar qualquer coisa."}},{"@type":"Question","name":"Como funciona o pagamento?","acceptedAnswer":{"@type":"Answer","text":"50% para começar e 50% na entrega, por Pix ou transferência. Em projetos maiores: 40% para começar, 30% na metade do projeto e 30% na entrega, por Pix ou transferência."}},{"@type":"Question","name":"Preciso ter CNPJ?","acceptedAnswer":{"@type":"Answer","text":"Não. Atendo pessoa física e empresa."}},{"@type":"Question","name":"Quanto tempo leva?","acceptedAnswer":{"@type":"Answer","text":"Depende do serviço: um site-catálogo fica pronto em 2 dias úteis depois de receber fotos, nomes e preços; um sistema leva 3 a 6 semanas, definido no escopo. O prazo combinado vai escrito no orçamento."}},{"@type":"Question","name":"E se eu não gostar?","acceptedAnswer":{"@type":"Answer","text":"Você aprova antes de pagar a parte final. Duas rodadas de ajustes incluídas antes da entrega."}}]}</script>
 </head>
 <body>
-
-<div class="hero">
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="name" href="#top">Vinícius Freire</a>
-      <ul>
-        <li><a href="case-studies.html">Case studies</a></li>
-        <li><a href="#leadbellus">LeadBellus</a></li>
-        <li><a href="#resonanza">ResonAnza</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="aviso-previa" role="note">Prévia: preços e textos aguardando aprovação. Esta versão ainda não está publicada.</div>
+  <div class="grade topo-linha">
+    <a class="marca" href="./" aria-current="page"><span class="marca-nome">Vinícius Freire</span><span class="marca-sub">Software e automação · Belém</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <ul><li><a href="./servicos/">Serviços</a></li><li><a href="./projetos/">Projetos</a></li><li><a href="./demonstracoes/">Demonstrações</a></li><li><a href="./como-contratar/">Como contratar</a></li><li><a href="./sobre/">Sobre</a></li></ul>
+      <a class="botao botao-acao" href="./orcamento/" data-evento="cta_orcamento" data-local="menu">Pedir orçamento</a>
     </nav>
-    <div class="hero-grid" id="top">
-      <div>
-        <div class="who">
-          <img src="photo.jpg" alt="Vinícius Freire" width="148" height="148">
-          <div><b>Vinícius Freire</b><span>AI engineer from Belém, Brazil</span></div>
-        </div>
-        <h1>I build whole products on my own.</h1>
-        <p class="lede">From the database to the checkout page. This year I shipped an AI sales tool for clinics and a data platform that reads old oil-well records to map groundwater.</p>
-        <p class="trip">I'm looking for a contract role in AI and Python, remote from Brazil (UTC−3), in fluent English. The <a href="case-studies.html">case studies</a> show how I work.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://wa.me/5591992875776"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>WhatsApp me</a>
-          <a class="btn line" href="case-studies.html">Case studies</a>
-          <a class="btn line" href="vinicius-freire-resume.pdf">Resume</a>
-        </div>
-        <ul class="facts">
-          <li><b>3</b><span>products built in 2026</span></li>
-          <li><b>1,000+</b><span>automated tests</span></li>
-          <li><b>~52,000</b><span>public well documents read by OCR</span></li>
-        </ul>
-      </div>
-      <figure class="demo" aria-label="Interactive LeadBellus demo">
-        <div class="phone">
-          <div class="ph-head"><i aria-hidden="true">C</i><div><b>Clinic client</b><small>WhatsApp</small></div></div>
-          <div class="ph-body" id="chat" aria-live="polite"></div>
-          <div class="ph-tabs" id="tabs">
-            <button type="button" data-i="0" aria-pressed="true">Gentle</button>
-            <button type="button" data-i="1" aria-pressed="false">Consultative</button>
-            <button type="button" data-i="2" aria-pressed="false">Closing</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <div class="chips" id="chips">
-            <button type="button" data-s="0" aria-pressed="true">Asks the price</button>
-            <button type="button" data-s="1" aria-pressed="false">"I'll think about it"</button>
-          </div>
-          <p>Real replies from LeadBellus, translated. <button type="button" class="lang" id="lang">See the Portuguese</button></p>
-        </div>
-      </figure>
-    </div>
   </div>
-</div>
+</header>
+<main id="conteudo">
 
-<section class="room lb" id="leadbellus">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <h2>LeadBellus</h2>
-        <p class="tag">Aesthetic clinics in Brazil sell over WhatsApp. LeadBellus turns a client's message into three replies in the clinic's tone. Someone on the team picks one and sends it.</p>
-        <div class="links"><a href="https://www.leadbellus.com.br">Try it live</a><a href="https://github.com/prinny2/leadvitta-app">Read the code</a></div>
+
+<section class="abertura">
+  <div class="grade abertura-grade">
+    <div class="abertura-texto">
+      <p class="rotulo">Desenvolvedor independente · Belém do Pará · atendimento em todo o Brasil</p>
+      <h1>Tecnologia sob medida para empresas que querem vender mais e trabalhar melhor.</h1>
+      <p class="abertura-sub">Desenvolvo sites, sistemas e automações com inteligência artificial, conectando tecnologia às necessidades reais do seu negócio.</p>
+      <div class="acoes">
+        <a class="botao botao-acao botao-grande" href="./orcamento/" data-evento="cta_orcamento" data-local="abertura">Pedir orçamento</a>
+        <a class="botao botao-contorno botao-grande" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="abertura">Falar no WhatsApp</a>
       </div>
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>leadbellus.com.br</span></div>
-        <img src="lb.jpg" alt="LeadBellus landing page" width="1920" height="1140" loading="lazy">
-      </div>
+      <p class="abertura-nota">Projetos a partir de <strong>R$ 490</strong>. Preço fechado antes de começar.</p>
     </div>
-    <div class="grid">
-      <div><h3>The whole app</h3><p>Next.js 16, React 19, TypeScript and Firestore, built and run alone. In production on AWS EC2, in Docker behind Caddy, deployed by GitHub Actions on every push.</p></div>
-      <div><h3>LLM fallback chain</h3><p>OpenAI, Claude and Gemini with timeouts and retries, so one provider going down doesn't stop the product.</p></div>
-      <div><h3>Output checks</h3><p>Flags what a clinic must not say, like guaranteed results or diagnoses. It still misses things, so I keep adding rules.</p></div>
-      <div><h3>Billing</h3><p>Stripe subscriptions in live mode, with idempotent webhooks and a free tier enforced in a Firestore transaction.</p></div>
-      <div><h3>WhatsApp integration</h3><p>Meta's Cloud API and Z-API. Messages land in an inbox, the AI drafts a reply, and a person always presses Send.</p></div>
-      <div><h3>Tests</h3><p>400+ Vitest tests with network calls mocked, and a demo mode that runs the app with no API keys.</p></div>
-    </div>
-    <p class="status"><b>Where it stands:</b> live at R$97 a month and pre-revenue. The software works. Getting clinics to try it is the hard part, and it's what I'm working on now.</p>
+    <figure class="abertura-prova">
+      <img class="prova-a" src="./assets/img/leadbellus-gerador.webp" alt="Tela do gerador do LeadBellus: mensagem de uma cliente perguntando o preço do preenchimento labial e três respostas sugeridas, chamadas Suave, Consultiva e Fechamento" width="1200" height="566" loading="eager" decoding="async">
+      <img class="prova-b" src="./assets/img/ad-gastronomia.webp" alt="Imagem de divulgação do cardápio de Natal 2026 da AD Gastronomia, com uma travessa de camarão gratinado e o texto Peça no WhatsApp" width="1200" height="630" loading="lazy" decoding="async">
+      <img class="prova-c" src="./assets/img/resonanza-acu.webp" alt="Mapa do aquífero Açu na bacia Potiguar em grade de 1 km: profundidade do topo, espessura e incerteza, com os 451 poços que têm topo de formação" width="1600" height="551" loading="lazy" decoding="async">
+      <figcaption>Telas reais de projetos meus: LeadBellus, AD Gastronomia e o mapa do aquífero Açu da ResonAnza.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="room rz" id="resonanza">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <h2>ResonAnza</h2>
-        <p class="tag">Decades of public oil-exploration records, read again to find groundwater near Brazil's onshore oil fields. Orquestra is the machine that does the reading.</p>
-        <ul class="facts">
-          <li><b>~52,000</b><span>public ANP well documents read by OCR</span></li>
-          <li><b>156,000</b><span>public water wells</span></li>
-          <li><b>24 m</b><span>median error on the aquifer top, blind test</span></li>
-        </ul>
-        <div class="links"><a href="https://resonanza.com.br">Visit the site</a><a href="case-studies.html#resonanza">Read the case study</a></div>
-      </div>
-      <figure class="info"><img src="acu-infographic.jpg" alt="Map of the Açu aquifer in the onshore Potiguar Basin from 451 oil-well records on a 1-km grid: depth to the aquifer top, the 90% prediction interval, and the best places to measure next." width="1080" height="1350" loading="lazy"></figure>
-    </div>
-    <div class="story">
-      <div>
-        <h3>A map, a blind test, and what is still preliminary.</h3>
-        <p>451 legacy oil-well records became a map of the Açu aquifer on a 1-km grid. I tested it blind, hiding whole 15-km blocks: 24 m median error on the aquifer top, and the 90% prediction interval covered 89% of the hidden wells. Base and thickness still sit about 84 m from published studies, so they stay labeled preliminary.</p>
-      </div>
-      <div class="note">
-        <ul>
-          <li>About 7,600 oil wells reach deeper than the aquifer; casing and cement are documented for 63. That is a documentation gap, not evidence of failure.</li>
-          <li>Geothermal gradients from 2,910 wells come out at about 26–29 °C/km (assuming INMET surface temperatures), correcting an older conclusion drawn from 5 to 12 wells.</li>
-          <li>Salinity from well logs does not yet beat a depth-only baseline, so it is paused.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grid">
-      <div><h3>Orquestra, the machine</h3><p>A Swift app on macOS and Python jobs scheduled with launchd that download the public records, OCR them, rerun the blind tests and rebuild the maps.</p></div>
-      <div><h3>Models</h3><p>Geostatistics with kriging and Gaussian processes, a prediction interval for every cell, and blind tests by spatial block so nearby wells cannot leak into the score.</p></div>
-      <div><h3>Stack</h3><p>Python, Swift/macOS, local LLM (Ollama), OCR, geostatistics (kriging, Gaussian processes), launchd automation.</p></div>
-    </div>
-    <p class="status"><b>Where it stands:</b> early stage. Every number keeps its source and is labeled measured or modeled, and preliminary results are published as preliminary.</p>
+<section class="faixa">
+  <div class="grade">
+    <div class="secao-cabeca"><p class="rotulo">O problema</p><h2>O que costuma travar uma empresa pequena não é falta de cliente. É tempo.</h2></div>
+    <ol class="problemas">
+      <li><h3>Foto e preço um por um</h3><p>Você responde a mesma pergunta dezenas de vezes por dia no WhatsApp, e o cliente desiste antes de receber o preço.</p><p class="resolve">Resolve: <a href="./sites-para-lojas/">site-catálogo</a></p></li>
+      <li><h3>Mensagem sem resposta</h3><p>A pergunta chega fora do horário, cada pessoa responde de um jeito e o “achei caro” fica sem retorno.</p><p class="resolve">Resolve: <a href="./ia-para-clinicas/">atendimento com IA</a></p></li>
+      <li><h3>Copiar e colar toda semana</h3><p>Pedido do formulário vai para a planilha na mão, o lembrete depende de alguém lembrar e o fechamento do mês leva um dia.</p><p class="resolve">Resolve: <a href="./automacao-empresarial/">automação</a></p></li>
+    </ol>
   </div>
 </section>
 
-<section class="room more">
-  <div class="wrap">
-    <h2>Also built</h2>
-    <p class="bg" style="margin:-14px 0 28px">Two more in depth, an LLM question engine that must quote its legal sources and real-time audio leveling in C, are in the <a href="case-studies.html">case studies</a>.</p>
-    <div class="cards">
-      <div class="card">
-        <div class="dec" aria-hidden="true"><span class="a">accept</span><span class="r">review</span><span class="x">reject</span></div>
-        <h3>lead-intelligence</h3>
-        <p>Lead qualification for Brazilian solar installers. A Python rules engine gives every decision with its reasons, and a FastAPI service adds LLM scoring. <a href="https://github.com/prinny2/lead-intelligence">Open source</a>.</p>
-      </div>
-      <div class="card">
-        <h3>Iara</h3>
-        <p>A voice assistant for macOS in TypeScript. It runs on Claude, Gemini or local models, asks before changing anything, and keeps its memory in a markdown file you can edit. Private repo, happy to show it.</p>
-      </div>
-      <div class="card">
-        <h3>PDF engine</h3>
-        <p>Python, Jinja and Playwright. One command turns a YAML file into a branded proposal or campaign report for small local clients.</p>
-      </div>
+<section class="faixa faixa-cinza">
+  <div class="grade">
+    <div class="secao-cabeca"><p class="rotulo">O que eu entrego</p><h2>Do primeiro site ao sistema da operação.</h2><p class="secao-texto">Cada serviço tem escopo, prazo e preço inicial publicados. Você sabe o que entra e o que fica fora antes de pagar.</p></div>
+    <div class="servicos-grade"><article class="servico" id="site-catalogo">
+  <header><h3>Site-catálogo</h3><p class="preco"><span>a partir de</span> R$ 590</p></header>
+  <p class="servico-problema">Cada cliente pergunta o preço de novo, você responde a mesma coisa dezenas de vezes e perde venda por demora.</p>
+  <p class="servico-prazo">2 dias úteis depois de receber fotos, nomes e preços</p>
+  <div class="acoes">
+    <a class="botao botao-acao" href="./orcamento/?tipo=site-catalogo" data-evento="cta_orcamento" data-local="servico-site-catalogo">Pedir orçamento</a>
+    
+    <a class="link-seta" href="./servicos/#site-catalogo">Detalhes</a>
+  </div>
+</article><article class="servico" id="atendimento-ia">
+  <header><h3>Atendimento com IA</h3><p class="preco"><span>a partir de</span> R$ 1.500</p></header>
+  <p class="servico-problema">A equipe demora para responder, cada pessoa responde de um jeito e perguntas como “quanto custa?” ou “achei caro” ficam sem retorno.</p>
+  <p class="servico-prazo">7 a 10 dias úteis</p>
+  <div class="acoes">
+    <a class="botao botao-acao" href="./orcamento/?tipo=atendimento-ia" data-evento="cta_orcamento" data-local="servico-atendimento-ia">Pedir orçamento</a>
+    
+    <a class="link-seta" href="./servicos/#atendimento-ia">Detalhes</a>
+  </div>
+</article><article class="servico" id="automacao-empresarial">
+  <header><h3>Automação empresarial</h3><p class="preco"><span>a partir de</span> R$ 1.500</p></header>
+  <p class="servico-problema">Horas por semana vão para tarefas repetidas: copiar pedido para planilha, mandar lembrete, juntar número para o fechamento do mês.</p>
+  <p class="servico-prazo">5 a 15 dias úteis, conforme o fluxo</p>
+  <div class="acoes">
+    <a class="botao botao-acao" href="./orcamento/?tipo=automacao-empresarial" data-evento="cta_orcamento" data-local="servico-automacao-empresarial">Pedir orçamento</a>
+    
+    <a class="link-seta" href="./servicos/#automacao-empresarial">Detalhes</a>
+  </div>
+</article><article class="servico" id="sistema-personalizado">
+  <header><h3>Sistema personalizado</h3><p class="preco"><span>a partir de</span> R$ 2.500</p></header>
+  <p class="servico-problema">O controle está espalhado entre planilhas, cadernos e conversas, e ninguém sabe ao certo o que está pendente.</p>
+  <p class="servico-prazo">3 a 6 semanas, definido no escopo</p>
+  <div class="acoes">
+    <a class="botao botao-acao" href="./orcamento/?tipo=sistema-personalizado" data-evento="cta_orcamento" data-local="servico-sistema-personalizado">Pedir orçamento</a>
+    
+    <a class="link-seta" href="./servicos/#sistema-personalizado">Detalhes</a>
+  </div>
+</article></div>
+    <p class="mais"><a class="link-seta" href="./servicos/">Ver os 8 serviços, com prazos e condições</a></p>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="grade">
+    <div class="secao-cabeca"><p class="rotulo">Evidências</p><h2>Projetos que eu construí sozinho, com o status real de cada um.</h2><p class="secao-texto">Publicado não quer dizer vendido. Cada estudo de caso diz o que funciona, o que não deu certo e onde conferir.</p></div>
+    <div class="projetos-grade"><article class="projeto projeto-grande">
+  <a class="projeto-link" href="./projetos/leadbellus/">
+    <div class="projeto-imagem"><img class="" src="./assets/img/leadbellus-gerador.webp" alt="Tela do gerador do LeadBellus: mensagem de uma cliente perguntando o preço do preenchimento labial e três respostas sugeridas, chamadas Suave, Consultiva e Fechamento" width="1200" height="566" loading="lazy" decoding="async"></div>
+    <div class="projeto-texto">
+      <p class="status status-pausado">Em pausa</p>
+      <h3>LeadBellus</h3>
+      <p>Assistente de vendas com IA para clínicas de estética: transforma a mensagem do cliente em três respostas no tom da clínica, e alguém da equipe escolhe e envia.</p>
+      <p class="projeto-stack">Next.js 16 · React 19 · TypeScript · Firestore</p>
+    </div>
+  </a>
+</article><article class="projeto">
+  <a class="projeto-link" href="./projetos/ad-gastronomia/">
+    <div class="projeto-imagem"><img class="" src="./assets/img/ad-gastronomia.webp" alt="Imagem de divulgação do cardápio de Natal 2026 da AD Gastronomia, com uma travessa de camarão gratinado e o texto Peça no WhatsApp" width="1200" height="630" loading="lazy" decoding="async"></div>
+    <div class="projeto-texto">
+      <p class="status status-em-uso">No ar</p>
+      <h3>AD Gastronomia</h3>
+      <p>Site de encomendas de ceia de Natal para uma cozinha de Belém: o cliente monta a ceia pelo cardápio e o pedido chega pronto no WhatsApp.</p>
+      <p class="projeto-stack">HTML · CSS · JavaScript · GitHub Pages</p>
+    </div>
+  </a>
+</article><article class="projeto">
+  <a class="projeto-link" href="./projetos/kit-reta-final/">
+    <div class="projeto-imagem"><img class="" src="./assets/img/kit-reta-final.webp" alt="Imagem de divulgação do Kit Reta Final com os dois kits, ALEPA e Gaspar Vianna, a R$ 19,90 cada" width="1200" height="630" loading="lazy" decoding="async"></div>
+    <div class="projeto-texto">
+      <p class="status status-encerrado">Encerrado</p>
+      <h3>Kit Reta Final</h3>
+      <p>Loja de simulados para dois concursos do Pará, com Pix e cartão, página de amostra grátis e download liberado depois do pagamento no cartão.</p>
+      <p class="projeto-stack">HTML · CSS · JavaScript · Stripe Payment Links</p>
+    </div>
+  </a>
+</article><article class="projeto">
+  <a class="projeto-link" href="./projetos/lead-intelligence/">
+    <div class="projeto-imagem projeto-sem-imagem"><pre aria-hidden="true"># exemplo de saída
+decisao: "aceitar"
+score: 86
+motivos:
+  - contato válido
+  - empresa informada
+  - pediu orçamento</pre></div>
+    <div class="projeto-texto">
+      <p class="status status-codigo-aberto">Código aberto</p>
+      <h3>Lead Intelligence</h3>
+      <p>Biblioteca em Python que decide se um contato de vendas deve ser aceito, revisado ou descartado, e explica o motivo de cada decisão.</p>
+      <p class="projeto-stack">Python · FastAPI · pytest · Docker</p>
+    </div>
+  </a>
+</article></div>
+    <div class="numeros">
+      <div><strong>800+</strong><span>casos de teste automáticos nos repositórios públicos do LeadBellus e do Lead Intelligence</span></div>
+      <div><strong>3</strong><span>fornecedores de IA em sequência no LeadBellus, para o produto não parar</span></div>
+      <div><strong>52.564</strong><span>documentos públicos de poços lidos por OCR na pesquisa da ResonAnza</span></div>
+    </div>
+    <p class="mais"><a class="link-seta" href="./projetos/">Todos os projetos e a pesquisa</a></p>
+  </div>
+</section>
+
+<section class="faixa faixa-escura">
+  <div class="grade demos-chamada">
+    <div class="secao-cabeca"><p class="rotulo">Demonstrações</p><h2>Teste antes de conversar.</h2><p class="secao-texto">Cinco demonstrações que rodam no seu navegador, com dados fictícios: catálogo com pedido, respostas para clínica, qualificação de contatos, painel de vendas e um fluxo automático.</p></div>
+    <a class="botao botao-acao" href="./demonstracoes/" data-evento="demo_aberta" data-local="inicio">Abrir as demonstrações</a>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="grade">
+    <div class="secao-cabeca"><p class="rotulo">Quanto custa começar</p><h2>Preços iniciais publicados.</h2></div>
+    <table class="tabela-precos">
+      <thead><tr><th scope="col">Serviço</th><th scope="col">Preço inicial</th><th scope="col">Prazo</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="./servicos/#landing-page">Landing page comercial</a></th><td>R$ 490</td><td>3 a 5 dias úteis depois de receber textos e fotos</td></tr><tr><th scope="row"><a href="./servicos/#site-catalogo">Site-catálogo</a></th><td>R$ 590</td><td>2 dias úteis depois de receber fotos, nomes e preços</td></tr><tr><th scope="row"><a href="./servicos/#site-institucional">Site institucional</a></th><td>R$ 990</td><td>7 a 10 dias úteis depois de receber o material</td></tr><tr><th scope="row"><a href="./servicos/#atendimento-ia">Atendimento com IA</a></th><td>R$ 1.500</td><td>7 a 10 dias úteis</td></tr><tr><th scope="row"><a href="./servicos/#automacao-empresarial">Automação empresarial</a></th><td>R$ 1.500</td><td>5 a 15 dias úteis, conforme o fluxo</td></tr><tr><th scope="row"><a href="./servicos/#sistema-personalizado">Sistema personalizado</a></th><td>R$ 2.500</td><td>3 a 6 semanas, definido no escopo</td></tr><tr><th scope="row"><a href="./servicos/#integracao-dados">Integração de APIs e dados</a></th><td>Sob consulta</td><td>Definido depois do diagnóstico</td></tr><tr><th scope="row"><a href="./servicos/#consultoria">Consultoria técnica</a></th><td>Sob consulta</td><td>Combinado na primeira conversa</td></tr></tbody>
+    </table>
+    <p class="nota">50% para começar e 50% na entrega, por Pix ou transferência. Manutenção mensal opcional a partir de R$ 79.</p>
+  </div>
+</section>
+
+<section class="faixa faixa-cinza">
+  <div class="grade">
+    <div class="secao-cabeca"><p class="rotulo">Como funciona</p><h2>Seis passos, tudo por escrito.</h2></div>
+    <ol class="etapas"><li><span class="etapa-num" aria-hidden="true">1</span><h3>Você descreve</h3><p>Pelo formulário de orçamento ou direto no WhatsApp. Leva poucos minutos.</p></li><li><span class="etapa-num" aria-hidden="true">2</span><h3>Eu respondo</h3><p>Em até 1 dia útil, com perguntas se faltar algo, ou com escopo, prazo e preço fechado.</p></li><li><span class="etapa-num" aria-hidden="true">3</span><h3>Você aprova o escopo</h3><p>O que entra, o que fica fora, prazo e forma de pagamento, tudo por escrito.</p></li><li><span class="etapa-num" aria-hidden="true">4</span><h3>Entrada e início</h3><p>Com a entrada paga, o prazo começa a contar.</p></li><li><span class="etapa-num" aria-hidden="true">5</span><h3>Prévia e ajustes</h3><p>Você vê no celular e pede os ajustes incluídos.</p></li><li><span class="etapa-num" aria-hidden="true">6</span><h3>Entrega</h3><p>Com tudo aprovado, você paga a parte final e recebe acesso a tudo.</p></li></ol>
+    <p class="mais"><a class="link-seta" href="./como-contratar/">Detalhes da contratação</a></p>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="grade sobre-curto">
+    <img src="./assets/img/vinicius.webp" alt="Foto de Vinícius Freire" width="148" height="148" loading="lazy">
+    <div>
+      <div class="secao-cabeca"><p class="rotulo">Quem faz</p><h2>Você fala direto com quem escreve o código.</h2></div>
+      <p>Sou o Vinícius, de Belém. Em 2026 construí e publiquei sozinho um assistente de vendas com IA, uma loja digital com Pix e cartão, sites de pedido pelo WhatsApp e uma plataforma de pesquisa com dados públicos de poços de petróleo. Não tem agência no meio: quem responde o WhatsApp é quem faz o projeto.</p>
+      <p><a class="link-seta" href="./sobre/">Sobre mim</a></p>
     </div>
   </div>
 </section>
 
-<section class="room more" id="stack" style="padding-top:0">
-  <div class="wrap">
-    <h2>What I've shipped with</h2>
-    <div class="stack">
-      <div><b>Languages</b><span>TypeScript, Python, JavaScript, SQL</span></div>
-      <div><b>Product</b><span>Next.js, React, Node.js, FastAPI, Tailwind</span></div>
-      <div><b>Data</b><span>Firestore, PostgreSQL, Supabase, SQLite, pandas, NumPy, SciPy</span></div>
-      <div><b>AI</b><span>OpenAI, Claude and Gemini APIs, Ollama, Claude Code, Codex</span></div>
-      <div><b>Payments</b><span>Stripe, WhatsApp through Meta's Cloud API and Z-API</span></div>
-      <div><b>Infrastructure</b><span>AWS (EC2, Lightsail), Google Cloud Run, Firebase, Docker Compose, Caddy, GitHub Actions</span></div>
+<section class="faixa faixa-cinza">
+  <div class="grade">
+    <div class="secao-cabeca"><p class="rotulo">Perguntas frequentes</p><h2>Antes de pedir orçamento.</h2></div>
+    <div class="faq"><details><summary>Quanto custa começar?</summary><p>O menor projeto é a landing page comercial, a partir de R$ 490. O valor final sai depois de entender o que você precisa, e você recebe o preço fechado antes de pagar qualquer coisa.</p></details><details><summary>Como funciona o pagamento?</summary><p>50% para começar e 50% na entrega, por Pix ou transferência. Em projetos maiores: 40% para começar, 30% na metade do projeto e 30% na entrega, por Pix ou transferência.</p></details><details><summary>Preciso ter CNPJ?</summary><p>Não. Atendo pessoa física e empresa.</p></details><details><summary>Quanto tempo leva?</summary><p>Depende do serviço: um site-catálogo fica pronto em 2 dias úteis depois de receber fotos, nomes e preços; um sistema leva 3 a 6 semanas, definido no escopo. O prazo combinado vai escrito no orçamento.</p></details><details><summary>E se eu não gostar?</summary><p>Você aprova antes de pagar a parte final. Duas rodadas de ajustes incluídas antes da entrega.</p></details></div>
+    <p class="mais"><a class="link-seta" href="./perguntas-frequentes/">Todas as perguntas</a></p>
+  </div>
+</section>
+<section class="faixa faixa-escura chamada-final">
+  <div class="grade">
+    <h2>Conte o que você precisa. Eu respondo com prazo e preço.</h2>
+    <div class="acoes">
+      <a class="botao botao-acao" href="./orcamento/" data-evento="cta_orcamento" data-local="chamada-final">Pedir orçamento</a>
+      <a class="botao botao-contorno-claro" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="chamada-final">Falar no WhatsApp</a>
     </div>
-    <p class="bg">I studied Production Engineering at UEPA for five semesters, which is where the math and physics come from, and left before finishing. Portuguese is my first language, and I speak English fluently.</p>
+    <p class="nota-clara">Segunda a sexta, das 9h às 18h (horário de Belém). Respondo pedidos de orçamento em até 1 dia útil.</p>
   </div>
 </section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Let's talk.</h2>
-    <p class="say">WhatsApp is the fastest way to reach me, in the US and in Brazil.</p>
-    <ul class="ways">
-      <li><a class="wa" href="https://wa.me/5591992875776"><b>WhatsApp</b><span>+55 91 99287-5776</span></a></li>
-      <li><a href="tel:+5591992875776"><b>Phone</b><span>+55 91 99287-5776</span></a></li>
-      <li><a href="mailto:vpaes.freire02@gmail.com"><b>Email</b><span>vpaes.freire02@gmail.com</span></a></li>
-      <li><a href="https://www.linkedin.com/in/viniciuspaesfreire/"><b>LinkedIn</b><span>linkedin.com/in/viniciuspaesfreire</span></a></li>
-      <li><a href="https://github.com/prinny2"><b>GitHub</b><span>github.com/prinny2</span></a></li>
-      <li><a href="vinicius-freire-resume.pdf"><b>Resume</b><span>Download the PDF</span></a></li>
-    </ul>
+</main>
+<footer class="rodape">
+  <div class="grade rodape-grade">
+    <div class="rodape-chamada">
+      <p class="rodape-titulo">Tem um processo que dá para resolver com tecnologia?</p>
+      <div class="acoes">
+        <a class="botao botao-acao" href="./orcamento/" data-evento="cta_orcamento" data-local="rodape">Pedir orçamento</a>
+        <a class="botao botao-contorno-claro" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="rodape">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <p class="rodape-rotulo">Soluções</p>
+      <ul><li><a href="./sites-para-restaurantes/">Sites para restaurantes</a></li><li><a href="./sites-para-lojas/">Sites para lojas</a></li><li><a href="./sites-institucionais/">Sites institucionais</a></li><li><a href="./ia-para-clinicas/">IA para clínicas</a></li><li><a href="./automacao-empresarial/">Automação empresarial</a></li><li><a href="./sistemas-personalizados/">Sistemas personalizados</a></li><li><a href="./desenvolvedor-belem/">Desenvolvedor em Belém</a></li></ul>
+    </div>
+    <div>
+      <p class="rodape-rotulo">Site</p>
+      <ul>
+        <li><a href="./servicos/">Serviços</a></li><li><a href="./projetos/">Projetos</a></li><li><a href="./demonstracoes/">Demonstrações</a></li><li><a href="./como-contratar/">Como contratar</a></li><li><a href="./sobre/">Sobre</a></li>
+        <li><a href="./perguntas-frequentes/">Perguntas frequentes</a></li>
+        <li><a href="./contato/">Contato</a></li>
+        <li><a href="./en/" hreflang="en" lang="en">Portfolio in English</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="rodape-rotulo">Contato</p>
+      <ul>
+        <li><a href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener">WhatsApp (91) 99287-5776</a></li>
+        <li><a href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a></li>
+        <li><a href="https://github.com/prinny2" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/viniciuspaesfreire/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
-</section>
+  <div class="grade rodape-base">
+    <p>Vinícius Freire · Belém, Pará · atendimento em todo o Brasil</p>
+    <p>Pesquisa em geociência: <a href="https://resonanza.com.br" target="_blank" rel="noopener">resonanza.com.br</a></p>
+  </div>
+  <a class="whats-fixo" href="https://wa.me/5591992875776?text=Ol%C3%A1%2C%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-evento="whatsapp_direto" data-local="fixo">WhatsApp</a>
+</footer>
+<script type="module" src="./assets/js/site.js"></script>
 
-<script>
-(function () {
-  var S = [
-    { m: { en: "Hi! How much is Botox?", pt: "Oi! Quanto fica o botox?" }, r: [
-      { en: "Hi, lovely! 😊 The price of Botox depends on the assessment and your goal, like smoothing your forehead or expression lines. What made you consider Botox?",
-        pt: "Oi, linda! 😊 O valor do botox depende da avaliação e do seu objetivo, como suavizar a testa ou as linhas de expressão. O que te motivou a considerar o botox?" },
-      { en: "Hi, lovely! The price of Botox varies with the assessment of your muscles and what you want, like smoothing your forehead or crow's feet. Every case is different, and we want you to end up with a natural result. Which areas would you like to treat?",
-        pt: "Oi, linda! O preço do botox varia conforme a avaliação da sua musculatura e o objetivo desejado, como suavizar a testa ou os pés de galinha. Cada caso é único e queremos garantir que você fique com um resultado natural. Que áreas você gostaria de tratar?" },
-      { en: "Hi, lovely! The price of Botox depends on the assessment, because we need to understand your goals and your muscles. Want me to find a time for that assessment so we can talk about what worries you? 💖",
-        pt: "Oi, linda! O valor do botox depende da avaliação, pois precisamos entender seus objetivos e a musculatura. Quer que eu veja um horário para você fazer essa avaliação e conversarmos sobre o que te preocupa? 💖" }
-    ] },
-    { m: { en: "I'll think about it and let you know, ok?", pt: "Vou pensar e te aviso, tá?" }, r: [
-      { en: "Hi, lovely! 😊 I'm rooting for you to make the best decision. If you need more information or have any questions, I'm here! How about booking an assessment so we can talk about your goals?",
-        pt: "Oi, linda! 😊 Fico aqui torcendo para que você tome a melhor decisão. Se precisar de mais informações ou tiver alguma dúvida, estou à disposição! Que tal agendarmos uma avaliação para conversarmos melhor sobre suas metas?" },
-      { en: "Hi, lovely! I understand it's an important decision. Remember that every case is different, and an assessment can help figure out what's best for you. Can I help you book a time?",
-        pt: "Oi, linda! Compreendo que é uma decisão importante. Lembre-se de que cada caso é único e uma avaliação pode ajudar a entender o que é melhor para você. Posso te ajudar a agendar um horário?" },
-      { en: "Hi, lovely! Hope you're well! 😊 If you need help deciding, how about booking an assessment? That way I can better understand what you need and help with what's best for you. Morning or afternoon?",
-        pt: "Oi, linda! Espero que esteja bem! 😊 Se precisar de apoio para decidir, que tal agendarmos uma avaliação? Assim, posso entender melhor suas necessidades e te ajudar no que for melhor. Prefere manhã ou tarde?" }
-    ] }
-  ];
-  var chat = document.getElementById('chat'), tabs = document.getElementById('tabs'), chips = document.getElementById('chips'), lang = document.getElementById('lang');
-  var s = 0, t = 0, L = 'en', timer = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function bub(cls, text, note) {
-    var d = document.createElement('div'); d.className = 'bub ' + cls; d.textContent = text;
-    if (note) { var n = document.createElement('small'); n.textContent = note; d.appendChild(n); }
-    chat.appendChild(d); return d;
-  }
-  function reply() {
-    var old = chat.querySelector('.bub.out'); if (old) old.remove();
-    bub('out', S[s].r[t][L], 'Draft from LeadBellus. A person reviews and sends.');
-  }
-  function play() {
-    clearTimeout(timer); chat.textContent = '';
-    bub('in', S[s].m[L]);
-    if (still) { reply(); return; }
-    var d = document.createElement('div'); d.className = 'bub in';
-    d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-    timer = setTimeout(function () { chat.appendChild(d); timer = setTimeout(function () { d.remove(); reply(); }, 1100); }, 450);
-  }
-  function press(box, attr, v) { [].forEach.call(box.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) == v); }); }
-  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; t = +b.dataset.i; press(tabs, 'data-i', t); reply(); });
-  chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; s = +b.dataset.s; press(chips, 'data-s', s); play(); });
-  lang.addEventListener('click', function () { L = L === 'en' ? 'pt' : 'en'; lang.textContent = L === 'en' ? 'See the Portuguese' : 'See the English'; clearTimeout(timer); chat.textContent = ''; bub('in', S[s].m[L]); reply(); });
-  play();
-
-})();
-</script>
 </body>
 </html>
