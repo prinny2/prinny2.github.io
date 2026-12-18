@@ -101,3 +101,20 @@ test('o site gerado na raiz está em dia com o código', () => {
 test('o portfólio em inglês e os PDFs continuam nos mesmos endereços', () => {
   for (const f of ['en/index.html', 'case-studies.html', 'case-studies.pdf', 'vinicius-freire-resume.pdf', 'lb.jpg', 'rz.jpg', 'photo.jpg']) assert.ok(existsSync(join(raiz, f)), f);
 });
+
+test('o portfólio atualizado funciona em /en/', () => {
+  const html = readFileSync(join(raiz, 'en/index.html'), 'utf8');
+  assert.equal(tag(html, /<link rel="canonical" href="([^"]+)">/), 'https://prinny2.github.io/en/');
+  assert.ok(html.includes('Orquestra'));
+  for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
+    for (const entry of match[1].split(',')) {
+      const alvo = entry.trim().split(/\s+/)[0];
+      if (/^(https?:|mailto:|tel:|data:|#)/.test(alvo)) continue;
+      const arq = join(raiz, 'en', alvo);
+      assert.ok(existsSync(arq), `portfólio: recurso ausente ${alvo}`);
+    }
+  }
+  for (const match of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(html.includes(`id="${match[1]}"`), `portfólio: seção ausente ${match[1]}`);
+  }
+});

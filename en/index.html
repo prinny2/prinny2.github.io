@@ -1,383 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pt-title="Vinícius Freire · ResonAnza e Orquestra" data-pt-desc="Fundador da ResonAnza. Registros antigos de poços transformados em informação rastreável sobre água subterrânea.">
 <head>
-<base href="/">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vinícius Freire, AI engineer</title>
-<meta name="description" content="I build whole products on my own, from the database to the checkout page. Looking for an early engineering role, remote from Brazil.">
-<meta property="og:title" content="Vinícius Freire, AI engineer">
-<meta property="og:description" content="LeadBellus, ResonAnza and the rest of what I've built. Try the product right on the page.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://prinny2.github.io/lb.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-:root {
-  --acai: #2b0f40; --acai2: #431a5f; --acai3: #5a2a7a;
-  --mango: #ffb627; --lilac: #e8dcf5;
-  --paper: #fbf9fe; --ink: #1d1029; --quiet: #5e5270; --line: #e4dcee;
-  --navy: #0b1a36; --navy2: #132748; --gold: #e0ad66;
-  --forest: #06211a; --forest2: #0c3227; --mint: #4fe0ad; --pale: #b4d6c9;
-  --wa: #1fa855;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Hanken Grotesk", system-ui, sans-serif; }
-h1, h2, h3 { font-family: "Familjen Grotesk", system-ui, sans-serif; font-weight: 700; margin: 0; letter-spacing: -.02em; }
-p { margin: 0 0 14px; }
-a { color: inherit; }
-img { display: block; max-width: 100%; height: auto; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: min(1160px, 100%); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
-
-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-nav .name { font: 700 1.15rem "Familjen Grotesk", sans-serif; text-decoration: none; }
-nav ul { display: flex; gap: 26px; margin: 0; padding: 0; list-style: none; font-weight: 500; }
-nav ul a { text-decoration: none; opacity: .85; }
-nav ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-
-.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .12s ease; }
-.btn:hover { transform: translateY(-1px); }
-.btn.primary { background: var(--mango); color: var(--ink); }
-.btn.line { border: 1.5px solid currentColor; }
-.btn svg { width: 19px; height: 19px; fill: currentColor; }
-
-.hero { background: var(--acai); color: #fff; background-image: radial-gradient(900px 500px at 88% -5%, var(--acai3), transparent 70%); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; padding: 34px 0 84px; }
-.who { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-.who img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mango); }
-.who b { display: block; font-size: 1.1rem; }
-.who span { color: var(--lilac); font-size: .98rem; }
-h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; margin-bottom: 24px; }
-.lede { font-size: clamp(1.16rem, 2.1vw, 1.36rem); line-height: 1.45; color: #f3ecfa; max-width: 34em; }
-.trip { color: var(--lilac); max-width: 36em; margin-bottom: 26px; }
-.trip a { color: var(--mango); font-weight: 600; text-underline-offset: 3px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
-.facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; padding: 22px 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,.2); }
-.facts b { display: block; font: 700 1.9rem/1.1 "Familjen Grotesk", sans-serif; color: var(--mango); }
-.facts span { color: var(--lilac); font-size: .95rem; }
-
-.demo { margin: 0; }
-.phone { width: min(372px, 100%); margin: 0 auto; background: #0b141a; border-radius: 34px; border: 9px solid #15101d; box-shadow: 0 30px 70px rgba(0,0,0,.45); overflow: hidden; color: #e9edef; }
-.ph-head { display: flex; align-items: center; gap: 10px; padding: 12px 15px; background: #202c33; }
-.ph-head i { width: 36px; height: 36px; border-radius: 50%; background: var(--acai3); display: grid; place-items: center; font: 600 1rem "Hanken Grotesk", sans-serif; }
-.ph-head b { display: block; font-size: .98rem; line-height: 1.2; }
-.ph-head small { color: #8696a0; }
-.ph-body { min-height: 330px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; background: #0b141a; font-size: .96rem; line-height: 1.42; }
-.bub { max-width: 88%; padding: 8px 11px; border-radius: 10px; animation: pop .22s ease both; }
-.bub.in { align-self: flex-start; background: #202c33; border-top-left-radius: 2px; }
-.bub.out { align-self: flex-end; background: #005c4b; border-top-right-radius: 2px; }
-.bub small { display: block; margin-top: 4px; color: #a9c9c1; font-size: .76rem; }
-.dots { display: inline-flex; gap: 4px; padding: 3px 1px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: #8696a0; animation: blink 1s infinite; }
-.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
-@keyframes blink { 50% { opacity: .3; } }
-@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.ph-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #202c33; }
-.ph-tabs button { background: none; border: 0; border-top: 2.5px solid transparent; color: #aebac1; padding: 12px 4px; font: 600 .86rem "Hanken Grotesk", sans-serif; cursor: pointer; }
-.ph-tabs button[aria-pressed="true"] { color: var(--mango); border-top-color: var(--mango); }
-.ctl { width: min(372px, 100%); margin: 16px auto 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.chips button { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 7px 13px; font: 500 .9rem "Hanken Grotesk", sans-serif; cursor: pointer; }
-.chips button[aria-pressed="true"] { background: var(--mango); border-color: var(--mango); color: var(--ink); }
-.ctl p { font-size: .88rem; color: var(--lilac); margin: 0; }
-.ctl button.lang { background: none; border: 0; color: var(--mango); padding: 0; font: 600 .88rem "Hanken Grotesk", sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-
-.room { padding: 92px 0; }
-.room h2 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; margin-bottom: 14px; }
-.tag { font-size: 1.14rem; max-width: 40em; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; font-weight: 600; }
-.split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 52px; align-items: center; margin-bottom: 52px; }
-.browser { border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
-.browser .bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; background: #e7e3ec; color: #4b4556; font-size: .8rem; }
-.browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #c6bfd0; }
-.browser .bar span { margin-left: 10px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; }
-.grid h3 { font-size: 1.14rem; letter-spacing: -.01em; margin-bottom: 5px; }
-.grid p { margin: 0; font-size: 1rem; }
-.status { margin: 48px 0 0; padding: 18px 22px; border-radius: 12px; font-size: 1.06rem; }
-.status b { font-weight: 600; }
-
-.lb { background: var(--navy); color: #f2f4f9; background-image: radial-gradient(800px 420px at 95% 0, var(--navy2), transparent 70%); }
-.lb h2, .lb .grid h3 { color: var(--gold); }
-.lb .tag, .lb .grid p { color: #d6ddea; }
-.lb .links a { color: var(--gold); }
-.lb .status { background: var(--navy2); }
-
-.rz { background: var(--forest); color: #edf8f3; background-image: radial-gradient(800px 420px at 5% 0, var(--forest2), transparent 70%); }
-.rz h2, .rz .grid h3 { color: var(--mint); }
-.rz .tag, .rz .grid p, .rz .story p { color: #cde3da; }
-.rz .links a { color: var(--mint); }
-.rz .status { background: var(--forest2); }
-.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; margin: 0 0 40px; align-items: center; }
-.rz .facts { margin: 0 0 26px; } .rz .facts b { color: var(--mint); } .rz .facts span { color: #cde3da; }
-.rz .info { margin: 0; max-width: 520px; justify-self: center; } .rz .info img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
-.rz .note { background: var(--forest2); border-radius: 14px; padding: 22px 22px 22px 8px; } .rz .note ul { margin: 0; color: #cde3da; } .rz .note li + li { margin-top: 10px; }
-.story h3 { font-size: 1.8rem; color: #fff; margin-bottom: 10px; line-height: 1.15; }
-
-.more h2 { font-size: clamp(2rem, 4.4vw, 2.9rem); margin-bottom: 30px; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-.card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--acai); }
-.card p { margin: 0; color: var(--quiet); font-size: 1rem; }
-.card a { color: var(--acai2); font-weight: 600; }
-.dec { display: flex; gap: 6px; margin-bottom: 14px; }
-.dec span { padding: 3px 10px; border-radius: 999px; font: 600 .8rem "Hanken Grotesk", sans-serif; }
-.dec .a { background: #d6f5e6; color: #0d6b45; } .dec .r { background: #fff0cc; color: #7a5600; } .dec .x { background: #fbdcdc; color: #8f2424; }
-
-.stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
-.stack div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
-.stack b { font-weight: 600; color: var(--acai); }
-.bg { max-width: 44em; margin-top: 34px; color: var(--quiet); }
-
-.contact { background: var(--acai); color: #fff; padding: 88px 0; background-image: radial-gradient(800px 420px at 12% 110%, var(--acai3), transparent 70%); }
-.contact h2 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); line-height: 1; margin-bottom: 14px; }
-.contact .say { color: var(--lilac); max-width: 38em; font-size: 1.14rem; }
-.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
-.ways a { display: block; height: 100%; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.08); text-decoration: none; transition: background .12s ease; }
-.ways a:hover { background: rgba(255,255,255,.16); }
-.ways a.wa { background: var(--wa); }
-.ways a.wa:hover { background: #24bb60; }
-.ways b { display: block; font-weight: 600; margin-bottom: 2px; }
-.ways span { color: #f3ecfa; font-size: .98rem; overflow-wrap: anywhere; }
-
-@media (max-width: 920px) {
-  .hero-grid, .split, .story { grid-template-columns: 1fr; gap: 40px; }
-  .hero-grid { padding: 16px 0 60px; }
-  .grid, .cards, .ways { grid-template-columns: repeat(2, 1fr); }
-  .stack { grid-template-columns: 1fr; }
-  .room { padding: 68px 0; }
-}
-@media (max-width: 560px) {
-  nav ul li:not(:last-child) { display: none; }
-  .grid, .cards, .ways { grid-template-columns: 1fr; }
-  .stack div { grid-template-columns: 1fr; gap: 0; }
-  .facts { gap: 12px 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .bub, .dots i, .btn { animation: none; transition: none; }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vinícius Freire · ResonAnza and Orquestra</title>
+<meta name="description" content="Founder of ResonAnza. Old public well records turned into traceable information on groundwater. AI engineer, Python and TypeScript.">
+<meta name="theme-color" content="#04140f"><meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://prinny2.github.io/en/">
+<script>(function(){try{var t=localStorage.getItem('rz-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('rz-lang')||(/[?&]lang=pt/.test(location.search)?'pt':'');if(l==='pt')document.documentElement.dataset.lang='pt';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.who{display:flex;gap:14px;align-items:center;margin-bottom:8px}.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line2)}.who b{display:block}.who span{color:var(--mut);font-size:15px}.pipe h3{font-size:16px}@media(max-width:1000px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe li::after{display:none}}@media(max-width:560px){.pipe{grid-template-columns:1fr}}@media(min-width:821px){.front{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1000px){.pipe li::after{display:none!important}}</style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="name" href="#top">Vinícius Freire</a>
-      <ul>
-        <li><a href="case-studies.html">Case studies</a></li>
-        <li><a href="#leadbellus">LeadBellus</a></li>
-        <li><a href="#resonanza">ResonAnza</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="hero-grid" id="top">
-      <div>
-        <div class="who">
-          <img src="photo.jpg" alt="Vinícius Freire" width="148" height="148">
-          <div><b>Vinícius Freire</b><span>AI engineer from Belém, Brazil</span></div>
-        </div>
-        <h1>I build whole products on my own.</h1>
-        <p class="lede">From the database to the checkout page. This year I shipped an AI sales tool for clinics and a data platform that reads old oil-well records to map groundwater.</p>
-        <p class="trip">I'm looking for a contract role in AI and Python, remote from Brazil (UTC−3), in fluent English. The <a href="case-studies.html">case studies</a> show how I work.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://wa.me/5591992875776"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>WhatsApp me</a>
-          <a class="btn line" href="case-studies.html">Case studies</a>
-          <a class="btn line" href="vinicius-freire-resume.pdf">Resume</a>
-        </div>
-        <ul class="facts">
-          <li><b>3</b><span>products built in 2026</span></li>
-          <li><b>1,000+</b><span>automated tests</span></li>
-          <li><b>~52,000</b><span>public well documents read by OCR</span></li>
-        </ul>
-      </div>
-      <figure class="demo" aria-label="Interactive LeadBellus demo">
-        <div class="phone">
-          <div class="ph-head"><i aria-hidden="true">C</i><div><b>Clinic client</b><small>WhatsApp</small></div></div>
-          <div class="ph-body" id="chat" aria-live="polite"></div>
-          <div class="ph-tabs" id="tabs">
-            <button type="button" data-i="0" aria-pressed="true">Gentle</button>
-            <button type="button" data-i="1" aria-pressed="false">Consultative</button>
-            <button type="button" data-i="2" aria-pressed="false">Closing</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <div class="chips" id="chips">
-            <button type="button" data-s="0" aria-pressed="true">Asks the price</button>
-            <button type="button" data-s="1" aria-pressed="false">"I'll think about it"</button>
-          </div>
-          <p>Real replies from LeadBellus, translated. <button type="button" class="lang" id="lang">See the Portuguese</button></p>
-        </div>
-      </figure>
-    </div>
-  </div>
-</div>
-
-<section class="room lb" id="leadbellus">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <h2>LeadBellus</h2>
-        <p class="tag">Aesthetic clinics in Brazil sell over WhatsApp. LeadBellus turns a client's message into three replies in the clinic's tone. Someone on the team picks one and sends it.</p>
-        <div class="links"><a href="https://www.leadbellus.com.br">Try it live</a><a href="https://github.com/prinny2/leadvitta-app">Read the code</a></div>
-      </div>
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>leadbellus.com.br</span></div>
-        <img src="lb.jpg" alt="LeadBellus landing page" width="1920" height="1140" loading="lazy">
-      </div>
-    </div>
-    <div class="grid">
-      <div><h3>The whole app</h3><p>Next.js 16, React 19, TypeScript and Firestore, built and run alone. In production on AWS EC2, in Docker behind Caddy, deployed by GitHub Actions on every push.</p></div>
-      <div><h3>LLM fallback chain</h3><p>OpenAI, Claude and Gemini with timeouts and retries, so one provider going down doesn't stop the product.</p></div>
-      <div><h3>Output checks</h3><p>Flags what a clinic must not say, like guaranteed results or diagnoses. It still misses things, so I keep adding rules.</p></div>
-      <div><h3>Billing</h3><p>Stripe subscriptions in live mode, with idempotent webhooks and a free tier enforced in a Firestore transaction.</p></div>
-      <div><h3>WhatsApp integration</h3><p>Meta's Cloud API and Z-API. Messages land in an inbox, the AI drafts a reply, and a person always presses Send.</p></div>
-      <div><h3>Tests</h3><p>400+ Vitest tests with network calls mocked, and a demo mode that runs the app with no API keys.</p></div>
-    </div>
-    <p class="status"><b>Where it stands:</b> live at R$97 a month and pre-revenue. The software works. Getting clinics to try it is the hard part, and it's what I'm working on now.</p>
-  </div>
-</section>
-
-<section class="room rz" id="resonanza">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <h2>ResonAnza</h2>
-        <p class="tag">Decades of public oil-exploration records, read again to find groundwater near Brazil's onshore oil fields. Orquestra is the machine that does the reading.</p>
-        <ul class="facts">
-          <li><b>~52,000</b><span>public ANP well documents read by OCR</span></li>
-          <li><b>156,000</b><span>public water wells</span></li>
-          <li><b>24 m</b><span>median error on the aquifer top, blind test</span></li>
-        </ul>
-        <div class="links"><a href="https://resonanza.com.br">Visit the site</a><a href="case-studies.html#resonanza">Read the case study</a></div>
-      </div>
-      <figure class="info"><img src="acu-infographic.jpg" alt="Map of the Açu aquifer in the onshore Potiguar Basin from 451 oil-well records on a 1-km grid: depth to the aquifer top, the 90% prediction interval, and the best places to measure next." width="1080" height="1350" loading="lazy"></figure>
-    </div>
-    <div class="story">
-      <div>
-        <h3>A map, a blind test, and what is still preliminary.</h3>
-        <p>451 legacy oil-well records became a map of the Açu aquifer on a 1-km grid. I tested it blind, hiding whole 15-km blocks: 24 m median error on the aquifer top, and the 90% prediction interval covered 89% of the hidden wells. Base and thickness still sit about 84 m from published studies, so they stay labeled preliminary.</p>
-      </div>
-      <div class="note">
-        <ul>
-          <li>About 7,600 oil wells reach deeper than the aquifer; casing and cement are documented for 63. That is a documentation gap, not evidence of failure.</li>
-          <li>Geothermal gradients from 2,910 wells come out at about 26–29 °C/km (assuming INMET surface temperatures), correcting an older conclusion drawn from 5 to 12 wells.</li>
-          <li>Salinity from well logs does not yet beat a depth-only baseline, so it is paused.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grid">
-      <div><h3>Orquestra, the machine</h3><p>A Swift app on macOS and Python jobs scheduled with launchd that download the public records, OCR them, rerun the blind tests and rebuild the maps.</p></div>
-      <div><h3>Models</h3><p>Geostatistics with kriging and Gaussian processes, a prediction interval for every cell, and blind tests by spatial block so nearby wells cannot leak into the score.</p></div>
-      <div><h3>Stack</h3><p>Python, Swift/macOS, local LLM (Ollama), OCR, geostatistics (kriging, Gaussian processes), launchd automation.</p></div>
-    </div>
-    <p class="status"><b>Where it stands:</b> early stage. Every number keeps its source and is labeled measured or modeled, and preliminary results are published as preliminary.</p>
-  </div>
-</section>
-
-<section class="room more">
-  <div class="wrap">
-    <h2>Also built</h2>
-    <p class="bg" style="margin:-14px 0 28px">Two more in depth, an LLM question engine that must quote its legal sources and real-time audio leveling in C, are in the <a href="case-studies.html">case studies</a>.</p>
-    <div class="cards">
-      <div class="card">
-        <div class="dec" aria-hidden="true"><span class="a">accept</span><span class="r">review</span><span class="x">reject</span></div>
-        <h3>lead-intelligence</h3>
-        <p>Lead qualification for Brazilian solar installers. A Python rules engine gives every decision with its reasons, and a FastAPI service adds LLM scoring. <a href="https://github.com/prinny2/lead-intelligence">Open source</a>.</p>
-      </div>
-      <div class="card">
-        <h3>Iara</h3>
-        <p>A voice assistant for macOS in TypeScript. It runs on Claude, Gemini or local models, asks before changing anything, and keeps its memory in a markdown file you can edit. Private repo, happy to show it.</p>
-      </div>
-      <div class="card">
-        <h3>PDF engine</h3>
-        <p>Python, Jinja and Playwright. One command turns a YAML file into a branded proposal or campaign report for small local clients.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="room more" id="stack" style="padding-top:0">
-  <div class="wrap">
-    <h2>What I've shipped with</h2>
-    <div class="stack">
-      <div><b>Languages</b><span>TypeScript, Python, JavaScript, SQL</span></div>
-      <div><b>Product</b><span>Next.js, React, Node.js, FastAPI, Tailwind</span></div>
-      <div><b>Data</b><span>Firestore, PostgreSQL, Supabase, SQLite, pandas, NumPy, SciPy</span></div>
-      <div><b>AI</b><span>OpenAI, Claude and Gemini APIs, Ollama, Claude Code, Codex</span></div>
-      <div><b>Payments</b><span>Stripe, WhatsApp through Meta's Cloud API and Z-API</span></div>
-      <div><b>Infrastructure</b><span>AWS (EC2, Lightsail), Google Cloud Run, Firebase, Docker Compose, Caddy, GitHub Actions</span></div>
-    </div>
-    <p class="bg">I studied Production Engineering at UEPA for five semesters, which is where the math and physics come from, and left before finishing. Portuguese is my first language, and I speak English fluently.</p>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Let's talk.</h2>
-    <p class="say">WhatsApp is the fastest way to reach me, in the US and in Brazil.</p>
-    <ul class="ways">
-      <li><a class="wa" href="https://wa.me/5591992875776"><b>WhatsApp</b><span>+55 91 99287-5776</span></a></li>
-      <li><a href="tel:+5591992875776"><b>Phone</b><span>+55 91 99287-5776</span></a></li>
-      <li><a href="mailto:vpaes.freire02@gmail.com"><b>Email</b><span>vpaes.freire02@gmail.com</span></a></li>
-      <li><a href="https://www.linkedin.com/in/viniciuspaesfreire/"><b>LinkedIn</b><span>linkedin.com/in/viniciuspaesfreire</span></a></li>
-      <li><a href="https://github.com/prinny2"><b>GitHub</b><span>github.com/prinny2</span></a></li>
-      <li><a href="vinicius-freire-resume.pdf"><b>Resume</b><span>Download the PDF</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<script>
-(function () {
-  var S = [
-    { m: { en: "Hi! How much is Botox?", pt: "Oi! Quanto fica o botox?" }, r: [
-      { en: "Hi, lovely! 😊 The price of Botox depends on the assessment and your goal, like smoothing your forehead or expression lines. What made you consider Botox?",
-        pt: "Oi, linda! 😊 O valor do botox depende da avaliação e do seu objetivo, como suavizar a testa ou as linhas de expressão. O que te motivou a considerar o botox?" },
-      { en: "Hi, lovely! The price of Botox varies with the assessment of your muscles and what you want, like smoothing your forehead or crow's feet. Every case is different, and we want you to end up with a natural result. Which areas would you like to treat?",
-        pt: "Oi, linda! O preço do botox varia conforme a avaliação da sua musculatura e o objetivo desejado, como suavizar a testa ou os pés de galinha. Cada caso é único e queremos garantir que você fique com um resultado natural. Que áreas você gostaria de tratar?" },
-      { en: "Hi, lovely! The price of Botox depends on the assessment, because we need to understand your goals and your muscles. Want me to find a time for that assessment so we can talk about what worries you? 💖",
-        pt: "Oi, linda! O valor do botox depende da avaliação, pois precisamos entender seus objetivos e a musculatura. Quer que eu veja um horário para você fazer essa avaliação e conversarmos sobre o que te preocupa? 💖" }
-    ] },
-    { m: { en: "I'll think about it and let you know, ok?", pt: "Vou pensar e te aviso, tá?" }, r: [
-      { en: "Hi, lovely! 😊 I'm rooting for you to make the best decision. If you need more information or have any questions, I'm here! How about booking an assessment so we can talk about your goals?",
-        pt: "Oi, linda! 😊 Fico aqui torcendo para que você tome a melhor decisão. Se precisar de mais informações ou tiver alguma dúvida, estou à disposição! Que tal agendarmos uma avaliação para conversarmos melhor sobre suas metas?" },
-      { en: "Hi, lovely! I understand it's an important decision. Remember that every case is different, and an assessment can help figure out what's best for you. Can I help you book a time?",
-        pt: "Oi, linda! Compreendo que é uma decisão importante. Lembre-se de que cada caso é único e uma avaliação pode ajudar a entender o que é melhor para você. Posso te ajudar a agendar um horário?" },
-      { en: "Hi, lovely! Hope you're well! 😊 If you need help deciding, how about booking an assessment? That way I can better understand what you need and help with what's best for you. Morning or afternoon?",
-        pt: "Oi, linda! Espero que esteja bem! 😊 Se precisar de apoio para decidir, que tal agendarmos uma avaliação? Assim, posso entender melhor suas necessidades e te ajudar no que for melhor. Prefere manhã ou tarde?" }
-    ] }
-  ];
-  var chat = document.getElementById('chat'), tabs = document.getElementById('tabs'), chips = document.getElementById('chips'), lang = document.getElementById('lang');
-  var s = 0, t = 0, L = 'en', timer = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function bub(cls, text, note) {
-    var d = document.createElement('div'); d.className = 'bub ' + cls; d.textContent = text;
-    if (note) { var n = document.createElement('small'); n.textContent = note; d.appendChild(n); }
-    chat.appendChild(d); return d;
-  }
-  function reply() {
-    var old = chat.querySelector('.bub.out'); if (old) old.remove();
-    bub('out', S[s].r[t][L], 'Draft from LeadBellus. A person reviews and sends.');
-  }
-  function play() {
-    clearTimeout(timer); chat.textContent = '';
-    bub('in', S[s].m[L]);
-    if (still) { reply(); return; }
-    var d = document.createElement('div'); d.className = 'bub in';
-    d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-    timer = setTimeout(function () { chat.appendChild(d); timer = setTimeout(function () { d.remove(); reply(); }, 1100); }, 450);
-  }
-  function press(box, attr, v) { [].forEach.call(box.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) == v); }); }
-  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; t = +b.dataset.i; press(tabs, 'data-i', t); reply(); });
-  chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; s = +b.dataset.s; press(chips, 'data-s', s); play(); });
-  lang.addEventListener('click', function () { L = L === 'en' ? 'pt' : 'en'; lang.textContent = L === 'en' ? 'See the Portuguese' : 'See the English'; clearTimeout(timer); chat.textContent = ''; bub('in', S[s].m[L]); reply(); });
-  play();
-
-})();
-</script>
+<a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./">Vinícius <span>Freire</span></a>
+<nav class="nav" aria-label="Sections"><a href="#resonanza" data-pt="ResonAnza">ResonAnza</a><a href="#orquestra" data-pt="Orquestra">Orquestra</a><a href="#other" data-pt="Outros projetos">Other work</a><a href="#stack" data-pt="Tecnologias">Stack</a><a href="#contact" data-pt="Contato">Contact</a></nav>
+<div class="tools"><button class="btn-i" id="lang" type="button" aria-label="Ver em português" data-pt-aria="View in English"><span class="l-en">EN</span><span aria-hidden="true">·</span><span class="l-pt">PT</span></button>
+<button class="btn-i" id="theme" type="button" aria-label="Switch light or dark theme" data-pt-aria="Alternar tema claro ou escuro"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<details class="menu" id="menu"><summary class="btn-i" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="menu-p" aria-label="Sections"><a href="#resonanza" data-pt="ResonAnza">ResonAnza</a><a href="#orquestra" data-pt="Orquestra">Orquestra</a><a href="#other" data-pt="Outros projetos">Other work</a><a href="#stack" data-pt="Tecnologias">Stack</a><a href="#contact" data-pt="Contato">Contact</a></nav></details></div>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<div class="hero-grid"><div>
+<div class="who"><img src="../photo.jpg" alt="Vinícius Freire" width="64" height="64"><div><b>Vinícius Freire</b><span data-pt="Fundador da ResonAnza · engenheiro de IA · Belém">Founder of ResonAnza · AI engineer · Belém, Brazil</span></div></div>
+<h1 data-pt="Transformo registros antigos de poços em inteligência sobre &lt;em&gt;água&lt;/em&gt;.">I turn old well records into <em>water</em> intelligence.</h1>
+<p class="lead" data-pt="Fundei a ResonAnza e construí a Orquestra, o sistema por trás dela: lê pastas públicas de poços de petróleo, confere o que extrai, testa os modelos às cegas e guarda a origem de cada número. Também faço trabalhos por contrato em IA e Python, remoto (UTC−3), com inglês fluente.">I founded ResonAnza and built Orquestra, the system behind it: it reads public oil-well files, checks what it extracts, tests its models blind and keeps the source of every number. I also take contract work in AI and Python, remote from Brazil (UTC−3), in fluent English.</p>
+<div class="cta"><a class="btn p" href="https://resonanza.com.br/" data-pt="Abrir resonanza.com.br">Visit resonanza.com.br</a><a class="btn s" href="../vinicius-freire-resume.pdf" data-pt="Currículo">Resume</a><a class="btn s" href="https://wa.me/5591992875776" data-pt="Chamar no WhatsApp">WhatsApp me</a></div>
+</div><div class="stats">
+<div class="stat card"><b data-pt="52.752">52,752</b><span data-pt="pastas públicas de poços da ANP processadas por OCR">public ANP well folders processed by OCR</span><span class='tag l' data-pt="Lido do documento">Read from document</span></div>
+<div class="stat card"><b data-pt="24 m">24 m</b><span data-pt="erro mediano do topo do Açu, em teste cego com blocos de 15 km">median error of the Açu aquifer top, blind test with 15-km spatial blocks</span><span class='tag c' data-pt="Calculado">Calculated</span></div>
+<div class="stat card"><b data-pt="1.303">1,303</b><span data-pt="poços de petróleo a até 1 km de poço de água doce: teto de triagem, não prova de contaminação">oil wells within 1 km of a fresh-water well: a screening ceiling, not proof of contamination</span><span class='tag c' data-pt="Calculado">Calculated</span></div>
+</div></div>
+<figure class="fig card" style="margin-bottom:0"><picture><source media="(max-width: 640px)" srcset="../assets/acu-infographic-mobile.webp"><img src="../assets/acu-infographic-1400.webp" srcset="../assets/acu-infographic-1400.webp 1400w, ../assets/acu-infographic.webp 3000w" sizes="(min-width: 1280px) 1160px, 100vw" width="3000" height="850" alt="Açu aquifer, onshore Potiguar Basin: maps of depth to the top, preliminary thickness and 90% prediction interval, on a 1-km grid inferred from 451 oil-well records."></picture>
+<figcaption class="figcap"><span data-pt="Aquífero Açu, Bacia Potiguar em terra. Topos lidos de 451 poços, grade de 1 km inferida. Base e espessura são preliminares.">Açu aquifer, onshore Potiguar Basin. Tops read from 451 wells, 1-km grid inferred. Base and thickness are preliminary.</span></figcaption></figure>
+</div></section>
+<section class="alt" id="resonanza"><div class="wrap">
+<div class="sec-h"><span class="eyebrow" data-pt="ResonAnza">ResonAnza</span><h2 data-pt="Geociência aplicada à &lt;em&gt;água&lt;/em&gt;, à energia e à integridade de poços.">Applied geoscience for <em>water</em>, energy and well integrity.</h2><p class="lead" data-pt="Décadas de registros públicos de exploração de petróleo, cruzados com 156.075 poços de água públicos. O selo diz até onde cada linha foi testada.">Decades of public oil-exploration records, cross-checked with 156,075 public water wells. The stage label says how far each line has been tested.</p></div>
+<div class="front"><a class="card" href="https://resonanza.com.br/#near"><span class="n" data-pt="1.303">1,303</span><h3 data-pt="Triagem de campos maduros">Screening of mature oil fields</h3><span class='stage ok' data-pt="Demonstração operacional">Operational demonstration</span><p data-pt="Quais poços perto de água doce olhar primeiro. Lista de verificação, não veredito.">Which wells near fresh water to check first. A list for verification, not a verdict.</p></a><a class="card" href="https://resonanza.com.br/#result"><span class="n" data-pt="24 m">24 m</span><h3 data-pt="Onde está o aquífero e a que profundidade">Where the aquifer is, and how deep</h3><span class='stage val' data-pt="Topo validado às cegas; base preliminar">Top validated blind; base preliminary</span><p data-pt="451 poços numa grade de 22.232 células, com incerteza calibrada (89% de cobertura no intervalo de 90%).">451 wells on a grid of 22,232 cells, with calibrated uncertainty (89% coverage of the 90% interval).</p></a><a class="card" href="https://resonanza.com.br/#water"><span class="n" data-pt="7.000">7,000</span><h3 data-pt="Hidroquímica histórica">Historical water chemistry</h3><span class='stage pre' data-pt="Extraído, em revisão">Extracted, under review</span><p data-pt="Laudos de 1.738 poços em 12 bacias, cada um com arquivo e página. A revisão geológica segue em andamento.">Lab reports from 1,738 wells in 12 basins, each with file and page. Geological review is still under way.</p></a><a class="card" href="https://resonanza.com.br/#heat"><span class="n" data-pt="26–29 °C/km">26–29 °C/km</span><h3 data-pt="Gradientes geotérmicos">Geothermal gradients</h3><span class='stage pre' data-pt="Preliminar">Preliminary</span><p data-pt="De 2.910 poços após o controle de qualidade, nas bacias com mais poços.">From 2,910 wells after quality control, in the basins with most wells.</p></a></div><div class="gap" style="margin-top:28px"><figure class="fig card mapa" style="margin:0"><img src="../assets/proximity-map.webp" width="976" height="900" loading="lazy" alt="Map of eastern Brazil with onshore oil wells that have a fresh-water well within 1 km."></figure>
+<div><h3 data-pt="Honestidade por construção">Honest by design</h3>
+<p class="lead" style="margin-top:12px" data-pt="Cada valor é marcado como medido, lido do documento, calculado ou inferido. O que foi testado e não se sustentou fica registrado.">Every value is labelled as measured, read from a document, calculated or inferred. What was tested and did not hold stays on record.</p>
+<div class="callout" data-pt="&lt;b&gt;Exemplo.&lt;/b&gt; Só 67 de 447 poços que atravessam o topo do aquífero têm revestimento documentado abaixo dele. É lacuna de documentação, não evidência de contaminação."><b>Example.</b> Only 67 of 447 wells crossing the aquifer top have casing documented below it. That is a documentation gap, not evidence of contamination.</div>
+<p style="margin-top:14px"><a href="https://resonanza.com.br/pesquisa/" data-pt="Pesquisa, validação e limitações">Research, validation and limitations</a></p></div></div></div></section>
+<section id="orquestra"><div class="wrap">
+<div class="sec-h"><span class="eyebrow" data-pt="Orquestra">Orquestra</span><h2 data-pt="O sistema que transforma registros públicos em valores &lt;em&gt;rastreáveis&lt;/em&gt;.">The system that turns public records into <em>traceable</em> values.</h2><p class="lead" data-pt="Projetei e construí sozinho. Seis etapas, todas repetíveis.">I designed and built it alone. Six stages, each one repeatable.</p></div>
+<ol class="pipe"><li class="card"><h3 data-pt="Coletar">Collect</h3><p data-pt="Cadastros públicos e pastas de poço, guardados com a origem.">Public registries and well folders, kept with their origin.</p></li><li class="card"><h3 data-pt="Ler">Read</h3><p data-pt="Páginas escaneadas viram texto por OCR, com arquivo e página.">Scanned pages become text by OCR, keeping file and page.</p></li><li class="card"><h3 data-pt="Extrair">Extract</h3><p data-pt="Topos de formação, revestimento, cimento, temperatura e análises de água.">Formation tops, casing, cement, temperature and water analyses.</p></li><li class="card"><h3 data-pt="Conferir">Check</h3><p data-pt="Unidades, balanço iônico, releitura da página, revisão humana.">Units, ionic balance, rereading the page, human review.</p></li><li class="card"><h3 data-pt="Testar às cegas">Test blind</h3><p data-pt="Esconde blocos inteiros de 15 km, prevê e compara.">Hide whole 15-km blocks, predict them, compare.</p></li><li class="card"><h3 data-pt="Reportar">Report</h3><p data-pt="Mapas e fichas em que cada número leva seu selo.">Maps and well sheets where every number carries its label.</p></li></ol><div class="g3" style="margin-top:22px"><div class="card feat"><h3 data-pt="App no Mac e painel no celular">Mac app and phone panel</h3><p data-pt="App nativo em Swift e painel web: mapa de poços de petróleo e de água, ficha por poço e andamento das tarefas.">A native Swift app plus a web panel: map of oil and water wells, well-by-well records and live job status.</p></div><div class="card feat"><h3 data-pt="Rotinas que se refazem sozinhas">Pipelines that rerun themselves</h3><p data-pt="Tarefas em Python agendadas com launchd que baixam, fazem OCR, refazem os testes cegos e redesenham os mapas.">Python jobs scheduled with launchd that download, OCR, rerun the blind tests and rebuild the maps.</p></div><div class="card feat"><h3 data-pt="Geoestatística e LLMs">Geostatistics and LLMs</h3><p data-pt="Krigagem e processos gaussianos com intervalo por célula; modelos de linguagem locais e em nuvem para ler documentos, com conferência do que devolvem.">Kriging and Gaussian processes with a prediction interval per cell; local and cloud language models to read documents, with checks on what they return.</p></div></div><p style="margin-top:18px"><a href="https://resonanza.com.br/orquestra/" data-pt="Descrição pública da Orquestra">Public description of Orquestra</a></p></div></section>
+<section class="alt" id="other"><div class="wrap">
+<div class="sec-h"><span class="eyebrow" data-pt="Outros projetos">Other work</span><h2 data-pt="Também construí.">Also built.</h2></div>
+<div class="g4"><div class="card feat"><h3 data-pt="LeadBellus">LeadBellus</h3><p data-pt="Respostas de venda com IA para clínicas de estética no WhatsApp. Next.js, TypeScript, Stripe, AWS. No ar, ainda sem receita.">AI sales replies for aesthetic clinics over WhatsApp. Next.js, TypeScript, Stripe, AWS. Live and pre-revenue.</p><p><a href="https://leadbellus.com.br">leadbellus.com.br</a></p></div><div class="card feat"><h3 data-pt="lead-intelligence">lead-intelligence</h3><p data-pt="Qualificação de leads para instaladores solares: regras em Python que explicam cada decisão, com camada de LLM em FastAPI.">Lead qualification for solar installers: a Python rules engine that explains each decision, with a FastAPI LLM layer.</p><p data-pt="&lt;a href=&quot;https://github.com/prinny2/lead-intelligence&quot;&gt;Código aberto&lt;/a&gt;"><a href="https://github.com/prinny2/lead-intelligence">Open source</a></p></div><div class="card feat"><h3 data-pt="Iara">Iara</h3><p data-pt="Assistente de voz para macOS em TypeScript. Pergunta antes de mudar qualquer coisa.">A voice assistant for macOS in TypeScript. Asks before changing anything.</p></div><div class="card feat"><h3 data-pt="Motor de PDFs">PDF engine</h3><p data-pt="Um comando transforma um arquivo YAML em proposta com a marca. Python, Jinja e Playwright.">One command turns a YAML file into a branded proposal. Python, Jinja and Playwright.</p></div></div><p style="margin-top:18px"><a href="../case-studies.html" data-pt="Estudos de caso">Case studies</a></p></div></section>
+<section id="stack"><div class="wrap">
+<div class="sec-h"><span class="eyebrow" data-pt="Tecnologias">Stack</span><h2 data-pt="Com o que eu entrego.">What I ship with.</h2></div>
+<div class="g3"><div class="card feat"><h3 data-pt="Linguagens">Languages</h3><p>Python, TypeScript, Swift, JavaScript, SQL</p></div><div class="card feat"><h3 data-pt="Dados e modelos">Data and models</h3><p>pandas, NumPy, SciPy, kriging, Gaussian processes, OCR</p></div><div class="card feat"><h3 data-pt="IA">AI</h3><p>Claude, OpenAI and Gemini APIs, Ollama, Claude Code, Codex</p></div><div class="card feat"><h3 data-pt="Produto">Product</h3><p>Next.js, React, Node.js, FastAPI, Tailwind</p></div><div class="card feat"><h3 data-pt="Bancos de dados">Data stores</h3><p>PostgreSQL, Supabase, Firestore, SQLite</p></div><div class="card feat"><h3 data-pt="Infraestrutura">Infrastructure</h3><p>AWS, Google Cloud Run, Docker, Caddy, GitHub Actions</p></div></div><p class="note-s" data-pt="Cursei cinco semestres de Engenharia de Produção na UEPA, de onde vêm a matemática e a física, e saí antes de concluir. Português é minha língua materna e falo inglês fluente.">I studied Production Engineering at UEPA for five semesters, which is where the math and physics come from, and left before finishing. Portuguese is my first language, and I speak English fluently.</p></div></section>
+<section id="contact"><div class="wrap"><div class="cta-band card"><h2 data-pt="Vamos conversar.">Let's talk.</h2>
+<p class="lead" data-pt="WhatsApp é o jeito mais rápido de falar comigo.">WhatsApp is the fastest way to reach me.</p>
+<div class="cta"><a class="btn p" href="https://wa.me/5591992875776" data-pt="WhatsApp +55 91 99287-5776">WhatsApp +55 91 99287-5776</a><a class="btn s" href="mailto:contato@resonanza.com.br">contato@resonanza.com.br</a><a class="btn s" href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a><a class="btn s" href="https://www.linkedin.com/in/viniciuspaesfreire">LinkedIn</a><a class="btn s" href="https://github.com/prinny2">GitHub</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot-b"><span>© 2026 Vinícius Freire · Belém/PA, Brazil</span><span data-pt="Números de 16/12/2026. Pesquisa preliminar é identificada como tal.">Figures as of 16 Dec 2026. Preliminary research is labelled as such.</span></div></div></footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
