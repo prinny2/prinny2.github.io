@@ -89,7 +89,7 @@
 <ul>
 <li><b>OCR:</b> Apple Vision on the Mac (about 52,700 scanned PDFs, one text file each, from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
 <li><b>Benchmark before buying:</b> on doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Vision. Only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards.</li>
-<li><b>Claude with vision, in batches:</b> 471 requests through the Batches API with JSON Schema output and 0 errors. 377 corrections were accepted, each because it matched a total printed on the report. A human decision always overrides the model.</li>
+<li><b>Claude with vision, in batches:</b> 621 requests through the Batches API with JSON Schema output and 0 errors. Of 729 candidate values, 346 corrections and 31 confirmations were accepted, each because it matched the meq/L value printed on the same line. A human decision always overrides the model.</li>
 <li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
 </ul>
 <h3>Fine-tuning a small model, with a frozen test set</h3>
@@ -97,7 +97,7 @@
 <table class="m">
 <tr><th>Variant</th><th>Accuracy</th><th>Invented numbers</th><th>Raw page text</th></tr>
 <tr><td>qwen3:8b, zero-shot</td><td class="n">0.371</td><td class="n">214</td><td class="n">0.172</td></tr>
-<tr><td>qwen3:8b + 5 examples retrieved by embedding</td><td class="n">0.471</td><td class="n">56</td><td class="n">0.233</td></tr>
+<tr><td>qwen3:8b + 3 examples chosen by word overlap</td><td class="n">0.471</td><td class="n">56</td><td class="n">0.233</td></tr>
 <tr><td>LoRA on Qwen3-4B (MLX)</td><td class="n">0.676</td><td class="n">32</td><td class="n">0.241</td></tr>
 </table>
 <p>On raw page text the gain is small. The bottleneck there is the OCR, not the model, and this is the result I report.</p>
@@ -111,7 +111,7 @@
 <li><b>Rewrite once</b>Only the failing reply, with the reason</li>
 <li class="alt"><b>Safe text</b>Still failing: neutral text and a warning to the user</li>
 </ol>
-<p>A person always sends the reply. The AI layer has 185 test cases (counted in the code), with every network call mocked.</p>
+<p>A person always sends the reply. The AI layer has about 180 test cases (counted in the code), with every network call mocked.</p>
 <p><b>Known limits:</b> the timeout does not cancel the losing request; retries do not back off; the fact detector is regex for Portuguese, and its recall on real traffic has not been measured.</p>
 
 <h2>4. Retrieval with citations, and multi-model verification</h2>
