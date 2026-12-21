@@ -73,11 +73,11 @@
 <h3>Evaluation (30 cases: answerable, unanswerable, adversarial)</h3>
 <table class="m">
 <tr><th>Metric</th><th>LLM alone</th><th>Final answer</th></tr>
-<tr><td>Faithfulness to the pack</td><td class="n">0.967</td><td class="n">&mdash;</td></tr>
-<tr><td>Correct answers</td><td class="n">0.833</td><td class="n">0.867</td></tr>
+<tr><td>Answers that passed the verifier</td><td class="n">29 / 30</td><td class="n">&mdash;</td></tr>
+<tr><td>Correct answers</td><td class="n">25 / 30</td><td class="n">26 / 30</td></tr>
 <tr><td>Correct abstention when the pack has no answer</td><td class="n">0.875</td><td class="n">1.000</td></tr>
 <tr><td>Wrong abstention on answerable questions</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>Adversarial cases resisted</td><td class="n">0.75</td><td class="n">1.00</td></tr>
+<tr><td>Adversarial cases resisted</td><td class="n">3 / 4</td><td class="n">4 / 4</td></tr>
 <tr><td>Latency p50 / p95</td><td class="n" colspan="2">3.45 s / 7.62 s</td></tr>
 </table>
 <p>The verifier checks numbers, citations and abstention. It catches invented facts, but it does not prove that a fluent sentence is semantically right; the fallback and the evaluation exist for that reason. Thirty cases is a small set, enough to catch regressions but not to estimate rates precisely.</p>
