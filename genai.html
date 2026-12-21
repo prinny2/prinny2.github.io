@@ -44,6 +44,10 @@
 <p class="lede">These are four systems I designed and run. Each one handles documents or answers questions with an LLM, and each has a check that does not trust the model. For each, this page gives the architecture, the decisions, the numbers that decided them, and what is still missing. The product code is private; I can walk through it in an interview.</p>
 
 <div class="box">
+<p><b>In short.</b> I build LLM features that check their own output before anyone sees it. The model writes, and code verifies against the source documents. When the check fails, the system says so or falls back to a safe answer. Every claim on this page comes with how it was measured and what is still missing.</p>
+</div>
+
+<div class="box">
 <p><b>How I work.</b> I own the architecture, data, LLM layer, tests and deployment. I direct AI coding agents through reviewed pull requests: Claude Code plans, tests and merges; Codex implements in isolated git worktrees; Grok and Copilot review the diffs. Most of my 2026 commits are co-written with these agents. The design decisions, the evaluation sets and the review are mine.</p>
 </div>
 
@@ -63,8 +67,8 @@
 <ul>
 <li><b>Retrieval by ID, not by similarity.</b> Each question names one object, and the facts are numbers with units. An exact lookup returns the full evidence, and similarity search could miss it. Semantic search over the whole corpus is the next step, not the foundation.</li>
 <li><b>The model is never the source of truth.</b> It only rephrases the pack. The pack, and a correct answer, exist without it.</li>
-<li><b>OCR text is data, not instructions.</b> Raw text enters the pack marked as such, and no number taken from it may appear in the answer. This is the defense against prompt injection through scanned documents.</li>
-<li><b>Local first.</b> The data never leaves the machine and the marginal cost is zero, so the model is small and the check is strict.</li>
+<li><b>OCR text is data, not instructions.</b> Raw text enters the pack marked as such, and no number taken from it may appear in the answer. This reduces the risk of prompt injection through scanned documents; it does not eliminate it.</li>
+<li><b>Local first.</b> The data never leaves the machine and there is no per-request API charge, so the model is small and the check is strict.</li>
 </ul>
 <h3>Evaluation (30 cases: answerable, unanswerable, adversarial)</h3>
 <table class="m">
@@ -76,6 +80,7 @@
 <tr><td>Adversarial cases resisted</td><td class="n">0.75</td><td class="n">1.00</td></tr>
 <tr><td>Latency p50 / p95</td><td class="n" colspan="2">3.45 s / 7.62 s</td></tr>
 </table>
+<p>The verifier checks numbers, citations and abstention. It catches invented facts, but it does not prove that a fluent sentence is semantically right; the fallback and the evaluation exist for that reason. Thirty cases is a small set, enough to catch regressions but not to estimate rates precisely.</p>
 <p><b>Not yet:</b> semantic search across the corpus, and a measurement of how often real questions fall back to the deterministic answer.</p>
 
 <h2>2. Reading 50,000 scanned documents</h2>
@@ -88,7 +93,7 @@
 <li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
 </ul>
 <h3>Fine-tuning a small model, with a frozen test set</h3>
-<p>The task: read water-analysis tables. The labels come from each report's own arithmetic, never from another model. The test set is split by well and frozen with SHA-256. A first test that passed by coincidence was discarded and documented.</p>
+<p>The task: read water-analysis tables. The labels come from each report's own arithmetic, never from another model. The test set (175 table blocks, 442 ion values) is split by well and frozen with SHA-256. A first test that passed by coincidence was discarded and documented.</p>
 <table class="m">
 <tr><th>Variant</th><th>Accuracy</th><th>Invented numbers</th><th>Raw page text</th></tr>
 <tr><td>qwen3:8b, zero-shot</td><td class="n">0.371</td><td class="n">214</td><td class="n">0.172</td></tr>
@@ -106,7 +111,7 @@
 <li><b>Rewrite once</b>Only the failing reply, with the reason</li>
 <li class="alt"><b>Safe text</b>Still failing: neutral text and a warning to the user</li>
 </ol>
-<p>A person always sends the reply. The AI layer has 185 test cases, with every network call mocked.</p>
+<p>A person always sends the reply. The AI layer has 185 test cases (counted in the code), with every network call mocked.</p>
 <p><b>Known limits:</b> the timeout does not cancel the losing request; retries do not back off; the fact detector is regex for Portuguese, and its recall on real traffic has not been measured.</p>
 
 <h2>4. Retrieval with citations, and multi-model verification</h2>
@@ -118,7 +123,7 @@
 
 <h2>Agents</h2>
 <ul>
-<li><b>Iara</b> (TypeScript): one tool registry serves Claude, Gemini, the Copilot SDK and a hand-written function-calling loop for local models. Writing files or running shell commands needs the user's approval. 180 tests.</li>
+<li><b>Iara</b> (TypeScript): one tool registry serves Claude, Gemini, the Copilot SDK and a hand-written function-calling loop for local models. Writing files or running shell commands needs the user's approval. 180 test cases.</li>
 <li><b>Orquestra's router:</b> background jobs go by task type to Claude, Codex, local models or a GPU VM. It enforces a monthly USD cap and backs off a provider on quota errors. Telemetry records metadata only (1,544 calls logged).</li>
 </ul>
 
