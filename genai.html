@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GenAI engineering · Vinícius Freire</title>
+<meta name="description" content="How I build LLM systems that have to be right: grounded answers with citation checks, document intelligence at scale, evaluations and guardrails.">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://prinny2.github.io/genai.html">
+<script>(function(){try{var t=localStorage.getItem('rz-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .doc{max-width:880px;margin:0 auto;padding:40px var(--pad) 80px}
+  .doc h1{font:400 clamp(36px,5vw,56px)/1.05 var(--serif);margin:12px 0 14px}
+  .doc h2{font:400 32px/1.15 var(--serif);margin:56px 0 8px}
+  .doc h3{font-size:18px;margin:26px 0 6px}
+  .doc .lede{font-size:19px;color:var(--mut)}
+  .doc .kicker{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--agua)}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:18px 0 10px;padding:0;list-style:none}
+  .flow li{flex:1 1 130px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;position:relative}
+  .flow li b{display:block;font-size:13px;font-family:var(--mono);color:var(--agua);margin-bottom:3px}
+  .flow li.alt{border-style:dashed}
+  .flow-note{font-size:14px;color:var(--dim);margin:0 0 6px}
+  table.m{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  table.m th,table.m td{border-bottom:1px solid var(--line2);padding:7px 8px;text-align:left;vertical-align:top}
+  table.m th{font-weight:600;color:var(--mut)}
+  table.m td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0}
+  .box p{margin:6px 0}
+  .doc ul{padding-left:20px}
+  .doc li{margin:4px 0}
+  .back{font:500 14px/1 var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Vinícius Freire</a></div></header>
+<main id="main" class="doc">
+<p class="back"><a href="index.html">&larr; Portfolio</a> &middot; <a href="case-studies.html">Case studies</a> &middot; <a href="vinicius-freire-resume.pdf">Resume</a></p>
+<p class="kicker">GenAI engineering</p>
+<h1>LLM systems that have to be right</h1>
+<p class="lede">These are four systems I designed and run. Each one handles documents or answers questions with an LLM, and each has a check that does not trust the model. For each, this page gives the architecture, the decisions, the numbers that decided them, and what is still missing. The product code is private; I can walk through it in an interview.</p>
+
+<div class="box">
+<p><b>How I work.</b> I own the architecture, data, LLM layer, tests and deployment. I direct AI coding agents through reviewed pull requests: Claude Code plans, tests and merges; Codex implements in isolated git worktrees; Grok and Copilot review the diffs. Most of my 2026 commits are co-written with these agents. The design decisions, the evaluation sets and the review are mine.</p>
+</div>
+
+<h2>1. Answers that cite their evidence or abstain</h2>
+<p class="flow-note">Orquestra (ResonAnza) &middot; &ldquo;Explain this result&rdquo; &middot; Python, local LLM (qwen3:8b on Ollama)</p>
+<p>The question is about one object: a well, a water sample, a map cell. The answer has to rest on the scanned report it came from, and the model must not add numbers of its own.</p>
+<ol class="flow" aria-label="Pipeline">
+<li><b>Documents</b>Scanned well reports, about 52,000 PDFs</li>
+<li><b>OCR</b>Apple Vision, page by page, cached</li>
+<li><b>Extract</b>Regex and parsers first, LLM behind guards; each value keeps file, page and excerpt</li>
+<li><b>Fact pack</b>Built by code: every item has an ID (fact, rule, threshold, document, contradiction, missing, sensitivity)</li>
+<li><b>Model</b>Local LLM answers only from the pack and cites IDs</li>
+<li><b>Verifier</b>Every number must be in the pack; every citation must exist; abstain when the pack says so</li>
+<li class="alt"><b>Fallback</b>If the check fails, the deterministic answer is shown</li>
+</ol>
+<h3>Decisions</h3>
+<ul>
+<li><b>Retrieval by ID, not by similarity.</b> Each question names one object, and the facts are numbers with units. An exact lookup returns the full evidence, and similarity search could miss it. Semantic search over the whole corpus is the next step, not the foundation.</li>
+<li><b>The model is never the source of truth.</b> It only rephrases the pack. The pack, and a correct answer, exist without it.</li>
+<li><b>OCR text is data, not instructions.</b> Raw text enters the pack marked as such, and no number taken from it may appear in the answer. This is the defense against prompt injection through scanned documents.</li>
+<li><b>Local first.</b> The data never leaves the machine and the marginal cost is zero, so the model is small and the check is strict.</li>
+</ul>
+<h3>Evaluation (30 cases: answerable, unanswerable, adversarial)</h3>
+<table class="m">
+<tr><th>Metric</th><th>LLM alone</th><th>Final answer</th></tr>
+<tr><td>Faithfulness to the pack</td><td class="n">0.967</td><td class="n">&mdash;</td></tr>
+<tr><td>Correct answers</td><td class="n">0.833</td><td class="n">0.867</td></tr>
+<tr><td>Correct abstention when the pack has no answer</td><td class="n">0.875</td><td class="n">1.000</td></tr>
+<tr><td>Wrong abstention on answerable questions</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Adversarial cases resisted</td><td class="n">0.75</td><td class="n">1.00</td></tr>
+<tr><td>Latency p50 / p95</td><td class="n" colspan="2">3.45 s / 7.62 s</td></tr>
+</table>
+<p><b>Not yet:</b> semantic search across the corpus, and a measurement of how often real questions fall back to the deterministic answer.</p>
+
+<h2>2. Reading 50,000 scanned documents</h2>
+<p class="flow-note">Orquestra &middot; Python, Swift, Claude API, Azure Document Intelligence, MLX</p>
+<p>The useful values sit in tables from the 1970s to the 1990s, with stamps over the numbers and misaligned columns. The rule is to use code wherever code can do the job, a model only where it cannot, and to measure before paying for anything.</p>
+<ul>
+<li><b>OCR:</b> Apple Vision on the Mac (52,781 page-text files from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
+<li><b>Benchmark before buying:</b> on doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Vision. Only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards.</li>
+<li><b>Claude with vision, in batches:</b> 471 requests through the Batches API with JSON Schema output and 0 errors. 377 corrections were accepted, each because it matched a total printed on the report. A human decision always overrides the model.</li>
+<li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
+</ul>
+<h3>Fine-tuning a small model, with a frozen test set</h3>
+<p>The task: read water-analysis tables. The labels come from each report's own arithmetic, never from another model. The test set is split by well and frozen with SHA-256. A first test that passed by coincidence was discarded and documented.</p>
+<table class="m">
+<tr><th>Variant</th><th>Accuracy</th><th>Invented numbers</th><th>Raw page text</th></tr>
+<tr><td>qwen3:8b, zero-shot</td><td class="n">0.371</td><td class="n">214</td><td class="n">0.172</td></tr>
+<tr><td>qwen3:8b + 5 examples retrieved by embedding</td><td class="n">0.471</td><td class="n">56</td><td class="n">0.233</td></tr>
+<tr><td>LoRA on Qwen3-4B (MLX)</td><td class="n">0.676</td><td class="n">32</td><td class="n">0.241</td></tr>
+</table>
+<p>On raw page text the gain is small. The bottleneck there is the OCR, not the model, and this is the result I report.</p>
+
+<h2>3. An LLM in a product, with guardrails</h2>
+<p class="flow-note">LeadBellus &middot; WhatsApp sales replies for aesthetic clinics &middot; Next.js, TypeScript</p>
+<ol class="flow" aria-label="Compliance pipeline">
+<li><b>Generate</b>OpenAI, then Claude, then Gemini; per-call timeout, retry, JSON output, prompt caching</li>
+<li><b>Deny-list</b>Guaranteed results, diagnoses, fixed prices</li>
+<li><b>Fact check</b>Schedules, availability or payment terms the clinic never gave</li>
+<li><b>Rewrite once</b>Only the failing reply, with the reason</li>
+<li class="alt"><b>Safe text</b>Still failing: neutral text and a warning to the user</li>
+</ol>
+<p>A person always sends the reply. The AI layer has 185 test cases, with every network call mocked.</p>
+<p><b>Known limits:</b> the timeout does not cancel the losing request; retries do not back off; the fact detector is regex for Portuguese, and its recall on real traffic has not been measured.</p>
+
+<h2>4. Retrieval with citations, and multi-model verification</h2>
+<p class="flow-note">Study engine &middot; Python, SQLite, JavaScript, Claude</p>
+<ul>
+<li><b>Generation that must quote its source:</b> every legal fact in a generated question must be a passage that a checker finds word for word in the official text. Three independent LLM reviewers check each batch: source, hostile appeal, and blind solve. A corrector and a skeptic follow. In one batch of 234 questions, 203 were approved, 27 corrected and 4 discarded.</li>
+<li><b>RAG with citations:</b> BM25 retrieval, written by hand, over 874 study notes. The top passages go to Claude, the answer links to the notes it used, and when the model fails, the extract from the notes is shown instead.</li>
+</ul>
+
+<h2>Agents</h2>
+<ul>
+<li><b>Iara</b> (TypeScript): one tool registry serves Claude, Gemini, the Copilot SDK and a hand-written function-calling loop for local models. Writing files or running shell commands needs the user's approval. 180 tests.</li>
+<li><b>Orquestra's router:</b> background jobs go by task type to Claude, Codex, local models or a GPU VM. It enforces a monthly USD cap and backs off a provider on quota errors. Telemetry records metadata only (1,544 calls logged).</li>
+</ul>
+
+<h2>What I have not built yet</h2>
+<p>I use MCP servers every day in Claude Code and Codex, but I have not published an MCP server of my own. My retrieval so far is by ID, BM25 or in-memory embeddings, with no vector database. I have not used A2A. I would rather say this here than in an interview.</p>
+
+<p style="margin-top:48px"><a href="index.html">&larr; Back to the portfolio</a> &middot; <a href="https://github.com/prinny2">GitHub</a> &middot; <a href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a></p>
+</main>
+<footer><div class="wrap"><div class="foot-b"><span>© 2026 Vinícius Freire · Belém/PA, Brazil</span><span>Figures as of 21 Dec 2026, from the project logs.</span></div></div></footer>
+</body>
+</html>
