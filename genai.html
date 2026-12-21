@@ -87,7 +87,7 @@
 <p class="flow-note">Orquestra &middot; Python, Swift, Claude API, Azure Document Intelligence, MLX</p>
 <p>The useful values sit in tables from the 1970s to the 1990s, with stamps over the numbers and misaligned columns. The rule is to use code wherever code can do the job, a model only where it cannot, and to measure before paying for anything.</p>
 <ul>
-<li><b>OCR:</b> Apple Vision on the Mac (52,781 page-text files from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
+<li><b>OCR:</b> Apple Vision on the Mac (about 52,700 scanned PDFs, one text file each, from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
 <li><b>Benchmark before buying:</b> on doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Vision. Only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards.</li>
 <li><b>Claude with vision, in batches:</b> 471 requests through the Batches API with JSON Schema output and 0 errors. 377 corrections were accepted, each because it matched a total printed on the report. A human decision always overrides the model.</li>
 <li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
