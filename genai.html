@@ -88,7 +88,7 @@
 <p>The useful values sit in tables from the 1970s to the 1990s, with stamps over the numbers and misaligned columns. The rule is to use code wherever code can do the job, a model only where it cannot, and to measure before paying for anything.</p>
 <ul>
 <li><b>OCR:</b> Apple Vision on the Mac (about 52,700 scanned PDFs, one text file each, from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
-<li><b>Benchmark before buying:</b> on doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Vision. Only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards.</li>
+<li><b>Benchmark before buying:</b> a small trial on doubtful digits favored Azure Document Intelligence over Vision (64% against 31%), so only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards. On the full run the margin was smaller: 54% against 32%.</li>
 <li><b>Claude with vision, in batches:</b> 621 requests through the Batches API with JSON Schema output and 0 errors. Of 729 candidate values, 377 were accepted. The meq/L value printed on the same line proved 360 of them (346 corrections, 14 confirmations); the other 17 are confirmations where the page printed no meq/L to check against. A human decision always overrides the model.</li>
 <li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
 </ul>
