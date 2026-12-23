@@ -38,7 +38,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Vinícius Freire</a></div></header>
 <main id="main" class="doc">
-<p class="back"><a href="index.html">&larr; Portfolio</a> &middot; <a href="case-studies.html">Case studies</a> &middot; <a href="vinicius-freire-resume.pdf">Resume</a></p>
+<p class="back"><a href="index.html">&larr; Portfolio</a> &middot; <a href="lab.html">Lab</a> &middot; <a href="case-studies.html">Case studies</a> &middot; <a href="vinicius-freire-resume.pdf">Resume</a></p>
 <p class="kicker">GenAI engineering</p>
 <h1>LLM systems that have to be right</h1>
 <p class="lede">These are four systems I designed and run. Each one handles documents or answers questions with an LLM, and each has a check that does not trust the model. For each, this page gives the architecture, the decisions, the numbers that decided them, and what is still missing. The product code is private; I can walk through it in an interview.</p>
@@ -89,7 +89,7 @@
 <ul>
 <li><b>OCR:</b> Apple Vision on the Mac (about 52,700 scanned PDFs, one text file each, from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
 <li><b>Benchmark before buying:</b> on doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Vision. Only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards.</li>
-<li><b>Claude with vision, in batches:</b> 621 requests through the Batches API with JSON Schema output and 0 errors. Of 729 candidate values, 346 corrections and 31 confirmations were accepted, each because it matched the meq/L value printed on the same line. A human decision always overrides the model.</li>
+<li><b>Claude with vision, in batches:</b> 621 requests through the Batches API with JSON Schema output and 0 errors. Of 729 candidate values, 377 were accepted. The meq/L value printed on the same line proved 360 of them (346 corrections, 14 confirmations); the other 17 are confirmations where the page printed no meq/L to check against. A human decision always overrides the model.</li>
 <li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
 </ul>
 <h3>Fine-tuning a small model, with a frozen test set</h3>
