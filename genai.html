@@ -53,10 +53,10 @@
 
 <h2>1. Answers that cite their evidence or abstain</h2>
 <p class="flow-note">Orquestra (ResonAnza) &middot; &ldquo;Explain this result&rdquo; &middot; Python, local LLM (qwen3:8b on Ollama)</p>
-<p>The question is about one object: a well, a water sample, a map cell. The answer has to rest on the scanned report it came from, and the model must not add numbers of its own.</p>
+<p>The question is about one object: a well, a water sample, a map cell. The answer has to rest on the report it came from, and the model must not add numbers of its own.</p>
 <ol class="flow" aria-label="Pipeline">
-<li><b>Documents</b>Scanned well reports, about 52,000 PDFs</li>
-<li><b>OCR</b>Apple Vision, page by page, cached</li>
+<li><b>Documents</b>Well reports: about 52,700 PDFs, of which about 19,900 are scanned</li>
+<li><b>OCR</b>Apple Vision for the scanned pages, cached; the others already carry text</li>
 <li><b>Extract</b>Regex and parsers first, LLM behind guards; each value keeps file, page and excerpt</li>
 <li><b>Fact pack</b>Built by code: every item has an ID (fact, rule, threshold, document, contradiction, missing, sensitivity)</li>
 <li><b>Model</b>Local LLM answers only from the pack and cites IDs</li>
@@ -83,12 +83,12 @@
 <p>The verifier checks numbers, citations and abstention. It catches invented facts, but it does not prove that a fluent sentence is semantically right; the fallback and the evaluation exist for that reason. Thirty cases is a small set, enough to catch regressions but not to estimate rates precisely.</p>
 <p><b>Not yet:</b> semantic search across the corpus, and a measurement of how often real questions fall back to the deterministic answer.</p>
 
-<h2>2. Reading 50,000 scanned documents</h2>
+<h2>2. Reading 50,000 well documents</h2>
 <p class="flow-note">Orquestra &middot; Python, Swift, Claude API, Azure Document Intelligence, MLX</p>
 <p>The useful values sit in tables from the 1970s to the 1990s, with stamps over the numbers and misaligned columns. The rule is to use code wherever code can do the job, a model only where it cannot, and to measure before paying for anything.</p>
 <ul>
-<li><b>OCR:</b> Apple Vision on the Mac (about 52,700 scanned PDFs, one text file each, from about 17,900 well folders), with a Tesseract worker on Linux as a fallback.</li>
-<li><b>Benchmark before buying:</b> a small trial on doubtful digits favored Azure Document Intelligence over Vision (64% against 31%), so only those pages went to the paid tier: 2,702 pages for US$26, and the resource was deleted afterwards. On the full run the margin was smaller: 54% against 32%.</li>
+<li><b>OCR:</b> Apple Vision on the Mac, for the PDFs that are scans: about 19,900 of about 52,700, from about 17,700 well folders, and more than 1.2 million pages. The other PDFs already carry text, which is read directly.</li>
+<li><b>Benchmark before buying:</b> a small trial on doubtful digits favored Azure Document Intelligence over Vision (64% against 31%), so only those pages went to the paid tier: about 2,700 pages for about US$26, and the resource was deleted afterwards. On the full run the margin was smaller: 54% against 32%.</li>
 <li><b>Claude with vision, in batches:</b> 621 requests through the Batches API with JSON Schema output and 0 errors. Of 729 candidate values, 377 were accepted. The meq/L value printed on the same line proved 360 of them (346 corrections, 14 confirmations); the other 17 are confirmations where the page printed no meq/L to check against. A human decision always overrides the model.</li>
 <li><b>Structured extraction:</b> Pydantic models become the JSON Schema, with Files API for large PDFs, retries by error type, and a cache keyed by document, prompt and model.</li>
 </ul>
@@ -105,13 +105,13 @@
 <h2>3. An LLM in a product, with guardrails</h2>
 <p class="flow-note">LeadBellus &middot; WhatsApp sales replies for aesthetic clinics &middot; Next.js, TypeScript</p>
 <ol class="flow" aria-label="Compliance pipeline">
-<li><b>Generate</b>OpenAI, then Claude, then Gemini; per-call timeout, retry, JSON output, prompt caching</li>
-<li><b>Deny-list</b>Guaranteed results, diagnoses, fixed prices</li>
+<li><b>Generate</b>A fallback chain (the code supports OpenAI, Claude and Gemini; production ran on two); per-call timeout, retry, JSON output</li>
+<li><b>Deny-list</b>Guaranteed results, “no risk”, promises of a cure, fixed prices</li>
 <li><b>Fact check</b>Schedules, availability or payment terms the clinic never gave</li>
 <li><b>Rewrite once</b>Only the failing reply, with the reason</li>
 <li class="alt"><b>Safe text</b>Still failing: neutral text and a warning to the user</li>
 </ol>
-<p>A person always sends the reply. The AI layer has about 180 test cases (counted in the code), with every network call mocked.</p>
+<p>A person always sends the reply. The AI layer has its own test suite, with every network call mocked.</p>
 <p><b>Known limits:</b> the timeout does not cancel the losing request; retries do not back off; the fact detector is regex for Portuguese, and its recall on real traffic has not been measured.</p>
 
 <h2>4. Retrieval with citations, and multi-model verification</h2>
