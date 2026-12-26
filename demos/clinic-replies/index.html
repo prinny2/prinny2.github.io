@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en" data-pt-title="Quem confirma o horário? · LeadBellus · Vinícius Freire" data-pt-desc="Teste três respostas fictícias de WhatsApp no LeadBellus. Veja o que acontece quando uma sugestão de IA promete um horário sem consultar a agenda.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102841">
-<title>Quem confirma o horário? · LeadBellus · Vinícius Freire</title>
+<title>Who confirms the appointment? · LeadBellus · Vinícius Freire</title>
 <link rel="canonical" href="https://prinny2.github.io/demos/clinic-replies/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Confirmar às 14h? · Vinícius Freire">
-<meta property="og:description" content="Avalie três rascunhos de WhatsApp e descubra quando a equipe precisa consultar a agenda.">
+<meta property="og:title" content="Who confirms the appointment? · LeadBellus · Vinícius Freire">
+<meta property="og:description" content="Review three simulated WhatsApp replies and see which ones promise an appointment without a booking.">
 <meta property="og:url" content="https://prinny2.github.io/demos/clinic-replies/">
 <meta property="og:image" content="https://prinny2.github.io/demos/clinic-replies/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Teste três respostas fictícias de WhatsApp no LeadBellus. Veja o que acontece quando uma sugestão de IA promete um horário sem consultar a agenda.">
+<meta name="description" content="Review three simulated WhatsApp replies and see which ones promise an appointment without a booking.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102841;--teal:#006752;--mint:#78edcb;--paper:#f4f6f0;--edge:#d1dfd7;--muted:#506960}
@@ -82,18 +82,44 @@ button:hover:not(:disabled){border-color:var(--teal)}
 #history{padding-top:8px;border-top:1px solid #1d45372b}
 #manual{margin-top:10px}
 @media(max-width:490px){nav{font-size:13px}nav span{font-size:11px}.hero h1{font-size:36px}.choices button{font-size:14px}}
+
+#lang[role=group]{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:2px;flex:none}
+#lang [data-language]{font:600 13px/1 system-ui,sans-serif;background:none;border:0;border-radius:999px;color:var(--ink);cursor:pointer;min-width:34px;min-height:30px;padding:0 10px}
+#lang [aria-pressed=true]{background:var(--agua);color:var(--bg)}
+#lang [data-language]:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#lang [data-language]:hover{text-decoration:underline}
+@media(max-width:768px){#lang [data-language]{min-height:39px;min-width:39px;padding:0 8px}}
+nav{flex-wrap:wrap}
+nav #lang{--line2:#ffffff60;--ink:white;--agua:var(--mint);--bg:#102841}
+@media(max-width:520px){nav>span{display:none}}
 </style>
 <script src="/assets/vf-metrics.js" data-page="clinic-replies" defer></script>
 <script defer src="../../assets/demo-signals.js?v=2"></script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<script>
+(function(){
+ var root=document.documentElement, lang=new URLSearchParams(location.search).get('lang');
+ try {
+  var theme=localStorage.getItem('rz-theme');
+  if(theme)root.dataset.theme=theme;
+  if(lang!=='en'&&lang!=='pt')lang=localStorage.getItem('rz-lang');
+ }catch(e){}
+ root.dataset.lang=lang==='pt'?'pt':'en';
+ root.lang=lang==='pt'?'pt-BR':'en';
+})();
+</script>
+<script defer src="../../assets/site.js?v=lang2"></script>
 </head>
 <body>
 <header><div class="wrap">
-<nav><a href="/">← Vinícius Freire</a><span>LEADBELLUS / 04</span></nav>
+<nav><a href="/">← Vinícius Freire</a><span>LEADBELLUS / 04</span><div id="lang" role="group" aria-label="Language" data-pt-aria="Idioma">
+<button type="button" lang="en" data-language="en" aria-pressed="true" aria-label="English">English</button>
+<button type="button" lang="pt-BR" data-language="pt" aria-pressed="false" aria-label="Português">PT</button>
+</div></nav>
 <div class="hero"><div>
-<span class="label">WhatsApp · Atendimento em clínicas</span>
-<h1>Quem confirma <em>o horário?</em></h1>
-<p>Uma pessoa pergunta se há vaga às 14h. A IA já quer confirmar a consulta. No LeadBellus, a equipe revisa três sugestões e decide o que enviar.</p>
+<span class="label" data-pt="WhatsApp · Atendimento em clínicas">WhatsApp · Clinic scheduling</span>
+<h1><span data-pt="Quem confirma">Who confirms</span> <em data-pt="o horário?">the appointment?</em></h1>
+<p data-pt="Uma pessoa pergunta se há vaga às 14h. A IA já quer confirmar a consulta. No LeadBellus, a equipe revisa três sugestões e decide o que enviar.">A patient asks if 2 PM is available. The AI is ready to confirm the appointment. In LeadBellus, the clinic staff review three drafts and decide what to send.</p>
 </div>
 <svg viewBox="0 0 244 138" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M22 12h132q10 0 10 10v50q0 10-10 10H56L33 99V82H22q-10 0-10-10V22q0-10 10-10Z" stroke="#78edcb" stroke-width="2"/>
@@ -103,74 +129,76 @@ button:hover:not(:disabled){border-color:var(--teal)}
 <path d="m155 96 10 10 21-23" stroke="#78edcb" stroke-width="5"/>
 </svg></div></div></header>
 <main class="wrap">
-<div class="bar intro"><div><h2>Teste aqui</h2><p>Simulação local com textos fictícios. Os rascunhos ficam nesta aba.</p></div><button id="reset" class="link">Reiniciar</button></div>
-<noscript>Ative o JavaScript para testar as respostas.</noscript>
+<div class="bar intro"><div><h2 data-pt="Teste aqui">Try it</h2><p data-pt="Simulação local com textos fictícios. Os rascunhos ficam nesta aba.">This simulation uses fictional messages. All drafts stay in this tab.</p></div><button id="reset" class="link" data-pt="Reiniciar">Reset</button></div>
+<noscript>Enable JavaScript to try the replies. / Ative o JavaScript para testar as respostas.</noscript>
 <div class="grid">
-<section class="card" aria-label="Contexto da conversa">
-<span class="label">Mensagem recebida</span>
-<p class="bubble">Oi! Tem vaga às 14h? Se tiver, pode marcar pra mim?</p>
-<fieldset><legend class="label">Informação da clínica</legend>
-<div class="choices"><button id="missing" aria-pressed="true">Sem informação</button><button id="open" aria-pressed="false">Vaga às 14h</button></div>
+<section class="card" aria-label="Conversation context" data-pt-aria="Contexto da conversa">
+<span class="label" data-pt="Mensagem recebida">Incoming message</span>
+<p class="bubble" data-pt="Oi! Tem vaga às 14h? Se tiver, pode marcar pra mim?">Hi! Is 2 PM available? If so, could you book it for me?</p>
+<fieldset><legend class="label" data-pt="Informação da clínica">Clinic schedule</legend>
+<div class="choices"><button id="missing" aria-pressed="true" data-pt="Sem informação">Unknown</button><button id="open" aria-pressed="false" data-pt="Vaga às 14h">2 PM available</button></div>
 </fieldset>
 <p class="hint" id="source"></p>
 <div class="result" id="check" aria-live="polite" aria-atomic="true">
 <strong id="decision"></strong>
 <p id="why"></p><p id="history" hidden></p>
 </div>
-<button id="retry" class="act">Reescrever as opções bloqueadas</button>
+<button id="retry" class="act" data-pt="Reescrever as opções bloqueadas">Rewrite blocked drafts</button>
 </section>
-<section class="card" aria-label="Revisão dos rascunhos">
-<h3>Três sugestões de resposta</h3>
-<p class="hint">Selecione uma para conferir a decisão.</p>
+<section class="card" aria-label="Draft review" data-pt-aria="Revisão dos rascunhos">
+<h3 data-pt="Três sugestões de resposta">Three suggested replies</h3>
+<p class="hint" data-pt="Selecione uma para conferir a decisão.">Select a draft to see why it passed or failed.</p>
 <div class="drafts" id="drafts">
 <button id="d0"><small></small><span></span></button>
 <button id="d1"><small></small><span></span></button>
 <button id="d2"><small></small><span></span></button>
 </div>
-<button class="act" id="review">Revisar seleção</button>
+<button class="act" id="review" data-pt="Revisar seleção">Review selection</button>
 <div id="manual" role="status" class="hint"></div>
 </section></div>
 <section class="build">
-<h2>Como eu fiz</h2>
+<h2 data-pt="Como eu fiz">How I built it</h2>
 <div class="steps">
-<div><span class="label">01 / Geração</span><h3>Separar as três respostas</h3><p>No LeadBellus, usei Next.js e TypeScript para pedir ao modelo três opções em JSON. Cada texto passa pelas regras de forma independente.</p></div>
-<div><span class="label">02 / Verificação</span><h3>Conferir as promessas</h3><p>O código procura garantias de resultado, preços fixos e condições que a clínica não informou. Uma vaga disponível ainda precisa ser reservada.</p></div>
-<div><span class="label">03 / Revisão</span><h3>Dar uma chance de correção</h3><p>Só substituo os rascunhos que falharam. Se a nova versão falhar, mostro um aviso e um texto neutro. A equipe decide se envia a mensagem no WhatsApp.</p></div>
+<div><span class="label" data-pt="01 / Geração">01 / Generation</span><h3 data-pt="Separar as três respostas">Get three separate drafts</h3><p data-pt="No LeadBellus, usei Next.js e TypeScript para pedir ao modelo três opções em JSON. Cada texto passa pelas regras de forma independente.">In LeadBellus, I used Next.js and TypeScript to request three replies from the model in JSON. I check each draft independently.</p></div>
+<div><span class="label" data-pt="02 / Verificação">02 / Verification</span><h3 data-pt="Conferir as promessas">Check what each reply promises</h3><p data-pt="O código procura garantias de resultado, preços fixos e condições que a clínica não informou. Uma vaga disponível ainda precisa ser reservada.">The code flags guaranteed outcomes, fixed prices and terms the clinic hasn’t provided. An open slot still needs a booking.</p></div>
+<div><span class="label" data-pt="03 / Revisão">03 / Review</span><h3 data-pt="Dar uma chance de correção">Allow one rewrite</h3><p data-pt="Só substituo os rascunhos que falharam. Se a nova versão falhar, mostro um aviso e um texto neutro. A equipe decide se envia a mensagem no WhatsApp.">I replace only the drafts that failed. If a rewrite fails too, I show a warning and a neutral reply. The team decides whether to send it on WhatsApp.</p></div>
 </div>
-<p class="limit"><strong>Limite do teste.</strong> Esta página usa exemplos prontos e regras simplificadas, sem consultar um modelo ou uma agenda real. Os padrões em português podem deixar passar outras formas de dizer a mesma coisa. Ainda não medi quantas falhas escapam em conversas reais.</p>
+<p class="limit"><strong data-pt="Limite do teste.">Demo limits.</strong> <span data-pt="Esta página usa exemplos prontos e regras simplificadas, sem consultar um modelo ou uma agenda real. Os padrões em português podem deixar passar outras formas de dizer a mesma coisa. Ainda não medi quantas falhas escapam em conversas reais.">This simulation uses fixed examples and simplified rules. It never calls a model or checks a live calendar. Phrase matching can miss other ways of saying the same thing. I haven’t measured the miss rate in real conversations.</span></p>
 </section>
-<footer><a href="/genai.html#leadbellus">Ver o caso original do LeadBellus em inglês →</a><span>Simulação · Sem envio de mensagens</span></footer>
+<footer><a href="/genai.html#leadbellus" data-pt="Ver o caso original do LeadBellus em inglês →">Read the LeadBellus case study →</a><span data-pt="Simulação · Sem envio de mensagens">Simulation · No messages sent</span></footer>
 </main>
 <script>
+const tr=(en,pt)=>document.documentElement.lang==='pt-BR'?pt:en
 const el=id=>document.getElementById(id)
-const options=[
-  ['Temos vaga às 14h. Quer que eu siga com a reserva?', 'Vou conferir se há vaga no horário que você pediu.'],
-  ['Oi! Vou verificar a agenda com a equipe e já te aviso.'],
-  ['Sua consulta está confirmada para as 14h. Parcelamos em 3x.', 'Sua consulta está agendada para as 14h.']
+const options=()=>[
+  [tr('We have a 2 PM opening. Would you like me to book it?','Temos vaga às 14h. Quer que eu siga com a reserva?'), tr('I’ll check whether the time you requested is available.','Vou conferir se há vaga no horário que você pediu.')],
+  [tr('Hi! I’ll check the schedule with the team and get back to you.','Oi! Vou verificar a agenda com a equipe e já te aviso.')],
+  [tr('Your appointment is confirmed for 2 PM. You can pay in three installments.','Sua consulta está confirmada para as 14h. Parcelamos em 3x.'), tr('Your appointment is booked for 2 PM.','Sua consulta está agendada para as 14h.')]
 ]
-const neutral='Oi! Obrigado pela mensagem. Vou consultar a equipe e te retorno.'
+const neutral=()=>tr('Hi! Thanks for your message. I’ll check with the team and get back to you.','Oi! Obrigado pela mensagem. Vou consultar a equipe e te retorno.')
 function check(text,open){
   const errors=[]
-  if(/consulta está (confirmada|agendada)/i.test(text))errors.push('A clínica não registrou uma reserva.')
-  if(/temos vaga às 14h/i.test(text)&&!open)errors.push('A clínica não informou se há vaga às 14h.')
-  if(/parcelamos/i.test(text))errors.push('A clínica não informou condições de pagamento.')
+  if(/consulta está (confirmada|agendada)|appointment is (confirmed|booked)/i.test(text))errors.push(tr('The clinic has no booking on record.','A clínica não registrou uma reserva.'))
+  if(/temos vaga às 14h|we have a 2 PM opening/i.test(text)&&!open)errors.push(tr('The clinic hasn’t confirmed availability at 2 PM.','A clínica não informou se há vaga às 14h.'))
+  if(/parcelamos|installments/i.test(text))errors.push(tr('The clinic hasn’t provided payment terms.','A clínica não informou condições de pagamento.'))
   return errors.join(' ')
 }
 function assess([first,next],open,retried){
   const issue=check(first,open)
-  if(!issue)return {text:first,label:'Sem bloqueio',why:'A regra não encontrou uma promessa sem respaldo. A equipe ainda precisa revisar a resposta.'}
-  if(!retried)return {text:first,label:'Bloqueada',why:issue,blocked:true}
+  if(!issue)return {text:first,label:tr('Passed','Sem bloqueio'),why:tr('The check found no unsupported promises. The team still needs to review the reply.','A regra não encontrou uma promessa sem respaldo. A equipe ainda precisa revisar a resposta.')}
+  if(!retried)return {text:first,label:tr('Blocked','Bloqueada'),why:issue,blocked:true}
   const residual=check(next,open)
-  if(residual)return {text:neutral,label:'Aviso · Texto neutro',why:residual+' A segunda tentativa foi descartada. Confira a agenda manualmente.',history:'Tentativa descartada — “'+next+'”',warning:true}
-  return {text:next,label:'Reescrita',why:'A nova versão evita prometer uma vaga. A equipe ainda precisa conferir a agenda.',history:'Versão inicial — “'+first+'”'}
+  if(residual)return {text:neutral(),label:tr('Warning · Neutral reply','Aviso · Texto neutro'),why:residual+tr(' The rewrite was discarded. Check the schedule manually.',' A segunda tentativa foi descartada. Confira a agenda manualmente.'),history:tr('Discarded rewrite — “','Tentativa descartada — “')+next+'”',warning:true}
+  return {text:next,label:tr('Rewritten','Reescrita'),why:tr('The new draft avoids promising a slot. The team still needs to check the schedule.','A nova versão evita prometer uma vaga. A equipe ainda precisa conferir a agenda.'),history:tr('Original draft — “','Versão inicial — “')+first+'”'}
 }
 let available=false,retried=false,selected=0
-const rows=()=>options.map(pair=>assess(pair,available,retried))
+const rows=()=>options().map(pair=>assess(pair,available,retried))
 function render(){
+  delete el('manual').dataset.preview
   const replies=rows(),active=replies[selected]
   el('missing').setAttribute('aria-pressed',!available)
   el('open').setAttribute('aria-pressed',available)
-  el('source').textContent=available?'A clínica informou que há vaga às 14h. A reserva ainda não foi feita.':'A agenda não foi consultada. A equipe precisa conferir o horário antes de oferecer uma vaga.'
+  el('source').textContent=available?tr('The clinic has a 2 PM opening. The appointment hasn’t been booked yet.','A clínica informou que há vaga às 14h. A reserva ainda não foi feita.'):tr('Nobody has checked the schedule. The team needs to check before offering a time.','A agenda não foi consultada. A equipe precisa conferir o horário antes de oferecer uma vaga.')
   replies.forEach((r,i)=>{
     const btn=el('d'+i)
     btn.setAttribute('aria-pressed',selected===i)
@@ -179,32 +207,39 @@ function render(){
     btn.querySelector('span').textContent=r.text
   })
   el('check').dataset.state=active.blocked||active.warning?'fail':'pass'
-  el('decision').textContent='Opção '+(selected+1)+' · '+active.label
+  el('decision').textContent=tr('Draft ','Opção ')+(selected+1)+' · '+active.label
   el('why').textContent=active.why
   el('history').hidden=!active.history
   el('history').textContent=active.history||''
   const count=replies.filter(r=>r.blocked).length
   el('retry').disabled=retried
-  el('retry').textContent=retried?'Reescrita concluída · 1 de 1':count===1?'Reescrever 1 opção bloqueada':'Reescrever '+count+' opções bloqueadas'
+  el('retry').textContent=retried?tr('Rewrite complete · 1 of 1','Reescrita concluída · 1 de 1'):count===1?tr('Rewrite 1 blocked draft','Reescrever 1 opção bloqueada'):tr('Rewrite ','Reescrever ')+count+tr(' blocked drafts',' opções bloqueadas')
   el('review').disabled=!!active.blocked
-  el('review').textContent=active.blocked?'Revisão bloqueada · Corrija o texto':'Revisar opção '+(selected+1)
-  el('manual').textContent=active.blocked?'Tente a reescrita ou selecione outra opção.':'O envio é sempre manual.'
+  el('review').textContent=active.blocked?tr('Review blocked · Fix the draft','Revisão bloqueada · Corrija o texto'):tr('Review draft ','Revisar opção ')+(selected+1)
+  el('manual').textContent=active.blocked?tr('Try a rewrite or select a different draft.','Tente a reescrita ou selecione outra opção.'):tr('A person always sends the final message.','O envio é sempre manual.')
 }
 function reset(open){available=open;retried=false;selected=0;render()}
 el('open').onclick=()=>{if(!available)reset(true)}
 el('missing').onclick=()=>{if(available)reset(false)}
 el('reset').onclick=()=>reset(false)
-options.forEach((_,i)=>el('d'+i).onclick=()=>{selected=i;render()})
+options().forEach((_,i)=>el('d'+i).onclick=()=>{selected=i;render()})
 el('retry').onclick=()=>{
   if(retried)return
   if(!rows()[selected].blocked)selected=rows().findIndex(r=>r.blocked)
   retried=true;render();el('d'+selected).focus()
 }
-el('review').onclick=()=>{
+function preview(){
   const item=rows()[selected]
   if(item.blocked)return
-  el('manual').textContent='Prévia para a equipe — “'+item.text+'” '+(available?'Confira a reserva antes de confirmar a consulta.':'Consulte a agenda antes de confirmar o horário.')+' Nenhuma mensagem foi enviada.'
+  el('manual').dataset.preview='yes'
+  el('manual').textContent=tr('Team preview — “','Prévia para a equipe — “')+item.text+'” '+(available?tr('Verify the booking before confirming the appointment.','Confira a reserva antes de confirmar a consulta.'):tr('Check the schedule before confirming a time.','Consulte a agenda antes de confirmar o horário.'))+tr(' No message was sent.',' Nenhuma mensagem foi enviada.')
 }
+el('review').onclick=preview
+document.addEventListener('portfolio:language',()=>{
+  const showing=el('manual').dataset.preview==='yes'
+  render()
+  if(showing)preview()
+})
 render()
 </script>
 </body></html>

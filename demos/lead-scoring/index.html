@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en" data-pt-title="Nota 10 e lead rejeitado? · LeadSolar · Vinícius Freire" data-pt-desc="Experimente as regras do LeadSolar. Compare a qualidade do cadastro com a pontuação híbrida e simule uma falha dos provedores de IA.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nota 10 e lead rejeitado? · LeadSolar · Vinícius Freire</title>
+<title>Why reject a 10/10 lead? · LeadSolar · Vinícius Freire</title>
 <link rel="canonical" href="https://prinny2.github.io/demos/lead-scoring/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nota 10 e rejeitado? · Vinícius Freire">
-<meta property="og:description" content="Teste um lead com nota alta e sem contato. Confira as regras e simule a queda dos provedores de IA.">
+<meta property="og:title" content="Why reject a 10/10 lead? · LeadSolar · Vinícius Freire">
+<meta property="og:description" content="Test a solar lead with a high score and no contact details. Explore the rules and simulate AI provider outages.">
 <meta property="og:url" content="https://prinny2.github.io/demos/lead-scoring/">
 <meta property="og:image" content="https://prinny2.github.io/demos/lead-scoring/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Experimente as regras do LeadSolar. Compare a qualidade do cadastro com a pontuação híbrida e simule uma falha dos provedores de IA.">
+<meta name="description" content="Test a solar lead with a high score and no contact details. Explore the rules and simulate AI provider outages.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#092a22;--mint:#78edcb;--paper:#f4f6f0;--muted:#4b635b;--line:#d4dfd7;--green:#00674e}
@@ -100,17 +100,43 @@ select{padding:6px}
 .card{padding:12px}
 .row{gap:5px}
 }
+
+#lang[role=group]{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:2px;flex:none}
+#lang [data-language]{font:600 13px/1 system-ui,sans-serif;background:none;border:0;border-radius:999px;color:var(--ink);cursor:pointer;min-width:34px;min-height:30px;padding:0 10px}
+#lang [aria-pressed=true]{background:var(--agua);color:var(--bg)}
+#lang [data-language]:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#lang [data-language]:hover{text-decoration:underline}
+@media(max-width:768px){#lang [data-language]{min-height:39px;min-width:39px;padding:0 8px}}
+nav{flex-wrap:wrap}
+nav #lang{--line2:#ffffff60;--ink:white;--agua:var(--mint);--bg:#102841}
+@media(max-width:520px){nav>span{display:none}}
 </style>
 <script src="/assets/vf-metrics.js" data-page="lead-scoring" defer></script>
 <script defer src="../../assets/demo-signals.js?v=2"></script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<script>
+(function(){
+ var root=document.documentElement, lang=new URLSearchParams(location.search).get('lang');
+ try {
+  var theme=localStorage.getItem('rz-theme');
+  if(theme)root.dataset.theme=theme;
+  if(lang!=='en'&&lang!=='pt')lang=localStorage.getItem('rz-lang');
+ }catch(e){}
+ root.dataset.lang=lang==='pt'?'pt':'en';
+ root.lang=lang==='pt'?'pt-BR':'en';
+})();
+</script>
+<script defer src="../../assets/site.js?v=lang2"></script>
 </head>
 <body>
 <header><div class="wrap">
-<nav><a href="/">← Vinícius Freire</a><span>LEADSOLAR / 06</span></nav>
+<nav><a href="/">← Vinícius Freire</a><span>LEADSOLAR / 06</span><div id="lang" role="group" aria-label="Language" data-pt-aria="Idioma">
+<button type="button" lang="en" data-language="en" aria-pressed="true" aria-label="English">English</button>
+<button type="button" lang="pt-BR" data-language="pt" aria-pressed="false" aria-label="Português">PT</button>
+</div></nav>
 <div class="head"><div>
-<h1>Nota 10. Por que<br><em>rejeitar o lead?</em></h1>
-<p>Um pedido de energia solar pode ter alto potencial e nenhum contato válido. Ative o telefone e veja qual das duas notas muda.</p></div>
+<h1><span data-pt="Nota 10. Por que">Why reject</span><br><em data-pt="rejeitar o lead?">a 10/10 lead?</em></h1>
+<p data-pt="Um pedido de energia solar pode ter alto potencial e nenhum contato válido. Ative o telefone e veja qual das duas notas muda.">A promising solar inquiry can arrive with no way to contact the buyer. Check “Valid phone number” and watch which score changes.</p></div>
 <svg viewBox="0 0 340 178" fill="none" aria-hidden="true">
 <defs><pattern id="cells" width="48" height="26" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="44" height="22" rx="3" fill="#144c40" stroke="#78edcb"/><path d="M13 3v20M24 3v20M35 3v20" stroke="#378575"/></pattern></defs>
 <g stroke="#78edcb"><circle cx="242" cy="65" r="36" fill="#78edcb"/><circle cx="242" cy="65" r="50" stroke-dasharray="1 6" stroke-width="6"/>
@@ -120,56 +146,57 @@ select{padding:6px}
 </div></header>
 <main class="wrap">
 <section aria-labelledby="try">
-<div class="cases"><h2 id="try">Teste aqui</h2>
-<button data-preset="no">Sem contato</button>
-<button data-preset="yes">Pedido completo</button>
-<button data-preset="curious">Só pesquisando</button>
-<button data-preset="fail">Falha no Gemini</button>
-<button data-preset="off">Sem IA</button></div>
+<div class="cases"><h2 id="try" data-pt="Teste aqui">Try it</h2>
+<button data-preset="no" data-pt="Sem contato">No contact details</button>
+<button data-preset="yes" data-pt="Pedido completo">Complete inquiry</button>
+<button data-preset="curious" data-pt="Só pesquisando">Just browsing</button>
+<button data-preset="fail" data-pt="Falha no Gemini">Gemini outage</button>
+<button data-preset="off" data-pt="Sem IA">No AI</button></div>
 <b class="compact" aria-hidden="true" id="compact"></b>
 <div class="grid">
 <div class="panel" id="controls">
-<div class="row"><h3>Pedido de instalação</h3><span class="tag">Dados fictícios</span></div>
+<div class="row"><h3 data-pt="Pedido de instalação">Installation inquiry</h3><span class="tag" data-pt="Dados fictícios">Sample data</span></div>
 <div class="fields contact">
-<label>E-mail<select id="email"><option value="none">Ausente</option><option value="valid">Corporativo</option><option value="free">Gratuito</option><option value="invalid">Inválido</option></select></label>
-<label>Imóvel<select id="type"><option value="casa">Casa</option><option value="apartamento">Apartamento</option><option value="comercial">Comercial</option></select></label>
-<label class="check"><input type="checkbox" id="phone">Telefone válido</label>
-<label class="check"><input type="checkbox" id="company" checked>Com empresa</label>
+<label><span data-pt="E-mail">Email</span><select id="email"><option value="none" data-pt="Ausente">Missing</option><option value="valid" data-pt="Corporativo">Business</option><option value="free" data-pt="Gratuito">Free provider</option><option value="invalid" data-pt="Inválido">Invalid</option></select></label>
+<label><span data-pt="Imóvel">Property</span><select id="type"><option value="casa" data-pt="Casa">House</option><option value="apartamento" data-pt="Apartamento">Apartment</option><option value="comercial" data-pt="Comercial">Commercial</option></select></label>
+<label class="check"><input type="checkbox" id="phone"><span data-pt="Telefone válido">Valid phone number</span></label>
+<label class="check"><input type="checkbox" id="company" checked><span data-pt="Com empresa">Company provided</span></label>
 </div>
 <div class="fields">
-<label>Intenção<select id="intent"><option value="urgent">Reduzir conta urgente</option><option value="quote">Pedir orçamento</option><option value="curious">Como funciona?</option></select></label>
-<label for="bill"><span class="row">Conta mensal <output id="amount" for="bill"></output></span><input id="bill" type="range" min="0" max="1200" step="10" value="800"></label>
+<label><span data-pt="Intenção">Intent</span><select id="intent"><option value="urgent" data-pt="Reduzir conta urgente">Cut bills urgently</option><option value="quote" data-pt="Pedir orçamento">Request a quote</option><option value="curious" data-pt="Como funciona?">How does it work?</option></select></label>
+<label for="bill"><span class="row"><span data-pt="Conta mensal">Monthly bill</span> <output id="amount" for="bill"></output></span><input id="bill" type="range" min="0" max="1200" step="10" value="800"></label>
 </div>
-<h3 class="separate">Simulação dos provedores</h3>
+<h3 class="separate" data-pt="Simulação dos provedores">Simulate provider availability</h3>
 <div class="fields">
-<label>Disponibilidade<select id="mode"><option value="gemini">Gemini responde</option><option value="claude">Só Claude responde</option><option value="off">Ambos falham</option></select></label>
-<label for="seed"><span class="row">Nota inicial <output id="base" for="seed"></output></span><input id="seed" type="range" min="0" max="10" value="7"></label>
+<label><span data-pt="Disponibilidade">Availability</span><select id="mode"><option value="gemini" data-pt="Gemini responde">Gemini responds</option><option value="claude" data-pt="Só Claude responde">Only Claude responds</option><option value="off" data-pt="Ambos falham">Both fail</option></select></label>
+<label for="seed"><span class="row"><span data-pt="Nota inicial">Initial score</span> <output id="base" for="seed"></output></span><input id="seed" type="range" min="0" max="10" value="7"></label>
 </div>
 <small id="path"></small>
 </div>
 <div class="panel result" aria-live="polite" aria-atomic="true">
-<span class="label">01 / Qualificação por regras</span>
+<span class="label" data-pt="01 / Qualificação por regras">01 / Rule-based qualification</span>
 <div class="card" id="card"><div class="row"><b id="decision"></b><strong id="quality"></strong></div><p id="reason"></p></div>
-<details><summary>Ver cálculo do cadastro</summary><p id="math"></p></details>
-<div class="row separate"><span class="label">02 / Pontuação híbrida</span><strong id="score"></strong></div>
+<details><summary data-pt="Ver cálculo do cadastro">Show the record quality calculation</summary><p id="math"></p></details>
+<div class="row separate"><span class="label" data-pt="02 / Pontuação híbrida">02 / Hybrid score</span><strong id="score"></strong></div>
 <div class="meter" aria-hidden="true"></div>
 <div class="row factor"><span id="source"></span><b id="initial"></b></div>
-<div class="row factor"><span>Conta de luz</span><b id="energy"></b></div>
-<div class="row factor"><span>Tipo de imóvel</span><b id="property"></b></div>
-<div class="row factor"><span>Objetivo declarado</span><b id="goal"></b></div>
+<div class="row factor"><span data-pt="Conta de luz">Electricity bill</span><b id="energy"></b></div>
+<div class="row factor"><span data-pt="Tipo de imóvel">Property type</span><b id="property"></b></div>
+<div class="row factor"><span data-pt="Objetivo declarado">Stated goal</span><b id="goal"></b></div>
 <small id="total"></small>
 </div>
 </div>
 </section>
 <footer>
-<h2>Como eu fiz</h2>
-<div>Criei o LeadSolar Intelligence em Python para qualificar pedidos de energia solar. A API em FastAPI recebe os dados e devolve dois resultados. As regras de cadastro decidem entre aceitar, revisar e rejeitar. A nota híbrida combina a resposta de um modelo com ajustes comerciais.
-<br><a href="https://github.com/prinny2/lead-intelligence">Ver código e testes no GitHub →</a></div>
-<div><strong>O que esta página reproduz.</strong> Adaptei as regras para JavaScript, com nome e cidade sempre preenchidos e o mesmo texto para mensagem e objetivo. A simulação usa a nota que você escolher e omite os dados regionais de insolação. Tudo roda no navegador, sem consultar modelos, acionar o RD Station ou enviar mensagens.
-<br><a href="https://github.com/prinny2/lead-intelligence/blob/main/app/services/scoring_service.py">Conferir o cálculo em Python →</a></div>
+<h2 data-pt="Como eu fiz">How I built it</h2>
+<div><span data-pt="Criei o LeadSolar Intelligence em Python para qualificar pedidos de energia solar. A API em FastAPI recebe os dados e devolve dois resultados. As regras de cadastro decidem entre aceitar, revisar e rejeitar. A nota híbrida combina a resposta de um modelo com ajustes comerciais.">I built LeadSolar Intelligence in Python to qualify solar installation inquiries. The FastAPI endpoint returns two results. The contact rules decide whether to accept, review or reject the lead. A separate score combines a model prediction with business rules.</span>
+<br><a href="https://github.com/prinny2/lead-intelligence" data-pt="Ver código e testes no GitHub →">View code and tests on GitHub →</a></div>
+<div><strong data-pt="O que esta página reproduz.">What this demo covers.</strong> <span data-pt="Adaptei as regras para JavaScript, com nome e cidade sempre preenchidos e o mesmo texto para mensagem e objetivo. A simulação usa a nota que você escolher e omite os dados regionais de insolação. Tudo roda no navegador, sem consultar modelos, acionar o RD Station ou enviar mensagens.">I adapted the rules to JavaScript. Every example includes a name and city and uses the same text for the message and goal. You choose the starting score. The demo omits regional sunlight data and runs in your browser without calling AI models, contacting RD Station or sending messages.</span>
+<br><a href="https://github.com/prinny2/lead-intelligence/blob/main/app/services/scoring_service.py" data-pt="Conferir o cálculo em Python →">Check the Python calculation →</a></div>
 </footer>
 </main>
 <script>
+const tr=(en,pt)=>document.documentElement.lang==='pt-BR'?pt:en
 const el=id=>document.getElementById(id);
 const presets={
  no:['none',false,true,'casa','urgent',800,'gemini',7],
@@ -183,17 +210,17 @@ function assess(email,phone,company,type,intent,bill,mode,seed){
  const free=email==='free',valid=free||email==='valid',invalid=email==='invalid';
  const contact=phone||valid,critical=invalid||!contact;
  const filled=1+Number(company)+Number(email!=='none');
- const parts=[['nome',12],['empresa',company?18:0],['e-mail',valid?22:invalid?-5:0],['telefone',phone?18:0],['canal válido',contact?10:-25],['domínio gratuito',free?-8:0],['campos preenchidos',Math.round(filled*20/3)]];
+ const parts=[[tr('name','nome'),12],[tr('company','empresa'),company?18:0],[tr('email','e-mail'),valid?22:invalid?-5:0],[tr('phone','telefone'),phone?18:0],[tr('valid contact method','canal válido'),contact?10:-25],[tr('free email domain','domínio gratuito'),free?-8:0],[tr('fields completed','campos preenchidos'),Math.round(filled*20/3)]];
  const raw=parts.reduce((sum,item)=>sum+item[1],0);
  const quality=Math.max(0,Math.min(critical?25:100,raw));
  const strong=quality>=72&&filled>=2&&!free;
- let decision='review',reason='Confira os dados. Para aceitar, o cadastro precisa de 72 pontos e pelo menos dois dos três campos principais.';
+ let decision='review',reason=tr('Review this record. Acceptance requires 72 points and at least two of the three key fields.','Confira os dados. Para aceitar, o cadastro precisa de 72 pontos e pelo menos dois dos três campos principais.');
  if(critical||quality<=32){
    decision='reject';
-   reason=invalid?'Um e-mail inválido limita o cadastro a 25 pontos, mesmo com telefone válido.':!contact?'Sem telefone ou e-mail válido, o pedido fica sem canal de retorno.':'A nota de cadastro ficou em 32 pontos ou menos.';
- }else if(free)reason='O domínio gratuito pede revisão mesmo quando a nota de cadastro é alta.';
- else if(strong&&intent==='curious')reason='A mensagem indica curiosidade. Vale esclarecer dúvidas antes de propor uma visita.';
- else if(strong){decision='accept';reason='O cadastro tem canal válido, pelo menos 72 pontos e dados suficientes para priorizar o contato.'}
+   reason=invalid?tr('An invalid email caps record quality at 25 points even with a valid phone number.','Um e-mail inválido limita o cadastro a 25 pontos, mesmo com telefone válido.'):!contact?tr('Without a valid phone number or email address, the team can’t reach the buyer.','Sem telefone ou e-mail válido, o pedido fica sem canal de retorno.'):tr('Record quality scored 32 points or less.','A nota de cadastro ficou em 32 pontos ou menos.');
+ }else if(free)reason=tr('A free email domain requires review even with a high quality score.','O domínio gratuito pede revisão mesmo quando a nota de cadastro é alta.');
+ else if(strong&&intent==='curious')reason=tr('The buyer is still exploring. Answer their questions before proposing a visit.','A mensagem indica curiosidade. Vale esclarecer dúvidas antes de propor uma visita.');
+ else if(strong){decision='accept';reason=tr('This lead has a valid contact method, at least 72 points and enough information to prioritize follow-up.','O cadastro tem canal válido, pelo menos 72 pontos e dados suficientes para priorizar o contato.')}
  const base=mode==='off'?5:seed,energy=bill>700?2:bill<200?-3:0,property=type==='apartamento'?-2:0,goal=intent==='urgent'?1:intent==='curious'?-3:0;
  const total=base+energy+property+goal;
  return {parts,raw,quality,decision,reason,base,energy,property,goal,total,score:Math.max(0,Math.min(10,total))};
@@ -206,22 +233,23 @@ function update(){
  const r=assess(...values), mode=el('mode').value;
  document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(values.every((v,i)=>v===presets[b.dataset.preset][i]))));
  put('amount','R$ '+values[5]);put('base',r.base+'/10');el('seed').disabled=mode==='off';
- put('path',{gemini:'Gemini devolve a nota simulada. Claude fica em reserva.',claude:'Gemini falha. Claude assume e devolve a nota simulada.',off:'Gemini e Claude falham. O serviço usa a base fixa de 5 e aplica os mesmos ajustes.'}[mode]);
+ put('path',{gemini:tr('Gemini returns the simulated score. Claude stays on standby.','Gemini devolve a nota simulada. Claude fica em reserva.'),claude:tr('Gemini fails. Claude takes over and returns the simulated score.','Gemini falha. Claude assume e devolve a nota simulada.'),off:tr('Both providers fail. The service starts from 5 and applies the same adjustments.','Gemini e Claude falham. O serviço usa a base fixa de 5 e aplica os mesmos ajustes.')}[mode]);
  el('card').dataset.type=r.decision;
- put('decision',{accept:'Aceitar',review:'Revisar',reject:'Rejeitar'}[r.decision]);
- put('compact',el('decision').textContent+' · '+r.quality+'/100 · Híbrida '+r.score+'/10');
+ put('decision',{accept:tr('Accept','Aceitar'),review:tr('Review','Revisar'),reject:tr('Reject','Rejeitar')}[r.decision]);
+ put('compact',el('decision').textContent+' · '+r.quality+tr('/100 · Hybrid ','/100 · Híbrida ')+r.score+'/10');
  put('quality',r.quality+'/100');put('reason',r.reason);
- put('math',r.parts.map(([name,n])=>name+' '+signed(n)).join(' · ')+'. Soma de '+r.raw+' pontos.'+(r.raw!==r.quality?' Limite aplicado para cadastro crítico.':'')+' Os campos principais são nome, e-mail e empresa.');
+ put('math',r.parts.map(([name,n])=>name+' '+signed(n)).join(' · ')+tr('. Total of ','. Soma de ')+r.raw+tr(' points.',' pontos.')+(r.raw!==r.quality?tr(' The record quality limit applies.',' Limite aplicado para cadastro crítico.'):'')+tr(' The key fields are name, email and company.',' Os campos principais são nome, e-mail e empresa.'));
  put('score',r.score+'/10');bars.forEach((b,i)=>b.classList.toggle('on',i<r.score));
- put('source',{gemini:'Gemini simulado',claude:'Claude simulado',off:'Base padrão sem IA'}[mode]);put('initial',r.base);
+ put('source',{gemini:tr('Simulated Gemini','Gemini simulado'),claude:tr('Simulated Claude','Claude simulado'),off:tr('Default without AI','Base padrão sem IA')}[mode]);put('initial',r.base);
  for(const key of ['energy','property','goal'])put(key,signed(r[key]));
- put('total',(r.total!==r.score?'Soma de '+r.total+', limitada a '+r.score+'. ':'')+'A conta soma 2 pontos acima de R$ 700 e perde 3 abaixo de R$ 200. Essa nota não altera a decisão do cadastro.');
+ put('total',(r.total!==r.score?tr('Total of ','Soma de ')+r.total+tr(', adjusted to ',', limitada a ')+r.score+'. ':'')+tr('Bills above R$ 700 add 2 points. Bills below R$ 200 subtract 3. This score doesn’t affect the qualification decision.','A conta soma 2 pontos acima de R$ 700 e perde 3 abaixo de R$ 200. Essa nota não altera a decisão do cadastro.'));
 }
 function pick(name){
  keys.forEach((key,i)=>{const node=el(key);node[node.type==='checkbox'?'checked':'value']=presets[name][i]});update();
 }
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>pick(b.dataset.preset));
 el('controls').oninput=update;
+document.addEventListener('portfolio:language',update);
 pick('no');
 </script>
 </body></html>

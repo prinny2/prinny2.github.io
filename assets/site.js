@@ -14,9 +14,17 @@
   d.querySelectorAll('[data-pt-src]').forEach(function(e){if(e.dataset.enSrc===undefined)e.dataset.enSrc=e.getAttribute('src');e.setAttribute('src',l==='pt'?e.dataset.ptSrc:e.dataset.enSrc);});
   d.querySelectorAll('[data-pt-aria]').forEach(function(e){if(e.dataset.enAria===undefined)e.dataset.enAria=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='pt'?e.dataset.ptAria:e.dataset.enAria);});
   d.title=l==='pt'?ptTitle:enTitle;if(descEl)descEl.content=l==='pt'?ptDesc:enDesc;
-  var b=d.getElementById('lang');
-  if(b){b.querySelector('.l-en').className='l-en '+(l==='en'?'on':'off');b.querySelector('.l-pt').className='l-pt '+(l==='pt'?'on':'off');}
-  d.querySelectorAll('a[href^="panorama-native.html"]').forEach(function(a){a.setAttribute('href',l==='pt'?'panorama-native.html?lang=pt':'panorama-native.html');});
+  d.querySelectorAll('#lang [data-language]').forEach(function(button){
+   button.setAttribute('aria-pressed',String(button.dataset.language===l));
+  });
+  d.querySelectorAll('a[href]').forEach(function(a){
+   var href=a.getAttribute('href');
+   if(!/^(?:\.\/|\/|lab\.html|panorama-native\.html|demos\/(?:clinic-replies|lead-scoring)\/)(?:[?#]|$)/.test(href))return;
+   var link=new URL(href,location.href);
+   link.searchParams.set('lang',l);
+   a.setAttribute('href',href.split(/[?#]/)[0]+link.search+link.hash);
+  });
+  d.dispatchEvent(new CustomEvent('portfolio:language',{detail:l}));
   setMail(l);
  }
 
@@ -61,7 +69,21 @@
 
  /* ---- Language switch ---- */
  var lb=d.getElementById('lang');
- if(lb)lb.addEventListener('click',function(){var l=root.dataset.lang==='pt'?'en':'pt';setLang(l);try{localStorage.setItem('rz-lang',l)}catch(e){};window.rzTrack('lang_switch',{to:l});});
+ // Support existing pages that still use a single language toggle.
+ if(lb&&lb.querySelector('.l-en'))d.addEventListener('portfolio:language',function(e){
+  ['en','pt'].forEach(function(code){lb.querySelector('.l-'+code).className='l-'+code+(code===e.detail?' on':' off');});
+ });
+ if(lb)lb.addEventListener('click',function(e){
+  var button=e.target.closest('[data-language]');
+  var l=button?button.dataset.language:(root.dataset.lang==='pt'?'en':'pt');
+  if(l===root.dataset.lang)return;
+  var url=new URL(location.href);
+  url.searchParams.set('lang',l);
+  history.replaceState(history.state,'',url);
+  try{localStorage.setItem('rz-lang',l)}catch(e){}
+  setLang(l);
+  window.rzTrack('lang_switch',{to:l});
+ });
 
  /* ---- Mobile menu: close after choosing a link or pressing Escape ---- */
  var mm=d.getElementById('menu');
