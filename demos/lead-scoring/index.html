@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota 10 e lead rejeitado? · LeadSolar · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/lead-scoring/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nota 10 e rejeitado? · Vinícius Freire">
+<meta property="og:description" content="Teste um lead com nota alta e sem contato. Confira as regras e simule a queda dos provedores de IA.">
+<meta property="og:url" content="https://prinny2.github.io/demos/lead-scoring/">
+<meta property="og:image" content="https://prinny2.github.io/demos/lead-scoring/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Experimente as regras do LeadSolar. Compare a qualidade do cadastro com a pontuação híbrida e simule uma falha dos provedores de IA.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#092a22;--mint:#78edcb;--paper:#f4f6f0;--muted:#4b635b;--line:#d4dfd7;--green:#00674e}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--ink);color:var(--paper)}
+.wrap{width:min(1100px,91%);margin:auto}
+nav,.row,.head,.cases{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:19px 0;border-bottom:1px solid #365148;font-weight:600}
+a{color:var(--green);text-underline-offset:4px}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.label,nav span,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+nav span,em{color:var(--mint)}
+.head{padding:32px 0 36px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 clamp(39px,4.7vw,64px)/1.02 Georgia,serif;letter-spacing:-.04em}
+.head p{max-width:590px;margin-top:14px;color:#ccded7}
+svg{width:32%;max-height:170px}
+h2{font-size:32px;letter-spacing:-.03em}
+h3{font-size:18px}
+button,select{font:inherit;color:inherit;background:white;min-height:43px;border:1px solid #b8ccc1;border-radius:8px;padding:8px 10px;cursor:pointer}
+button{font-size:14px;font-weight:600}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cf812e;outline-offset:3px}
+.cases{justify-content:flex-start;flex-wrap:wrap;padding:24px 0 17px;gap:8px}
+.cases h2{margin-right:12px}
+.grid,footer,.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;min-width:0}
+.label,.tag{display:block;color:var(--muted)}
+.tag,output{color:var(--green)}
+.row{flex-wrap:wrap}
+.fields{margin-top:16px;gap:12px}
+.fields label{font-size:14px;font-weight:600;min-width:0}
+select{display:block;width:100%;font-size:16px;font-weight:500;margin-top:5px}
+input{accent-color:var(--green);cursor:pointer}
+input[type=range]{width:100%;margin:8px 0 0;min-height:28px}
+input:disabled{cursor:default;opacity:.5}
+.check{display:flex;align-items:center;gap:8px}
+.check input{width:18px;height:18px;margin:0}
+.separate{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+small{display:block;color:var(--muted);font-size:13px;line-height:1.48}
+#path{margin-top:11px}
+.result{background:#fbfcf9}
+.card{background:#def8ed;color:#07543e;padding:17px;border-radius:12px;margin:12px 0}
+.card[data-type=reject]{background:#ffebdf;color:#8b3311}
+.card[data-type=review]{background:#fff2cc;color:#694914}
+.card b{font:400 29px/1.15 Georgia,serif}
+.card strong{font-size:18px}
+.card p{margin-top:6px;font-size:15px}
+details{font-size:14px;margin-bottom:17px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details p{padding:7px 0;color:var(--muted)}
+.meter{display:flex;gap:5px;margin:10px 0}
+.meter i{flex:1;height:12px;border-radius:3px;background:#d9e3df}
+.meter i.on{background:#118060}
+#score{font:400 36px/1 Georgia,serif;color:var(--green)}
+.factor{font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.factor b{font-family:ui-monospace,monospace;font-size:15px}
+#total{margin-top:8px}
+footer{gap:24px;padding:32px 0 58px;color:var(--muted);font-size:15px}
+footer h2{grid-column:1/-1;color:var(--ink);margin-bottom:-8px}
+footer a{display:inline-block;margin-top:12px;font-weight:600}
+.compact{display:none}
+@media(max-width:840px){
+.compact{display:block;font-size:14px;position:sticky;top:0;background:var(--ink);color:var(--mint);padding:10px 12px;text-align:center;border-radius:8px;margin-bottom:10px;z-index:2}
+.grid,footer{grid-template-columns:1fr}
+.head{padding:23px 0}
+svg{display:none}
+.panel{padding:18px}
+.cases h2{width:100%;margin:0 0 4px}
+.cases{gap:6px;padding:18px 0 14px}
+footer{gap:12px}footer h2{margin-bottom:2px}
+}
+@media(max-width:490px){
+nav{font-size:14px}nav span{font-size:11px}
+h1{font-size:clamp(32px,8.5vw,40px)}
+.head p{font-size:14px;margin-top:10px}
+.cases button{font-size:13px;padding:7px 9px;min-height:40px}
+.fields{grid-template-columns:1fr;gap:10px}
+.fields.contact{grid-template-columns:1fr 1fr}
+.panel{padding:14px}
+select{padding:6px}
+.card{padding:12px}
+.row{gap:5px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="/">← Vinícius Freire</a><span>LEADSOLAR / 06</span></nav>
+<div class="head"><div>
+<h1>Nota 10. Por que<br><em>rejeitar o lead?</em></h1>
+<p>Um pedido de energia solar pode ter alto potencial e nenhum contato válido. Ative o telefone e veja qual das duas notas muda.</p></div>
+<svg viewBox="0 0 340 178" fill="none" aria-hidden="true">
+<defs><pattern id="cells" width="48" height="26" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="44" height="22" rx="3" fill="#144c40" stroke="#78edcb"/><path d="M13 3v20M24 3v20M35 3v20" stroke="#378575"/></pattern></defs>
+<g stroke="#78edcb"><circle cx="242" cy="65" r="36" fill="#78edcb"/><circle cx="242" cy="65" r="50" stroke-dasharray="1 6" stroke-width="6"/>
+<path d="M9 161H331M86 161v-30h11v30M212 161v-30h11v30M124 141l17 20M249 141l17 20"/>
+<g transform="translate(75 63) skewX(-29)"><rect width="240" height="78" fill="#092a22"/><rect width="240" height="78" fill="url(#cells)"/><path d="M0 78l7 6H247l-7-6m7 6V6l-7-6"/></g></g>
+</svg></div>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="try">
+<div class="cases"><h2 id="try">Teste aqui</h2>
+<button data-preset="no">Sem contato</button>
+<button data-preset="yes">Pedido completo</button>
+<button data-preset="curious">Só pesquisando</button>
+<button data-preset="fail">Falha no Gemini</button>
+<button data-preset="off">Sem IA</button></div>
+<b class="compact" aria-hidden="true" id="compact"></b>
+<div class="grid">
+<div class="panel" id="controls">
+<div class="row"><h3>Pedido de instalação</h3><span class="tag">Dados fictícios</span></div>
+<div class="fields contact">
+<label>E-mail<select id="email"><option value="none">Ausente</option><option value="valid">Corporativo</option><option value="free">Gratuito</option><option value="invalid">Inválido</option></select></label>
+<label>Imóvel<select id="type"><option value="casa">Casa</option><option value="apartamento">Apartamento</option><option value="comercial">Comercial</option></select></label>
+<label class="check"><input type="checkbox" id="phone">Telefone válido</label>
+<label class="check"><input type="checkbox" id="company" checked>Com empresa</label>
+</div>
+<div class="fields">
+<label>Intenção<select id="intent"><option value="urgent">Reduzir conta urgente</option><option value="quote">Pedir orçamento</option><option value="curious">Como funciona?</option></select></label>
+<label for="bill"><span class="row">Conta mensal <output id="amount" for="bill"></output></span><input id="bill" type="range" min="0" max="1200" step="10" value="800"></label>
+</div>
+<h3 class="separate">Simulação dos provedores</h3>
+<div class="fields">
+<label>Disponibilidade<select id="mode"><option value="gemini">Gemini responde</option><option value="claude">Só Claude responde</option><option value="off">Ambos falham</option></select></label>
+<label for="seed"><span class="row">Nota inicial <output id="base" for="seed"></output></span><input id="seed" type="range" min="0" max="10" value="7"></label>
+</div>
+<small id="path"></small>
+</div>
+<div class="panel result" aria-live="polite" aria-atomic="true">
+<span class="label">01 / Qualificação por regras</span>
+<div class="card" id="card"><div class="row"><b id="decision"></b><strong id="quality"></strong></div><p id="reason"></p></div>
+<details><summary>Ver cálculo do cadastro</summary><p id="math"></p></details>
+<div class="row separate"><span class="label">02 / Pontuação híbrida</span><strong id="score"></strong></div>
+<div class="meter" aria-hidden="true"></div>
+<div class="row factor"><span id="source"></span><b id="initial"></b></div>
+<div class="row factor"><span>Conta de luz</span><b id="energy"></b></div>
+<div class="row factor"><span>Tipo de imóvel</span><b id="property"></b></div>
+<div class="row factor"><span>Objetivo declarado</span><b id="goal"></b></div>
+<small id="total"></small>
+</div>
+</div>
+</section>
+<footer>
+<h2>Como eu fiz</h2>
+<div>Criei o LeadSolar Intelligence em Python para qualificar pedidos de energia solar. A API em FastAPI recebe os dados e devolve dois resultados. As regras de cadastro decidem entre aceitar, revisar e rejeitar. A nota híbrida combina a resposta de um modelo com ajustes comerciais.
+<br><a href="https://github.com/prinny2/lead-intelligence">Ver código e testes no GitHub →</a></div>
+<div><strong>O que esta página reproduz.</strong> Adaptei as regras para JavaScript, com nome e cidade sempre preenchidos e o mesmo texto para mensagem e objetivo. A simulação usa a nota que você escolher e omite os dados regionais de insolação. Tudo roda no navegador, sem consultar modelos, acionar o RD Station ou enviar mensagens.
+<br><a href="https://github.com/prinny2/lead-intelligence/blob/main/app/services/scoring_service.py">Conferir o cálculo em Python →</a></div>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const presets={
+ no:['none',false,true,'casa','urgent',800,'gemini',7],
+ yes:['valid',true,true,'casa','urgent',800,'gemini',7],
+ curious:['valid',true,true,'apartamento','curious',190,'gemini',8],
+ fail:['valid',false,true,'casa','quote',720,'claude',6],
+ off:['free',true,false,'casa','quote',420,'off',5]
+};
+const keys=['email','phone','company','type','intent','bill','mode','seed'];
+function assess(email,phone,company,type,intent,bill,mode,seed){
+ const free=email==='free',valid=free||email==='valid',invalid=email==='invalid';
+ const contact=phone||valid,critical=invalid||!contact;
+ const filled=1+Number(company)+Number(email!=='none');
+ const parts=[['nome',12],['empresa',company?18:0],['e-mail',valid?22:invalid?-5:0],['telefone',phone?18:0],['canal válido',contact?10:-25],['domínio gratuito',free?-8:0],['campos preenchidos',Math.round(filled*20/3)]];
+ const raw=parts.reduce((sum,item)=>sum+item[1],0);
+ const quality=Math.max(0,Math.min(critical?25:100,raw));
+ const strong=quality>=72&&filled>=2&&!free;
+ let decision='review',reason='Confira os dados. Para aceitar, o cadastro precisa de 72 pontos e pelo menos dois dos três campos principais.';
+ if(critical||quality<=32){
+   decision='reject';
+   reason=invalid?'Um e-mail inválido limita o cadastro a 25 pontos, mesmo com telefone válido.':!contact?'Sem telefone ou e-mail válido, o pedido fica sem canal de retorno.':'A nota de cadastro ficou em 32 pontos ou menos.';
+ }else if(free)reason='O domínio gratuito pede revisão mesmo quando a nota de cadastro é alta.';
+ else if(strong&&intent==='curious')reason='A mensagem indica curiosidade. Vale esclarecer dúvidas antes de propor uma visita.';
+ else if(strong){decision='accept';reason='O cadastro tem canal válido, pelo menos 72 pontos e dados suficientes para priorizar o contato.'}
+ const base=mode==='off'?5:seed,energy=bill>700?2:bill<200?-3:0,property=type==='apartamento'?-2:0,goal=intent==='urgent'?1:intent==='curious'?-3:0;
+ const total=base+energy+property+goal;
+ return {parts,raw,quality,decision,reason,base,energy,property,goal,total,score:Math.max(0,Math.min(10,total))};
+}
+const signed=n=>n>0?'+'+n:String(n);
+const put=(id,text)=>el(id).textContent=text;
+const bars=Array.from({length:10},()=>document.querySelector('.meter').appendChild(document.createElement('i')));
+function update(){
+ const values=keys.map(key=>{const node=el(key);return node.type==='checkbox'?node.checked:node.type==='range'?Number(node.value):node.value});
+ const r=assess(...values), mode=el('mode').value;
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(values.every((v,i)=>v===presets[b.dataset.preset][i]))));
+ put('amount','R$ '+values[5]);put('base',r.base+'/10');el('seed').disabled=mode==='off';
+ put('path',{gemini:'Gemini devolve a nota simulada. Claude fica em reserva.',claude:'Gemini falha. Claude assume e devolve a nota simulada.',off:'Gemini e Claude falham. O serviço usa a base fixa de 5 e aplica os mesmos ajustes.'}[mode]);
+ el('card').dataset.type=r.decision;
+ put('decision',{accept:'Aceitar',review:'Revisar',reject:'Rejeitar'}[r.decision]);
+ put('compact',el('decision').textContent+' · '+r.quality+'/100 · Híbrida '+r.score+'/10');
+ put('quality',r.quality+'/100');put('reason',r.reason);
+ put('math',r.parts.map(([name,n])=>name+' '+signed(n)).join(' · ')+'. Soma de '+r.raw+' pontos.'+(r.raw!==r.quality?' Limite aplicado para cadastro crítico.':'')+' Os campos principais são nome, e-mail e empresa.');
+ put('score',r.score+'/10');bars.forEach((b,i)=>b.classList.toggle('on',i<r.score));
+ put('source',{gemini:'Gemini simulado',claude:'Claude simulado',off:'Base padrão sem IA'}[mode]);put('initial',r.base);
+ for(const key of ['energy','property','goal'])put(key,signed(r[key]));
+ put('total',(r.total!==r.score?'Soma de '+r.total+', limitada a '+r.score+'. ':'')+'A conta soma 2 pontos acima de R$ 700 e perde 3 abaixo de R$ 200. Essa nota não altera a decisão do cadastro.');
+}
+function pick(name){
+ keys.forEach((key,i)=>{const node=el(key);node[node.type==='checkbox'?'checked':'value']=presets[name][i]});update();
+}
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>pick(b.dataset.preset));
+el('controls').oninput=update;
+pick('no');
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102841">
+<title>Quem confirma o horário? · LeadBellus · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/clinic-replies/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Confirmar às 14h? · Vinícius Freire">
+<meta property="og:description" content="Avalie três rascunhos de WhatsApp e descubra quando a equipe precisa consultar a agenda.">
+<meta property="og:url" content="https://prinny2.github.io/demos/clinic-replies/">
+<meta property="og:image" content="https://prinny2.github.io/demos/clinic-replies/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Teste três respostas fictícias de WhatsApp no LeadBellus. Veja o que acontece quando uma sugestão de IA promete um horário sem consultar a agenda.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102841;--teal:#006752;--mint:#78edcb;--paper:#f4f6f0;--edge:#d1dfd7;--muted:#506960}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1110px,92%);margin:auto}
+header,.formula{background:var(--ink);color:white}
+nav,.bar,footer,.hero,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+nav{padding:18px 0;border-bottom:1px solid #ffffff26;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.label,nav span,.key,small{font:650 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em}
+.label{text-transform:uppercase;color:var(--teal)}
+header .label,nav span,em,.formula .label{color:var(--mint)}
+em{font-style:normal}
+.hero{padding:32px 0 38px}
+.hero>div{max-width:72%}
+.hero svg{width:24%;max-height:133px}
+h1{font-size:clamp(38px,5vw,65px);letter-spacing:-.055em;line-height:1.05;margin:10px 0 13px;font-weight:680}
+p{margin:0}
+.hero p{font-size:17px;max-width:62ch;color:#d4e3df}
+h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer;border:none;padding:0;background:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2486c8;outline-offset:4px}
+.intro{margin:23px 0 17px}
+.intro p{color:var(--muted);font-size:14px;margin-top:5px}
+.link{font-size:14px;font-weight:650;color:var(--teal);text-underline-offset:4px;text-decoration:underline;min-height:39px}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:18px}
+.card{min-width:0;margin:0;background:white;padding:22px;border:1px solid var(--edge);border-radius:18px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0}
+.result{background:#e0f9ee;color:#075642;padding:15px 16px;margin-top:10px;border-radius:11px}
+.result[data-state=fail]{background:#fff0dc;color:#80370f}
+.result[data-state=hold]{background:#eef0ef;color:#354d45}
+.result strong{font-size:17px}
+.result p{font-size:14px;margin-top:4px}
+details{margin-top:10px}summary{font-weight:650;cursor:pointer;color:var(--ink)}
+details p{margin-top:7px}
+.build{padding:32px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+.steps div{border-top:2px solid var(--edge);padding:14px 0}
+.steps h3{margin:5px 0 7px}
+.steps p,.limit{color:var(--muted);font-size:15px}
+.limit{max-width:88ch}
+footer{border-top:1px solid var(--edge);padding:17px 0 28px;margin:12px 0}
+footer a{color:var(--teal);font-weight:650}
+@media(max-width:820px){.grid,.steps{grid-template-columns:1fr;gap:12px}.hero svg{display:none}.hero>div{max-width:100%}.hero{padding:24px 0}.card{padding:17px}.steps div{padding:9px 0}.intro{margin:17px 0 12px}}
+@media(max-width:490px){.hero p{font-size:15px}.bar.intro{display:grid;grid-template-columns:1fr auto}.bar.intro p{grid-column:1/-1;grid-row:2}.intro>div{display:contents}.choices button{padding:10px 8px}.card{padding:14px}.formula,.result{padding:13px}.key{gap:5px 10px}.choices small{font-size:11px}h3{font-size:18px}}
+footer,.hint{color:var(--muted);font-size:14px}
+.bubble{padding:14px 17px;border-radius:3px 16px 16px;background:#e5f0fa;margin:9px 0 18px;font-size:17px}
+.choices{display:flex;gap:8px;margin:9px 0}
+.choices button,.drafts button{border:1px solid var(--edge);border-radius:11px;padding:11px 13px;line-height:1.4;text-align:left}
+.choices button{flex:1;font-size:15px;font-weight:650;text-align:center}
+button[aria-pressed=true]{background:#e3fbf2;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button:hover:not(:disabled){border-color:var(--teal)}
+.drafts{display:grid;gap:8px;margin-top:12px}
+.drafts button{display:grid;gap:5px;font-size:15px}
+.drafts small{color:var(--teal);letter-spacing:0}
+.drafts [data-alert=true] small{color:#8c400d}
+.drafts button[aria-pressed=true] small:before{content:'✓ '}
+.act{background:var(--ink);color:white;border-radius:10px;padding:12px 16px;font-weight:640;font-size:15px;width:100%;margin-top:13px}
+.act:hover:not(:disabled){background:var(--teal)}
+.act:disabled{background:#e5ebed;color:#455664;cursor:default}
+#why,#history{font-size:14px;margin-top:6px}
+#history{padding-top:8px;border-top:1px solid #1d45372b}
+#manual{margin-top:10px}
+@media(max-width:490px){nav{font-size:13px}nav span{font-size:11px}.hero h1{font-size:36px}.choices button{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="/">← Vinícius Freire</a><span>LEADBELLUS / 04</span></nav>
+<div class="hero"><div>
+<span class="label">WhatsApp · Atendimento em clínicas</span>
+<h1>Quem confirma <em>o horário?</em></h1>
+<p>Uma pessoa pergunta se há vaga às 14h. A IA já quer confirmar a consulta. No LeadBellus, a equipe revisa três sugestões e decide o que enviar.</p>
+</div>
+<svg viewBox="0 0 244 138" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M22 12h132q10 0 10 10v50q0 10-10 10H56L33 99V82H22q-10 0-10-10V22q0-10 10-10Z" stroke="#78edcb" stroke-width="2"/>
+<path d="M32 33h95M32 48h68M32 63h45" stroke="#9ebcd4" stroke-width="5"/>
+<rect x="118" y="42" width="106" height="83" rx="12" fill="#102841" stroke="#78edcb" stroke-width="2"/>
+<path d="M119 66h104M141 33v17M201 33v17" stroke="#78edcb" stroke-width="3"/>
+<path d="m155 96 10 10 21-23" stroke="#78edcb" stroke-width="5"/>
+</svg></div></div></header>
+<main class="wrap">
+<div class="bar intro"><div><h2>Teste aqui</h2><p>Simulação local com textos fictícios. Nada é enviado ou armazenado.</p></div><button id="reset" class="link">Reiniciar</button></div>
+<noscript>Ative o JavaScript para testar as respostas.</noscript>
+<div class="grid">
+<section class="card" aria-label="Contexto da conversa">
+<span class="label">Mensagem recebida</span>
+<p class="bubble">Oi! Tem vaga às 14h? Se tiver, pode marcar pra mim?</p>
+<fieldset><legend class="label">Informação da clínica</legend>
+<div class="choices"><button id="missing" aria-pressed="true">Sem informação</button><button id="open" aria-pressed="false">Vaga às 14h</button></div>
+</fieldset>
+<p class="hint" id="source"></p>
+<div class="result" id="check" aria-live="polite" aria-atomic="true">
+<strong id="decision"></strong>
+<p id="why"></p><p id="history" hidden></p>
+</div>
+<button id="retry" class="act">Reescrever as opções bloqueadas</button>
+</section>
+<section class="card" aria-label="Revisão dos rascunhos">
+<h3>Três sugestões de resposta</h3>
+<p class="hint">Selecione uma para conferir a decisão.</p>
+<div class="drafts" id="drafts">
+<button id="d0"><small></small><span></span></button>
+<button id="d1"><small></small><span></span></button>
+<button id="d2"><small></small><span></span></button>
+</div>
+<button class="act" id="review">Revisar seleção</button>
+<div id="manual" role="status" class="hint"></div>
+</section></div>
+<section class="build">
+<h2>Como eu fiz</h2>
+<div class="steps">
+<div><span class="label">01 / Geração</span><h3>Separar as três respostas</h3><p>No LeadBellus, usei Next.js e TypeScript para pedir ao modelo três opções em JSON. Cada texto passa pelas regras de forma independente.</p></div>
+<div><span class="label">02 / Verificação</span><h3>Conferir as promessas</h3><p>O código procura garantias de resultado, preços fixos e condições que a clínica não informou. Uma vaga disponível ainda precisa ser reservada.</p></div>
+<div><span class="label">03 / Revisão</span><h3>Dar uma chance de correção</h3><p>Só substituo os rascunhos que falharam. Se a nova versão falhar, mostro um aviso e um texto neutro. A equipe decide se envia a mensagem no WhatsApp.</p></div>
+</div>
+<p class="limit"><strong>Limite do teste.</strong> Esta página usa exemplos prontos e regras simplificadas, sem consultar um modelo ou uma agenda real. Os padrões em português podem deixar passar outras formas de dizer a mesma coisa. Ainda não medi quantas falhas escapam em conversas reais.</p>
+</section>
+<footer><a href="/genai.html#leadbellus">Ver o caso original do LeadBellus em inglês →</a><span>Simulação · Sem envio de mensagens</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const options=[
+  ['Temos vaga às 14h. Quer que eu siga com a reserva?', 'Vou conferir se há vaga no horário que você pediu.'],
+  ['Oi! Vou verificar a agenda com a equipe e já te aviso.'],
+  ['Sua consulta está confirmada para as 14h. Parcelamos em 3x.', 'Sua consulta está agendada para as 14h.']
+]
+const neutral='Oi! Obrigado pela mensagem. Vou consultar a equipe e te retorno.'
+function check(text,open){
+  const errors=[]
+  if(/consulta está (confirmada|agendada)/i.test(text))errors.push('A clínica não registrou uma reserva.')
+  if(/temos vaga às 14h/i.test(text)&&!open)errors.push('A clínica não informou se há vaga às 14h.')
+  if(/parcelamos/i.test(text))errors.push('A clínica não informou condições de pagamento.')
+  return errors.join(' ')
+}
+function assess([first,next],open,retried){
+  const issue=check(first,open)
+  if(!issue)return {text:first,label:'Sem bloqueio',why:'A regra não encontrou uma promessa sem respaldo. A equipe ainda precisa revisar a resposta.'}
+  if(!retried)return {text:first,label:'Bloqueada',why:issue,blocked:true}
+  const residual=check(next,open)
+  if(residual)return {text:neutral,label:'Aviso · Texto neutro',why:residual+' A segunda tentativa foi descartada. Confira a agenda manualmente.',history:'Tentativa descartada — “'+next+'”',warning:true}
+  return {text:next,label:'Reescrita',why:'A nova versão evita prometer uma vaga. A equipe ainda precisa conferir a agenda.',history:'Versão inicial — “'+first+'”'}
+}
+let available=false,retried=false,selected=0
+const rows=()=>options.map(pair=>assess(pair,available,retried))
+function render(){
+  const replies=rows(),active=replies[selected]
+  el('missing').setAttribute('aria-pressed',!available)
+  el('open').setAttribute('aria-pressed',available)
+  el('source').textContent=available?'A clínica informou que há vaga às 14h. A reserva ainda não foi feita.':'A agenda não foi consultada. A equipe precisa conferir o horário antes de oferecer uma vaga.'
+  replies.forEach((r,i)=>{
+    const btn=el('d'+i)
+    btn.setAttribute('aria-pressed',selected===i)
+    btn.dataset.alert=!!(r.blocked||r.warning)
+    btn.querySelector('small').textContent='0'+(i+1)+' / '+r.label
+    btn.querySelector('span').textContent=r.text
+  })
+  el('check').dataset.state=active.blocked||active.warning?'fail':'pass'
+  el('decision').textContent='Opção '+(selected+1)+' · '+active.label
+  el('why').textContent=active.why
+  el('history').hidden=!active.history
+  el('history').textContent=active.history||''
+  const count=replies.filter(r=>r.blocked).length
+  el('retry').disabled=retried
+  el('retry').textContent=retried?'Reescrita concluída · 1 de 1':count===1?'Reescrever 1 opção bloqueada':'Reescrever '+count+' opções bloqueadas'
+  el('review').disabled=!!active.blocked
+  el('review').textContent=active.blocked?'Revisão bloqueada · Corrija o texto':'Revisar opção '+(selected+1)
+  el('manual').textContent=active.blocked?'Tente a reescrita ou selecione outra opção.':'O envio é sempre manual.'
+}
+function reset(open){available=open;retried=false;selected=0;render()}
+el('open').onclick=()=>{if(!available)reset(true)}
+el('missing').onclick=()=>{if(available)reset(false)}
+el('reset').onclick=()=>reset(false)
+options.forEach((_,i)=>el('d'+i).onclick=()=>{selected=i;render()})
+el('retry').onclick=()=>{
+  if(retried)return
+  if(!rows()[selected].blocked)selected=rows().findIndex(r=>r.blocked)
+  retried=true;render();el('d'+selected).focus()
+}
+el('review').onclick=()=>{
+  const item=rows()[selected]
+  if(item.blocked)return
+  el('manual').textContent='Prévia para a equipe — “'+item.text+'” '+(available?'Confira a reserva antes de confirmar a consulta.':'Consulte a agenda antes de confirmar o horário.')+' Nenhuma mensagem foi enviada.'
+}
+render()
+</script>
+</body></html>
