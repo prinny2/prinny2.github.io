@@ -106,15 +106,28 @@ test('o portfólio atualizado funciona em /en/', () => {
   const html = readFileSync(join(raiz, 'en/index.html'), 'utf8');
   assert.equal(tag(html, /<link rel="canonical" href="([^"]+)">/), 'https://prinny2.github.io/en/');
   assert.ok(html.includes('Orquestra'));
+  assert.ok(html.includes('../demos/lead-routing/'));
   for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
     for (const entry of match[1].split(',')) {
       const alvo = entry.trim().split(/\s+/)[0];
       if (/^(https?:|mailto:|tel:|data:|#)/.test(alvo)) continue;
-      const arq = join(raiz, 'en', alvo);
+      const url = new URL(alvo, 'https://prinny2.github.io/en/');
+      const arq = join(raiz, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
       assert.ok(existsSync(arq), `portfólio: recurso ausente ${alvo}`);
+      if (url.hash) assert.ok(readFileSync(arq, 'utf8').includes(`id="${url.hash.slice(1)}"`), `portfólio: seção ausente ${alvo}`);
     }
   }
   for (const match of html.matchAll(/href="#([^"]+)"/g)) {
     assert.ok(html.includes(`id="${match[1]}"`), `portfólio: seção ausente ${match[1]}`);
+  }
+});
+
+test('páginas e demos do portfólio retornam para /en/', () => {
+  for (const f of ['genai.html', 'lab.html', 'case-studies.html']) {
+    assert.ok(readFileSync(join(raiz, f), 'utf8').includes('href="en/'), `${f}: volta ao portfólio`);
+  }
+  for (const demo of ['answer-check', 'clinic-replies', 'lead-routing', 'lead-scoring', 'note-check',
+    'reply-review', 'source-audit', 'threshold-lab', 'tool-review', 'webhook-replay']) {
+    assert.ok(readFileSync(join(raiz, 'demos', demo, 'index.html'), 'utf8').includes('href="/en/"'), `${demo}: volta ao portfólio`);
   }
 });

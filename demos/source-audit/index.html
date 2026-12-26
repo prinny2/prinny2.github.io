@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092a22">
+<title>One digit, two units · Orquestra · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/source-audit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One digit, two units · Vinícius Freire">
+<meta property="og:description" content="Two readings of a 1983 report differ by 100,000 mg/L. Inspect the scan and use a second column to check the first.">
+<meta property="og:url" content="https://prinny2.github.io/demos/source-audit/">
+<meta property="og:image" content="https://prinny2.github.io/demos/source-audit/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Replay an OCR error in a 1983 water report. Compare two readings against the original scan and check each one with a unit conversion.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#092a22;--teal:#006752;--mint:#78edcb;--paper:#f4f6f0;--edge:#d1dfd7;--muted:#506960}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1110px,92%);margin:auto}
+header,.formula{background:var(--ink);color:white}
+nav,.bar,footer,.hero,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+nav{padding:18px 0;border-bottom:1px solid #ffffff26;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.label,nav span,.key,small{font:650 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em}
+.label{text-transform:uppercase;color:var(--teal)}
+header .label,nav span,em,.formula .label{color:var(--mint)}
+em{font-style:normal}
+.hero{padding:32px 0 38px}
+.hero>div{max-width:72%}
+.hero svg{width:24%;max-height:133px}
+h1{font-size:clamp(38px,5vw,65px);letter-spacing:-.055em;line-height:1.05;margin:10px 0 13px;font-weight:680}
+p{margin:0}
+.hero p{font-size:17px;max-width:62ch;color:#d4e3df}
+h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer;border:none;padding:0;background:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2486c8;outline-offset:4px}
+.intro{margin:23px 0 17px}
+.intro p{color:var(--muted);font-size:14px;margin-top:5px}
+.link{font-size:14px;font-weight:650;color:var(--teal);text-underline-offset:4px;text-decoration:underline;min-height:39px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}
+.card{min-width:0;margin:0;background:white;padding:22px;border:1px solid var(--edge);border-radius:18px}
+.frame{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--edge);margin:13px 0;background:#e6e7de}
+.scan{position:relative;width:100%;transform-origin:45% 50.5%}
+.scan img{display:block;width:100%;height:auto}
+.scan i{position:absolute;border-radius:3px;outline:2px solid #b9510d;background:#ffba5a36;left:27.6%;top:46.8%;width:14.6%;height:6.4%}
+.scan i+ i{left:47.4%;top:47.9%;width:14.4%;height:6.6%;background:#22eb9c32;outline-color:#008566}
+.zoom .scan{transform:scale(2.24)}.zoom i{outline-width:1px}
+.blind i+i{background:#dee5df;outline-color:#566962}
+.key{justify-content:flex-start;gap:8px 20px;font-size:12px;letter-spacing:0}
+.key span{display:flex;align-items:center;gap:7px}
+.key span:before{content:'';height:11px;width:11px;border:2px solid #b9510d;border-radius:3px}
+.key span+span:before{border-color:#008566}
+figcaption,.hint,footer,details{font-size:14px;color:var(--muted)}
+figcaption{margin-top:11px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}
+.choices button{display:grid;text-align:left;border:1px solid var(--edge);border-radius:11px;padding:11px 13px;line-height:1.35}
+.choices button[aria-pressed=true]{background:#ddfaef;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.choices button:hover{border-color:var(--teal)}
+.choices strong{font-size:clamp(23px,2.65vw,30px);letter-spacing:-.035em}
+.choices small{letter-spacing:0;color:var(--muted)}
+.choices span{font-size:13px}
+.toggle{display:flex;gap:9px;align-items:center;cursor:pointer;font-size:14px;min-height:38px;margin-bottom:9px}
+input{accent-color:var(--teal);width:18px;height:18px;margin:0;flex:none}
+.formula{border-radius:11px;padding:14px 16px;font-variant-numeric:tabular-nums}
+.formula p{font-size:15px;color:#d3e8e2;margin:3px 0}
+.formula strong{font-size:23px;letter-spacing:-.025em}
+.result{background:#e0f9ee;color:#075642;padding:15px 16px;margin-top:10px;border-radius:11px}
+.result[data-state=fail]{background:#fff0dc;color:#80370f}
+.result[data-state=hold]{background:#eef0ef;color:#354d45}
+.result strong{font-size:17px}
+.result p{font-size:14px;margin-top:4px}
+details{margin-top:10px}summary{font-weight:650;cursor:pointer;color:var(--ink)}
+details p{margin-top:7px}
+.build{padding:32px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+.steps div{border-top:2px solid var(--edge);padding:14px 0}
+.steps h3{margin:5px 0 7px}
+.steps p,.limit{color:var(--muted);font-size:15px}
+.limit{max-width:88ch}
+footer{border-top:1px solid var(--edge);padding:17px 0 28px;margin:12px 0}
+footer a{color:var(--teal);font-weight:650}
+@media(max-width:820px){.grid,.steps{grid-template-columns:1fr;gap:12px}.hero svg{display:none}.hero>div{max-width:100%}.hero{padding:24px 0}.card{padding:17px}.steps div{padding:9px 0}.intro{margin:17px 0 12px}}
+@media(max-width:490px){.hero p{font-size:15px}.bar.intro{display:grid;grid-template-columns:1fr auto}.bar.intro p{grid-column:1/-1;grid-row:2}.intro>div{display:contents}.choices button{padding:10px 8px}.card{padding:14px}.formula,.result{padding:13px}.key{gap:5px 10px}.choices small{font-size:11px}h3{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="/en/">← Vinícius Freire</a><span>ORQUESTRA / 01</span></nav>
+<div class="hero"><div>
+<span class="label">Document intelligence · Source audit</span>
+<h1>One digit, <em>two units.</em></h1>
+<p>An OCR error almost doubled a chloride reading. The lab printed the same measurement twice in 1983, giving me a way to check that first digit.</p>
+</div>
+<svg viewBox="0 0 244 138" fill="none" aria-hidden="true">
+<rect x="9" y="13" width="181" height="112" rx="10" stroke="#82e6c8" stroke-width="1.5"/>
+<path d="M10 41H189M10 69H189M10 97H189M59 13V125M124 13V125" stroke="#417564"/>
+<path d="M23 27H44M74 27H109M137 27H174M23 55H44M74 55H109M137 55H174M23 83H44M23 111H44M74 111H109" stroke="#91caba" stroke-width="4" stroke-linecap="round"/>
+<rect x="68" y="75" width="47" height="16" rx="3" stroke="#ffba5a" stroke-width="2"/>
+<circle cx="169" cy="84" r="31" fill="#092a22" stroke="#78edcb" stroke-width="3"/>
+<path d="m191 106 24 24M154 84l10 10 18-21" stroke="#78edcb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div></header>
+<main class="wrap">
+<div class="bar intro"><div><h2>Try it</h2><p>Switch readings or hide the second unit. This replays recorded outputs locally.</p></div><button id="reset" class="link">Reset</button></div>
+<noscript>Enable JavaScript to compare both readings.</noscript>
+<div class="grid">
+<figure class="card">
+<div class="bar"><h3>Original scan</h3><button class="link" id="zoom" aria-pressed="false">Zoom into row</button></div>
+<div id="frame" class="frame">
+<div class="scan"><img src="../../assets/ocr-lab-table.webp" width="1503" height="837" alt="Chloride row from a 1983 report. The two highlighted cells show the mass concentration and the value in milliequivalents."><i></i><i></i></div>
+</div>
+<div class="key"><span>mg/L · candidate</span><span>meq/L · cross-check</span></div>
+<figcaption>Public well file from Brazil’s ANP archive. The form uses a period for thousands and a comma for decimals. The figures below use English formatting.</figcaption>
+</figure>
+<section class="card" aria-label="Compare readings">
+<fieldset><legend class="label">Choose a reading</legend>
+<div class="choices">
+<button id="ocr" aria-pressed="true"><small>First OCR pass</small><strong>209,591</strong><span>mg/L</span></button>
+<button id="vision" aria-pressed="false"><small>Claude vision</small><strong>109,591</strong><span>mg/L</span></button>
+</div>
+</fieldset>
+<label class="toggle"><input type="checkbox" id="missing">What if the second unit were missing?</label>
+<div aria-live="polite" aria-atomic="true">
+<div class="formula"><span class="label">Chloride conversion</span>
+<p id="equation">3,090.47 meq/L × 35.45 mg/meq</p>
+<strong id="reference">≈ 109,557 mg/L</strong></div>
+<div class="result" id="result" data-state="fail"><strong id="verdict">Reading conflicts with the page</strong>
+<p id="why">The first reading is 91.31% above the converted value.</p></div>
+</div>
+<details><summary>Check the math</summary><p id="math"></p><p>For this replay, a relative difference of at most 0.1% counts as a match. This illustrative tolerance lets us compare rounded numbers on this page.</p></details>
+</section></div>
+<section class="build">
+<h2>How I built it</h2>
+<div class="steps">
+<div><span class="label">01 / Extract</span><h3>Keep the page</h3><p>I used Apple Vision for local OCR on scanned reports. Each extracted value keeps its file, page and excerpt so a reviewer can inspect the original.</p></div>
+<div><span class="label">02 / Re-read</span><h3>Revisit doubtful digits</h3><p>I sent selected images to Claude for a second reading. On this page the leading 2 became a 1. The model’s answer still needed a check.</p></div>
+<div><span class="label">03 / Verify</span><h3>Compare the units</h3><p>Of 729 doubtful values, this check supported 346 corrections and 14 confirmations. Another 17 were accepted separately, leaving 352 for human review.</p></div>
+</div>
+<p class="limit"><strong>Limit.</strong> Agreement shows the readings are consistent with each other. Both fields can share a lab error. A missing second value leaves this test inconclusive.</p>
+</section>
+<footer><a href="/lab.html#documents">See the source study →</a><span>Recorded readings · No live model calls</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const numbers=[209591,109591], limit=0.1
+let selected=0
+const fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
+function assess(value,meq){
+  if(meq==null)return {state:'hold'}
+  const expected=meq*35.45
+  const difference=Math.abs(value-expected)
+  const percent=100*difference/expected
+  return {state:percent<=limit?'pass':'fail',expected,difference,percent}
+}
+function update(){
+  const missing=el('missing').checked
+  const value=numbers[selected]
+  const {state,expected,difference,percent}=assess(value,missing?null:3090.47)
+  el('ocr').setAttribute('aria-pressed',selected===0)
+  el('vision').setAttribute('aria-pressed',selected===1)
+  el('frame').classList.toggle('blind',missing)
+  el('result').dataset.state=state
+  el('equation').textContent=missing?'No meq/L value available':'3,090.47 meq/L × 35.45 mg/meq'
+  el('reference').textContent=missing?'Cannot convert':'≈ '+fmt(expected)+' mg/L'
+  el('verdict').textContent=({hold:'Manual review needed',pass:'Reading supported',fail:'Reading conflicts with the page'})[state]
+  el('why').textContent=missing?'The page can no longer corroborate '+fmt(value)+' mg/L. Keep this reading unverified.':fmt(value)+' mg/L is '+fmt(percent,2)+'% above the converted value. '+(state==='pass'?'Keep the reading from the scan.':'Flag this reading and try the other one.')
+  el('math').textContent=missing?'The conversion requires a value in meq/L. Neither candidate can supply that evidence on its own.':'The conversion gives '+fmt(expected,4)+' mg/L. Divide the absolute difference ('+fmt(difference,4)+' mg/L) by this unrounded value, then multiply by 100 to get '+fmt(percent,2)+'%.'
+}
+function zoom(on){
+  el('frame').classList.toggle('zoom',on)
+  el('zoom').setAttribute('aria-pressed',on)
+  el('zoom').textContent=on?'Show whole scan':'Zoom into row'
+}
+el('ocr').onclick=()=>{selected=0;update()}
+el('vision').onclick=()=>{selected=1;update()}
+el('zoom').onclick=()=>zoom(el('zoom').getAttribute('aria-pressed')!=='true')
+el('missing').onchange=update
+el('reset').onclick=()=>{selected=0;el('missing').checked=false;zoom(false);update()}
+update()
+</script>
+</body>
+</html>

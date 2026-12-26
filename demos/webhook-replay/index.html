@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadBellus · What if a webhook arrives twice? · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/webhook-replay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Replay a webhook · Vinícius Freire">
+<meta property="og:description" content="Deliver a duplicate and a late update, then inspect the one event that should change the message status.">
+<meta property="og:url" content="https://prinny2.github.io/demos/webhook-replay/">
+<meta property="og:image" content="https://prinny2.github.io/demos/webhook-replay/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Replay synthetic message events. See how a webhook handler skips duplicates and late updates while applying a new status once.">
+<style>
+:root{--ink:#092a22;--mint:#78edcb;--paper:#f4f6f0;--line:#d7e2da;--dim:#52645d;--green:#0d6751;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:white}
+.wrap{width:min(1040px,92%);margin:auto}
+nav,.row,.hero{display:flex;align-items:center;gap:10px}
+nav,.row,.hero{justify-content:space-between}
+nav{min-height:60px;border-bottom:1px solid #345149;font-size:14px}
+nav a{color:white;text-decoration:none;font-weight:650}
+a{color:var(--green);text-underline-offset:4px}
+nav a:hover{text-decoration:underline}
+nav span,.eyebrow{font:650 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+nav span,header .eyebrow,em{color:var(--mint);font-style:normal}
+.hero{padding:26px 0 30px}
+.hero svg{display:none}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(39px,5.1vw,62px);max-width:690px;margin:10px 0 14px;letter-spacing:-.055em}
+.hero p{color:#d2e5de;max-width:620px}
+h2{font-size:26px}
+h3{font-size:22px}
+.row{flex-wrap:wrap}
+button{font:inherit;color:inherit;border-radius:11px}
+button,summary{cursor:pointer}
+button{min-height:42px;padding:9px 14px;font-size:14px;font-weight:650;border:1px solid #bccfc6;background:white}
+button:hover:not(:disabled){border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{background:#e6ece8;color:#586960;cursor:not-allowed;border-color:transparent}
+:focus-visible{outline:3px solid #3381e5;outline-offset:3px}
+.tools{margin:17px 0 13px}
+.tools button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+.grid,.about{display:grid;gap:14px}
+.card,details{border:1px solid var(--line);background:white;border-radius:19px}
+.card{padding:clamp(17px,3vw,28px);min-width:0}
+.card h3{margin-top:6px}
+details{margin:14px 0 30px}
+summary{padding:16px 19px;font-weight:670;font-size:15px}
+summary span{color:var(--green);float:right;font:650 12px/1.9 var(--mono)}
+details p,#tests{margin:0 20px 15px}
+ol{list-style:none;padding:0}
+li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+li b{font:650 12px var(--mono);color:var(--green)}
+.about{margin:18px 0 26px}
+.about p{margin-top:6px;font-size:15px}
+footer{padding:18px 0 34px;border-top:1px solid var(--line)}
+.hint,footer,.about p,details p{color:var(--dim);font-size:14px}
+.hint{margin-top:9px}
+.about p{font-size:15px}
+.stream{display:grid;gap:7px;margin-top:14px}
+.stream button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;flex-wrap:wrap}
+.stream small{font:12px/1.5 var(--mono);color:var(--dim)}
+#batch{background:var(--mint);border-color:var(--mint);margin-top:10px;width:100%}
+#review{background:var(--ink);color:white;border-color:var(--ink)}
+#review .eyebrow,#review em{color:var(--mint)}
+#review h3{font-size:36px;margin:10px 0 16px;display:flex;align-items:center;gap:10px}
+#review h3 small{font:14px var(--mono);color:#c8dbd3;letter-spacing:normal}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:15px 0;border-block:1px solid #36564e}
+.metrics span{display:block;font-size:13px;color:#c8dbd3}
+.metrics b{font:650 25px/1.4 var(--mono);color:var(--mint)}
+#verdict{margin:17px 0 4px;font-weight:650;color:var(--mint)}
+#reason{color:#e2ebe8;font-size:15px}
+#history{margin-top:14px;padding:19px}
+#history h3{font-size:19px;margin:0}
+#history small{color:var(--dim)}
+#log{margin:12px 0 0}
+#log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;line-height:1.35}
+#log .event{font:13px/1.4 var(--mono)}
+#log .transition{color:var(--dim);font-size:13px;grid-column:1/-1}
+#log .badge{font-size:12px;font-weight:650;border-radius:18px;padding:4px 10px;background:#c9fae7;color:#0f5942}
+#log [data-result="Duplicate"]{background:#edf1f0;color:#3f554f}
+#log [data-result="Out of order"]{background:#fff0cc;color:#76500e}
+@media(min-width:610px){
+#log li{grid-template-columns:1.25fr 1fr 112px}
+#log .transition{grid-column:2;grid-row:1;font-size:14px}
+#log .badge{justify-self:end}
+}
+@media(min-width:795px){
+.hero svg{display:block;max-width:25%;flex:none}
+.hero{padding:36px 0}
+.grid,.about{grid-template-columns:1fr 1fr;gap:18px}
+.about{gap:38px}
+.stream button{padding:11px 15px}
+}
+@media(max-width:360px){.card,#history{padding:15px}summary{padding:14px 11px}.stream button{padding:8px}.stream small{font-size:11px}#log .event{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><a href="/en/">← Vinícius Freire</a><span>LEADBELLUS / 05</span></nav>
+<div class="hero">
+<div>
+<div class="eyebrow">Messaging / Webhook replay</div>
+<h1>What if a webhook <em>arrives twice?</em></h1>
+<p>A message is already marked as delivered. Replay the same update, send an older one, then mark it as read. Only one should change the status.</p>
+</div>
+<svg viewBox="0 0 254 148" width="254" aria-hidden="true" fill="none">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".16"/></pattern></defs>
+<rect width="254" height="148" fill="url(#dots)"/>
+<g stroke="#78edcb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M56 25h25q12 0 20 14l16 26M56 123h25q12 0 20-14l16-26" stroke-dasharray="4 5"/>
+<path d="M56 74h109m-9-8 9 8-9 8"/>
+<g fill="#103a31"><rect x="11" y="10" width="45" height="30" rx="7"/><rect x="11" y="59" width="45" height="30" rx="7"/><rect x="11" y="108" width="45" height="30" rx="7"/></g>
+<path d="M22 21h23m-23 8h14M22 70h23m-23 8h14M22 119h23m-23 8h21" stroke-width="3"/>
+<circle cx="121" cy="74" r="9" fill="#78edcb"/>
+<path d="M180 46q0-6 6-6h52q6 0 6 6v48q0 6-6 6h-35l-20 13V99q-3-2-3-6z" fill="#78edcb"/>
+<path d="M197 69l10 10 19-19" stroke="#092a22" stroke-width="4"/>
+</g>
+</svg>
+</div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to try the local replay.</noscript>
+<div class="row tools"><h2>Try it</h2><button id="reset">Reset example</button></div>
+<div class="grid">
+<section class="card" aria-labelledby="request">
+<div class="eyebrow">01 / Incoming events</div>
+<h3 id="request">Pick any order</h3>
+<p class="hint">The first delivery of evt_02 is already counted. Try each button more than once.</p>
+<div class="stream">
+<button id="duplicate">Replay delivery <small>evt_02 · Delivered</small></button>
+<button id="late">Send late update <small>evt_01 · Sent</small></button>
+<button id="fresh">Send read receipt <small>evt_03 · Read</small></button>
+</div>
+<button id="batch">Reset and replay all three →</button>
+</section>
+<section class="card" id="review" aria-labelledby="reviewTitle" role="status" aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="reviewTitle">02 / Message 724</div>
+<h3><span id="status"></span><small id="version"></small></h3>
+<div class="metrics">
+<div><span>Received</span><b id="received">0</b></div>
+<div><span>Applied</span><b id="applied">0</b></div>
+<div><span>Skipped</span><b id="skipped">0</b></div>
+</div>
+<p id="verdict"></p>
+<p id="reason"></p>
+</section>
+</div>
+<section class="card" id="history" aria-labelledby="historyTitle">
+<div class="row"><h3 id="historyTitle">Delivery log</h3><small id="order">Newest first</small></div>
+<ol id="log"></ol>
+</section>
+<p class="hint">Synthetic events only. All state stays in this tab. No messages, payments or network requests.</p>
+<details>
+<summary>Check the rules <span id="score"></span></summary>
+<p>These checks run in your browser against the same handler as the replay.</p>
+<ol id="tests"></ol>
+</details>
+<section aria-labelledby="build">
+<h2 id="build">How I built it</h2>
+<div class="about">
+<div><b>LeadBellus in TypeScript and Node.js</b>
+<p>I built a Next.js app that helped clinic staff draft and review WhatsApp replies. Stripe billing ran live with idempotent subscription webhooks. I also built WhatsApp integrations with signature verification and duplicate detection. Those integrations never ran in production.</p></div>
+<div><b>This JavaScript simulation</b>
+<p>I use a set of event IDs to spot retries. For this one message, I give Sent, Delivered and Read increasing versions. Only a higher version changes the status. These versions are illustrative. The demo skips signature checks, durable storage and concurrent delivery.</p></div>
+</div>
+</section>
+<footer class="row"><span>Vinícius Freire · Applied AI</span><a href="/genai.html#leadbellus">Read the LeadBellus case study →</a></footer>
+</main>
+<script>
+'use strict';
+const sent={id:'evt_01',version:1,status:'Sent'};
+const delivered={id:'evt_02',version:2,status:'Delivered'};
+const read={id:'evt_03',version:3,status:'Read'};
+function makeHandler(){
+ const seen=new Set(), log=[];
+ let current={version:0,status:'Pending'},received=0,applied=0;
+ function receive(event){
+  const before=current;
+  let result,reason;
+  received++;
+  if(seen.has(event.id)){
+   result='Duplicate';
+   reason=event.id+' has already been processed. No second write.';
+  }else{
+   seen.add(event.id);
+   if(event.version<=current.version){
+    result='Out of order';
+    reason='Version '+event.version+' cannot replace version '+current.version+'. Keeping the current status.';
+   }else{
+    result='Applied';
+    current=event;
+    applied++;
+    reason='A new ID and a newer version moved the message from '+before.status+' to '+current.status+'.';
+   }
+  }
+  log.unshift({event,before:before.status,after:current.status,result,reason});
+  if(log.length>6)log.pop();
+  return result;
+ }
+ function view(){return {current,received,applied,skipped:received-applied,log}}
+ return {receive,view};
+}
+const by=id=>document.getElementById(id);
+let handler;
+function render(batch=false){
+ const {current,received,applied,skipped,log}=handler.view(),last=log[0];
+ by('status').textContent=current.status;
+ by('version').textContent='version '+current.version;
+ by('received').textContent=received;
+ by('applied').textContent=applied;
+ by('skipped').textContent=skipped;
+ by('verdict').textContent=batch?'Three more deliveries. One status change.':last.result+' · '+last.event.id;
+ by('reason').textContent=batch?'The retry matched a known ID. The older status was skipped. Only the read receipt changed the message.':last.reason;
+ by('order').textContent=received>6?'Latest 6 of '+received+' · Newest first':'Newest first';
+ by('log').replaceChildren(...log.map(row=>{
+  const li=document.createElement('li'),event=document.createElement('span'),badge=document.createElement('span'),transition=document.createElement('span');
+  event.className='event';event.textContent=row.event.id+' · '+row.event.status;
+  badge.className='badge';badge.dataset.result=row.result;badge.textContent=row.result;
+  transition.className='transition';
+  transition.textContent=row.before===row.after?row.before+' unchanged':row.before+' → '+row.after;
+  li.append(event,badge,transition);return li;
+ }));
+}
+function reset(batch=false){
+ handler=makeHandler();
+ handler.receive(delivered);
+ if(batch)[delivered,sent,read].forEach(handler.receive);
+ render(batch);
+}
+for(const [id,event] of [['duplicate',delivered],['late',sent],['fresh',read]]){
+ by(id).onclick=()=>{handler.receive(event);render()};
+}
+by('reset').onclick=()=>reset();
+by('batch').onclick=()=>reset(true);
+reset();
+const tests=[
+ ['The first event changes the status',[delivered],'Delivered',1,'Applied'],
+ ['Repeating the same ID skips a write',[delivered,delivered],'Delivered',1,'Duplicate'],
+ ['A late Sent cannot undo Delivered',[delivered,sent],'Delivered',1,'Out of order'],
+ ['A retry of a late event is a duplicate',[delivered,sent,sent],'Delivered',1,'Duplicate'],
+ ['A new read receipt advances the status',[delivered,read],'Read',2,'Applied'],
+ ['A second read receipt has no effect',[delivered,read,read],'Read',2,'Duplicate'],
+ ['Earlier versions cannot undo Read',[read,delivered,sent],'Read',1,'Out of order'],
+ ['A new ID alone cannot advance the status',[read,{...read,id:'evt_04'}],'Read',1,'Out of order'],
+ ['All three statuses advance in order',[sent,delivered,read],'Read',3,'Applied'],
+ ['Four deliveries lead to two writes',[delivered,delivered,sent,read],'Read',2,'Applied']
+];
+let passed=0;
+for(const [title,events,status,count,result] of tests){
+ const h=makeHandler();
+ events.forEach(h.receive);
+ const s=h.view();
+ const ok=s.current.status===status&&s.applied===count&&s.log[0].result===result&&s.received===events.length&&s.skipped===events.length-count;
+ if(ok)passed++;
+ const li=document.createElement('li'),grade=document.createElement('b');
+ grade.textContent=ok?'Pass':'Fail';li.append(title,grade);by('tests').append(li);
+}
+by('score').textContent=passed+' / '+tests.length+' passed';
+</script>
+</body>
+</html>
