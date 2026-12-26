@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vinícius Freire · Applied AI Engineer | Python &amp; Document Intelligence</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinícius Freire · Applied AI Engineer">
+<meta property="og:description" content="Python systems for document extraction, retrieval and AI evaluation. See the original sources, the code and the checks behind the results.">
+<meta property="og:url" content="https://prinny2.github.io/">
+<meta property="og:image" content="https://prinny2.github.io/assets/cover-applied.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inventory of 52,701 historical documents with structured data from 8,099 PDFs.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Python, OCR and retrieval systems for scanned records. See how I check extracted data, evaluate LLM answers and handle uncertain results. Open to remote work from Brazil.">
 <meta name="theme-color" content="#04140f"><meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,6 +29,12 @@
 #open-water .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,197px),1fr));margin-bottom:22px}
 @media(max-width:480px){.stat b{font-size:34px}.stat{gap:4px 12px;padding:14px}.stat span{font-size:14px}.stat .tag{font-size:11px}.hero{padding:32px 0}.hero .btn{padding:13px 14px}}
 @media(max-width:370px){.top .wrap{gap:6px}.brand{font-size:21px}.tools{gap:4px}.btn-i{padding:0 8px}}
+#projects .feat{overflow:hidden;padding:0 0 22px;gap:12px}
+#projects .feat>:not(.project-cover){margin-inline:20px}
+#projects .project-cover{display:block;background:#071e1b}
+#projects .project-cover:focus-visible{outline-offset:-4px}
+#projects .project-cover img{width:100%;aspect-ratio:1200/630;display:block}
+#projects .feat .k{margin-top:7px}
 </style>
 </head>
 <body>
@@ -47,15 +62,15 @@
 <section id="projects" class="alt"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Projetos selecionados">Selected projects</span><h2 data-pt="Como verifico os &lt;em&gt;resultados&lt;/em&gt;">How I check the <em>results</em></h2></div>
 <div class="g3">
-<article class="card feat"><span class="k">Python · Swift · OCR</span><h3>Orquestra</h3>
+<article class="card feat"><a class="project-cover" href="lab.html#documents"><img src="assets/cover-ocr.jpg" width="1200" height="630" alt="Inspect the original water analysis report" data-pt-alt="Ver o laudo de água original"></a><span class="k">Python · Swift · OCR</span><h3>Orquestra</h3>
 <p data-pt="O OCR leu 209.591 mg/L de cloreto num laudo de 1983. O mesmo laudo trazia o valor em outra unidade. A conversão ajudou a confirmar a segunda leitura de 109.591 mg/L.">OCR read a chloride concentration of 209,591 mg/L on a 1983 lab sheet. The same sheet listed it in a second unit. Converting it helped confirm the corrected reading of 109,591 mg/L.</p>
 <a class="more" href="lab.html#documents" data-pt="Conferir o laudo original →">Inspect the original scan →</a>
 <a href="genai.html#orquestra" data-pt="Respostas com fontes">How answers cite sources</a></article>
-<article class="card feat"><span class="k">Python · Apple Vision</span><h3>Statement Check</h3>
+<article class="card feat"><a class="project-cover" href="https://prinny2.github.io/statement-check/"><img src="assets/cover-statement.jpg" width="1200" height="630" alt="Compare three synthetic bank statements" data-pt-alt="Comparar três extratos fictícios"></a><span class="k">Python · Apple Vision</span><h3>Statement Check</h3>
 <p data-pt="Num extrato fictício, alterei um depósito de 1.380 para 7.380. Como o saldo só aumentou 1.380, o programa sinalizou a linha para revisão.">I changed a deposit from 1,380 to 7,380 on a synthetic bank statement. The balance only rose by 1,380. The checker flagged the row for review.</p>
 <a class="more" href="https://prinny2.github.io/statement-check/" data-pt="Comparar os três extratos →">Compare all three samples →</a>
 <a href="https://github.com/prinny2/statement-check" data-pt="Código e testes">Code and tests</a></article>
-<article class="card feat" id="leadbellus"><span class="k">TypeScript · Next.js · LLMs</span><h3>LeadBellus</h3>
+<article class="card feat" id="leadbellus"><a class="project-cover" href="genai.html#leadbellus"><img src="assets/cover-replies.jpg" width="1200" height="630" alt="See how clinic staff review AI drafts" data-pt-alt="Ver como a equipe revisa as respostas da IA"></a><span class="k">TypeScript · Next.js · LLMs</span><h3>LeadBellus</h3>
 <p data-pt="O sistema prepara respostas de WhatsApp para clínicas. Se o modelo inventa um preço ou horário, o código pede uma revisão. A equipe decide o que enviar.">I built a WhatsApp drafting tool for clinics. If a model invents a price or appointment time, the system requests a rewrite. Clinic staff decide what to send.</p>
 <a class="more" href="genai.html#leadbellus" data-pt="Ver as regras e os testes →">Read the checks and tests →</a>
 <a href="genai.html#agents" data-pt="Outros fluxos com agentes">More agent workflows</a></article>
