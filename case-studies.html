@@ -166,18 +166,19 @@ footer p { color: var(--lilac); max-width: 38em; }
     <p class="kicker">Case study 1 · Data platform</p>
     <h2>ResonAnza: groundwater intelligence from old oil-exploration records</h2>
     <p class="meta">Founder and engineer · May 2026 to now</p>
+    <p><a href="demos/source-audit/">Compare two readings from a 1983 scan</a> · <a href="demos/answer-check/">Test a citation on a synthetic well record</a> · <a href="index.html#open-water">Explore the public Atlas</a></p>
     <ul class="facts">
-      <li><b>~52,700</b><span>public ANP well documents processed, about 19,900 of them by OCR</span></li>
-      <li><b>156,000</b><span>public water wells</span></li>
+      <li><b>52,701</b><span>public ANP documents inventoried, including 8,099 PDFs with structured data extracted</span></li>
+      <li><b>157,282</b><span>public water wells</span></li>
       <li><b>451</b><span>legacy oil-well records behind the Açu aquifer map</span></li>
-      <li><b>24 m</b><span>median error on the aquifer top in a blind test</span></li>
+      <li><b>24 m</b><span>median error on the aquifer top within 10 km of a training well</span></li>
     </ul>
     <h3>Problem</h3>
     <p>Brazil has published decades of oil-exploration records from its regulator (ANP): scanned well reports, sheets and logs. They were collected to find oil, but they also describe the rock and the water above it. Water wells sit in a separate national registry (SIAGAS), so near onshore oil fields nobody reads one against the other. The data exists. It just isn't usable.</p>
     <h3>Architecture</h3>
     <ol class="flow" aria-label="ResonAnza pipeline">
       <li><b>Sources</b>ANP public well documents and log archive, SIAGAS water wells</li>
-      <li><b>Ingest</b>~52,700 public well documents, with OCR on the ~19,900 that are scans, into structured records</li>
+      <li><b>Ingest</b>OCR on about 19,900 scanned PDFs and direct text extraction where available</li>
       <li><b>Quality</b>Every value keeps its source and is labeled measured or modeled; known traps in the public data become rules</li>
       <li><b>Model</b>Kriging and Gaussian processes on a 1-km grid, with prediction intervals and blind tests by 15-km spatial block</li>
       <li><b>Use</b>Aquifer maps with their uncertainty, and the best places to measure next</li>
@@ -187,14 +188,14 @@ footer p { color: var(--lilac); max-width: 38em; }
     <ul>
       <li>The blind test hides whole 15-km blocks, so nearby wells cannot leak into the score.</li>
       <li>Base and thickness of the aquifer still differ by about 84 m from published studies, so they are labeled preliminary.</li>
-      <li>An older geothermal conclusion rested on 5 to 12 wells. With 2,910 wells the gradients come out at about 26–29 °C/km (assuming INMET surface temperatures), and I corrected it.</li>
+      <li>An older geothermal conclusion rested on 5 to 12 wells. With 2,918 wells the gradients come out at about 26–29 °C/km (assuming INMET surface temperatures), and I corrected it.</li>
       <li>Salinity from well logs does not yet beat a baseline that uses depth alone, so I paused it.</li>
     </ul>
     <h3>Results</h3>
     <ul>
-      <li>A map of the Açu aquifer from 451 legacy oil-well records on a 1-km grid: 24 m median error on the aquifer top in the blind test, and the 90% prediction interval covered 88.5% of the hidden wells.</li>
+      <li>A map of the Açu aquifer from 451 legacy oil-well records on a 1-km grid: median error on the aquifer top was 24 m within 10 km of a training well and about 180 m beyond 30 km. The 90% prediction interval covered 88.5% of the hidden wells.</li>
       <li>In 447 wells the file records where the Açu aquifer starts; only 67 of them also document casing below that point. That is a documentation gap, not evidence of failure.</li>
-      <li>Geothermal gradients from 2,910 wells, at about 26–29 °C/km.</li>
+      <li>Geothermal gradients from 2,918 wells, at about 26–29 °C/km.</li>
     </ul>
     <figure style="margin:28px 0 0"><img src="acu-infographic.jpg" alt="Map of the Açu aquifer in the onshore Potiguar Basin from 451 oil-well records on a 1-km grid: depth to the aquifer top, the 90% prediction interval, and the best places to measure next." width="1080" height="1350" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;border-radius:12px"></figure>
     <p class="status"><b>Where it stands:</b> early stage. The results above are preliminary and published with their uncertainty.</p>
@@ -271,10 +272,10 @@ footer p { color: var(--lilac); max-width: 38em; }
   <div class="wrap">
     <h2>Also shipped in 2026</h2>
     <div class="cards">
-      <div class="card"><h3>LeadBellus</h3><p>I built a WhatsApp drafting tool for clinics with multiple LLM providers, automated checks and human review before sending. <a href="genai.html#leadbellus">See the checks and their limits</a>.</p></div>
+      <div class="card"><h3>LeadBellus</h3><p>I built a WhatsApp drafting tool for clinics with multiple LLM providers, automated checks and human review before sending. <a href="demos/clinic-replies/">Review a draft in Portuguese</a> or <a href="demos/webhook-replay/">replay a webhook</a>. <a href="genai.html#leadbellus">Read about the limits</a>.</p></div>
       <div class="card"><h3>AD Gastronomia</h3><p>A family catering business from logo to live in one day. An ordering site with portion sizes and a delivery calendar, and a phone app the non-technical owner uses to edit the menu, which re-renders 26 social images on save. <a href="https://prinny2.github.io/adgastronomiabelem/">Visit the site</a>.</p></div>
-      <div class="card"><h3>lead-intelligence</h3><p>A deterministic lead-qualification engine that returns accept, review or reject with its reasons, plus a FastAPI layer. <a href="https://github.com/prinny2/lead-intelligence">Public code</a>.</p></div>
-      <div class="card"><h3>Iara</h3><p>A macOS voice assistant on Claude, Gemini or local models (Ollama). Every file or shell action asks before it runs.</p></div>
+      <div class="card"><h3>LeadSolar Intelligence</h3><p>A deterministic lead-qualification engine that returns accept, review or reject with its reasons, plus a FastAPI layer. <a href="demos/lead-scoring/">Try lead scoring in Portuguese</a> · <a href="https://github.com/prinny2/lead-intelligence">Python code</a>.</p></div>
+      <div class="card"><h3>Iara</h3><p>A macOS voice assistant on Claude, Gemini or local models (Ollama). File writes and shell commands require approval. <a href="demos/tool-review/">Change a request after approval in the simulator</a>.</p></div>
     </div>
   </div>
 </section>
