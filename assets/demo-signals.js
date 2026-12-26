@@ -1,5 +1,5 @@
 /* Count at most a visible view and a first control action per load.
-   The page ID lives only in memory. The only stored value is an opt-out. */
+   The page ID lives only in memory. The separate referral category expires after 30 minutes in the tab. */
 (() => {
   'use strict';
   
@@ -18,13 +18,13 @@
   const copy = pt ? {
     contact: 'Falar com Vinícius sobre esta demo ↗',
     subject: 'Sobre a demo ',
-    on: 'Conto visitas e o primeiro uso por link. Seus dados da demo ficam no navegador.',
+    on: 'Conto visitas e o primeiro uso por link e origem. Seus dados da demo ficam no navegador.',
     off: 'Contagem desativada neste dispositivo.',
     action: 'Desativar', restore: 'Ativar contagem'
   } : {
     contact: 'Email Vinícius about this demo ↗',
     subject: 'About the demo ',
-    on: 'I count visits and first interactions by link. Your demo inputs stay in your browser.',
+    on: 'I count visits and first actions by link and referral source. Your demo inputs stay in your browser.',
     off: 'Counting is off on this device.',
     action: 'Opt out', restore: 'Enable counting'
   };
@@ -88,6 +88,7 @@
   }
   function count(event) {
     if (!active()) return;
+    document.dispatchEvent(new CustomEvent('vf-count',{detail:event}));
     id ||= crypto.randomUUID();
     // Never forward URLs, titles, control values, event targets or browser IDs.
     fetch(endpoint, {
@@ -107,6 +108,7 @@
     if (!viewed && active()) timer = setTimeout(view, 5000);
   }
   function refresh() {
+    document.dispatchEvent(new CustomEvent('vf-preference',{detail:optedOut}));
     notice.textContent = optedOut ? copy.off : copy.on;
     toggle.textContent = optedOut ? copy.restore : copy.action;
     updateContact(!optedOut);
@@ -130,8 +132,9 @@
 
   function onControl(e) {
     if (interacted || !e.isTrusted || !active()) return;
-    const control = e.target.closest?.('button, input, select, textarea, summary');
-    if (!control || control.closest('footer') || control.matches(':disabled,[readonly],[hidden]')) return;
+    const control = e.target.closest?.(e.type === 'click' ? 'button' : 'input, select, textarea');
+    if (!control || control.closest('footer') || control.matches(':disabled,[readonly],[hidden],#reset,[aria-disabled="true"]') ||
+        (control.matches('[aria-pressed="true"]') && !control.matches('#filter,#zoom'))) return;
     interacted = true;
     view();
     count('interact');
