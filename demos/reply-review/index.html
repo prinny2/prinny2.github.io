@@ -77,6 +77,7 @@ details p{max-width:760px;margin-top:10px}
 @media(max-width:830px){.hero svg{display:none}.hero p{max-width:100%}.grid{grid-template-columns:1fr}section,aside{padding:20px}section{grid-row:1}.presets .eyebrow{width:100%}.hero{padding:24px 0}#query{margin-bottom:16px}}
 @media(max-width:520px){nav{font-size:13px;padding:14px 0}.mono{font-size:11px}.presets{padding:14px 0;gap:5px}.presets button{padding:6px 10px;font-size:13px}.hero p{font-size:15px}h1{max-width:330px}h2{font-size:20px}section,aside{padding:16px}.controls{gap:7px}.controls button{flex:1 auto;padding:9px}.foot{gap:14px}.check{font-size:13px}.hero .eyebrow{font-size:11px}}
 </style>
+<script defer src="../../assets/demo-signals.js"></script>
 </head>
 <body>
 <header>
@@ -137,7 +138,7 @@ details p{max-width:760px;margin-top:10px}
 <button id="hold">Hold for review</button>
 <button id="reset">Reset</button>
 </div>
-<p class="notes" id="notice">Rule-based simulation. No model calls. Nothing is sent.</p>
+<p class="notes" id="notice">Rule-based simulation. No model calls. Drafts stay in this tab.</p>
 </section>
 </div>
 <footer>
@@ -145,7 +146,7 @@ details p{max-width:760px;margin-top:10px}
 <details><summary>How the checks work</summary>
 <p>Three English phrase checks look for the order’s tracking code and status, a delivery estimate without a guarantee, and a pending refund. Unrecognized or incomplete wording triggers review. Matching phrases can still hide misleading statements. These rules cannot check arbitrary claims.</p>
 <p>The rewrite uses a fixed template populated from this fictional order. If a record is unavailable, a single retry cannot recover it. The simulated agent offers a neutral acknowledgment and leaves the case for a person. No message, refund or order change is executed.</p></details>
-<span>Local simulation · No storage</span>
+<span>Local simulation · No drafts saved</span>
 </div>
 </footer>
 </main>

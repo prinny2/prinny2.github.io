@@ -101,6 +101,7 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 }
 @media(max-width:360px){.card,#history{padding:15px}summary{padding:14px 11px}.stream button{padding:8px}.stream small{font-size:11px}#log .event{font-size:12px}}
 </style>
+<script defer src="../../assets/demo-signals.js"></script>
 </head>
 <body>
 <header>
@@ -159,7 +160,7 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 <div class="row"><h3 id="historyTitle">Delivery log</h3><small id="order">Newest first</small></div>
 <ol id="log"></ol>
 </section>
-<p class="hint">Synthetic events only. All state stays in this tab. No messages, payments or network requests.</p>
+<p class="hint">Synthetic events only. Webhook data stays in this tab. No messages or payments are sent.</p>
 <details>
 <summary>Check the rules <span id="score"></span></summary>
 <p>These checks run in your browser against the same handler as the replay.</p>
