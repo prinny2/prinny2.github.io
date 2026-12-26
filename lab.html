@@ -58,6 +58,15 @@ details.tb table{border-collapse:collapse;width:100%;margin-top:8px;font-variant
 .back{font:500 14px/1.6 var(--mono);margin-bottom:18px}
 @media(max-width:900px){.two,.proto,.facts{grid-template-columns:1fr}}
 @media(max-width:480px){.scan i{border-width:2px;box-shadow:none}.gr,.gx{grid-template-columns:104px minmax(0,1fr) 38px;gap:8px}.gn small{display:block;margin:2px 0 0}}
+.hero{padding-block:clamp(26px,4vw,56px)}
+.lab-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,54px)}
+.lab-intro h1{margin-top:0;text-wrap:balance}
+.lab-intro .cta{margin-top:20px}
+.lab-map{display:grid;gap:12px;padding:12px;text-decoration:none;font-weight:500;font-size:15px}
+.lab-map img{border-radius:10px;width:100%;height:auto}
+.lab-map span{margin:0 4px 3px}
+.lab-map:hover{border-color:var(--agua)}
+@media(max-width:850px){.lab-intro{grid-template-columns:1fr;max-width:620px;margin-inline:auto}.hero .back{max-width:620px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -72,14 +81,20 @@ details.tb table{border-collapse:collapse;width:100%;margin-top:8px;font-variant
 <main id="main">
 <section class="hero"><div class="wrap">
 <p class="back"><a href="./" data-pt="&amp;larr; Portfólio">&larr; Portfolio</a></p>
-<h1 data-pt="Documentos, modelos e um &lt;em&gt;protótipo&lt;/em&gt;.">Documents, models and a <em>prototype</em>.</h1>
-<p class="lead" style="margin-top:20px" data-pt="Leio arquivos antigos de poços, modelo o que há no subsolo e testo um instrumento em simulação antes de construir. Cada parte diz o que foi conferido e o que ainda falta.">I read old well files, model what is underground, and test an instrument in simulation before building it. Each part says what was checked and what is still missing.</p>
+<div class="lab-intro"><div>
+<h1 data-pt="Do laudo ao &lt;em&gt;mapa&lt;/em&gt;">From well records to <em>maps</em></h1>
+<p class="lead" data-pt="Uso Python para extrair dados de documentos públicos e testar modelos do subsolo. Experimente conferir um dígito num laudo de 1983 ou veja como avaliei o mapa do aquífero Açu com dados de 451 poços.">I use Python to extract data from public records and test models of the subsurface. Check a digit in a 1983 lab report or see how I evaluated a map of the Açu aquifer using 451 wells.</p>
+<div class="cta"><a class="btn p" href="demos/source-audit/" data-evt="open_demo" data-pt="Conferir o laudo em inglês →">Check the scan →</a><a class="btn s" href="#models" data-pt="Ver a validação do mapa ↓">See the map tests ↓</a></div>
+</div>
+<a class="lab-map card" href="https://resonanza.com.br/atlas/docs/potiguar.html" data-evt="open_atlas">
+<img src="assets/acu-depth.webp" width="880" height="495" alt="Estimated depth to the top of the Açu aquifer" data-pt-alt="Profundidade estimada do topo do aquífero Açu">
+<span data-pt="Aquífero Açu · Abrir estudo no Atlas ↗">Açu aquifer · Open the Atlas study ↗</span></a></div>
 </div></section>
 
 <section class="alt" id="documents"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Leitura de documentos">Reading documents</span>
-<h2 data-pt="Um dígito errado, denunciado pela própria &lt;em&gt;página&lt;/em&gt;.">One wrong digit, caught by the page <em>itself</em>.</h2>
-<p class="lead" data-pt="Este laudo de 1983 imprime o cloreto duas vezes, em duas unidades. O código converte uma na outra. Se os valores divergem, a leitura precisa de revisão.">This 1983 lab form prints chloride twice, in two units. Code converts one into the other. If they disagree, the reading needs review.</p>
+<h2 data-pt="Como encontrei um &lt;em&gt;erro de OCR&lt;/em&gt;">How I caught an <em>OCR error</em></h2>
+<p class="lead" data-pt="O laudo registra o cloreto em duas unidades. Converti a segunda medida para mg/L para conferir o primeiro dígito. Oculte essa coluna na demo e o sistema pede revisão humana.">The lab reported chloride in two units. I converted the second measurement to mg/L to check the first digit. Hide that column in the demo and the system asks for human review.</p>
 <a href="demos/source-audit/" class="more" data-evt="open_demo" data-pt="Comparar as leituras na demo em inglês →">Compare the recorded readings →</a></div>
 <div class="two">
 <figure class="fig2 card"><div class="scan"><img src="assets/ocr-lab-table.webp" width="1503" height="837" alt="Scanned water-analysis table from 1983. Chloride reads 109.591 mg/L and 3.090,47 meq/L." data-pt-alt="Tabela escaneada de análise de água de 1983. O cloreto mostra 109.591 mg/L e 3.090,47 meq/L."><i style="left:27.6%;top:46.8%;width:14.6%;height:6.4%"></i><i style="left:47.4%;top:47.9%;width:14.4%;height:6.6%"></i></div>
@@ -87,11 +102,11 @@ details.tb table{border-collapse:collapse;width:100%;margin-top:8px;font-variant
 <ol class="proof">
 <li class="card bad"><span class="k" data-pt="Primeira leitura do OCR">First OCR pass</span><b data-pt="209.591">209,591</b><span data-pt="mg/L gravados. O primeiro dígito está errado.">mg/L stored. The first digit is wrong.</span></li>
 <li class="card good"><span class="k" data-pt="Segunda leitura, Claude com visão">Second reading, Claude vision</span><b data-pt="109.591">109,591</b><span data-pt="mg/L lidos na imagem da página.">mg/L read from the page image.</span></li>
-<li class="card good"><span class="k" data-pt="Conferência, código comum">Check, plain code</span><b data-pt="109.557">109,557</b><span data-pt="3.090,47 meq/L × 35,45. Bate com 0,03% de diferença, então a correção é aceita.">3,090.47 meq/L × 35.45. It agrees within 0.03%, so the correction is accepted.</span></li>
+<li class="card good"><span class="k" data-pt="Conferência, código comum">Check, plain code</span><b data-pt="109.557">109,557</b><span data-pt="mg/L calculados a partir de 3.090,47 meq/L × 35,45 mg/meq. A diferença para a segunda leitura é de cerca de 0,03%.">mg/L calculated from 3,090.47 meq/L × 35.45 mg/meq. The second reading differs by about 0.03%.</span></li>
 </ol></div>
 <div class="facts">
 <div class="card"><b data-pt="52.701">52,701</b><span data-pt="documentos públicos de poços inventariados (8.099 PDFs com dados estruturados extraídos); os valores extraídos de laudos guardam arquivo, página e trecho">public well documents inventoried (8,099 PDFs indexed with extracted structured data); values extracted from scanned reports keep file, page and excerpt</span></div>
-<div class="card"><b>360</b><span data-pt="de 729 valores duvidosos corroborados por essa verificação estequiométrica: 346 corrigidos e 14 confirmados (377 aceitos no total)">of 729 doubtful values corroborated by this stoichiometric check: 346 corrected and 14 confirmed (377 accepted total)</span></div>
+<div class="card"><b>360</b><span data-pt="de 729 leituras duvidosas passaram pela conferência das unidades. Foram 346 correções e 14 confirmações. Outras 17 foram aceitas separadamente.">of 729 uncertain readings passed the unit check after 346 corrections and 14 confirmations. Another 17 were accepted separately.</span></div>
 <div class="card"><b>352</b><span data-pt="seguem na fila para uma pessoa decidir, porque a página não dava evidência clara">remain queued for human review, because the page gave no clear verification</span></div>
 </div>
 <p style="margin-top:18px"><a href="genai.html" data-pt="A arquitetura completa, com avaliação e limites (em inglês)">The full architecture, with evaluation and limits</a></p>
@@ -99,8 +114,8 @@ details.tb table{border-collapse:collapse;width:100%;margin-top:8px;font-variant
 
 <section id="models"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Modelagem">Modelling</span>
-<h2 data-pt="De poços espalhados a um mapa com a sua &lt;em&gt;incerteza&lt;/em&gt;.">From scattered wells to a map with its <em>uncertainty</em>.</h2>
-<p class="lead" data-pt="Os valores lidos nesses arquivos alimentam os modelos. O mapa do aquífero é avaliado em poços que ele nunca viu.">The values read from those files feed the models. The aquifer map is scored on wells it never saw.</p></div>
+<h2 data-pt="Até onde dá para confiar no &lt;em&gt;mapa&lt;/em&gt;?">How far can we trust the <em>map</em>?</h2>
+<p class="lead" data-pt="Separei grupos de poços e estimei a profundidade do topo do aquífero nesses locais. Até 10 km de um poço conhecido, o erro mediano foi de 24 m. Entre 15 e 30 km, subiu para 55–70 m.">I held out groups of wells and predicted the depth to the aquifer at those locations. Median error rose from 24 m within 10 km of a known well to 55–70 m at 15–30 km.</p></div>
 <figure class="fig2 card" style="margin-bottom:20px"><picture><source media="(max-width: 640px)" srcset="assets/acu-infographic-mobile.webp"><img src="assets/acu-infographic-1400.webp" srcset="assets/acu-infographic-1400.webp 1400w, assets/acu-infographic.webp 3000w" sizes="(min-width: 1280px) 1160px, 100vw" width="3000" height="850" loading="lazy" alt="Açu aquifer maps: depth to the top, preliminary thickness and 90% prediction interval on a 1-km grid."></picture>
 <figcaption data-pt="Aquífero Açu, Bacia Potiguar. Krigagem com gradient boosting em 451 poços (empate estatístico com krigagem pura). Na validação cruzada espacial em blocos de 15 km, o erro mediano do topo é de 24 m até 10 km de poço (55–70 m entre 15 e 30 km; sem poços de validação além de 30 km), e o intervalo de 90% cobriu 88,5% (399/451). Contra estudos publicados, base e espessura diferem ~84 m e seguem preliminares.">Açu aquifer, Potiguar Basin. Kriging plus gradient boosting on 451 wells (statistically tied with pure kriging). Under 15-km spatially blocked cross-validation, median top error is 24 m within 10 km (55–70 m at 15–30 km; no validation wells beyond 30 km), and 90% intervals covered 88.5% (399/451). Against published studies base and thickness differ by ~84 m and stay preliminary.</figcaption><a href="https://github.com/prinny2/agua-brasil-aberto/blob/main/data/potiguar-acu/acu_validation_summary.json" data-pt="Dados da validação">Validation data</a></figure>
 <div class="two">

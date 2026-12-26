@@ -53,6 +53,9 @@ button:disabled{background:#e6ece8;color:#586960;cursor:not-allowed;border-color
 .card h3{margin-top:6px}
 label,.label{display:block;font-weight:650;font-size:14px;margin:15px 0 5px}
 input,select{width:100%;background:#f9fbf8;min-height:45px;border:1px solid #becfc6;padding:10px 12px}
+#command{font:14px/1.4 var(--mono);min-width:0;max-width:100%}
+#log>div:last-child{min-width:0}
+#out.terminal{font:14px/1.6 var(--mono)}
 .provider{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .provider button{padding:7px 4px}
 .provider button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
@@ -102,7 +105,7 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 <div>
 <div class="eyebrow">macOS voice assistant / Tool approval</div>
 <h1>Who approves <em>the action?</em></h1>
-<p>Four providers share one set of tools. Approve a note, then edit one word before running it. Watch what happens to your approval.</p>
+<p>Approve a note, then edit one word. Or choose Terminal and change the command after approval. Can the agent still run it?</p>
 </div>
 <svg viewBox="0 0 254 148" width="254" aria-hidden="true" fill="none">
 <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".16"/></pattern></defs>
@@ -130,10 +133,18 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 <select id="action">
 <option value="save">Save a note</option>
 <option value="pin">Pin a reminder</option>
+<option value="terminal">Terminal · simulate a command</option>
 <option value="share">Share a note</option>
 </select>
+<div id="dictation">
 <label for="words">Dictated text</label>
 <input id="words" value="Bring the sketches to Friday’s review." maxlength="100" autocomplete="off" spellcheck="false">
+</div>
+<div id="terminal" hidden>
+<label for="command">Command preset</label>
+<select id="command" aria-describedby="terminalHint"></select>
+<p class="hint" id="terminalHint">Try “Approve once”, then switch presets. Both commands use sample output. This page has no access to your terminal.</p>
+</div>
 <div class="label" id="providerLabel">Simulated provider</div>
 <div class="provider" role="group" aria-labelledby="providerLabel">
 <button aria-pressed="true">Claude</button>
@@ -161,7 +172,7 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 <div class="stamp" aria-hidden="true" id="number">0</div>
 <div><div class="eyebrow" id="logTitle">Simulation history</div><p id="out" role="status">No simulated actions yet.</p></div>
 </section>
-<p class="hint">Fictional examples only. Your requests stay in this tab. No microphone, model calls or outgoing messages.</p>
+<p class="hint">Fictional examples only. Your requests stay in this tab. No microphone, model calls, shell access or outgoing messages.</p>
 <details>
 <summary>Check the rules <span id="score"></span></summary>
 <p>These checks run against the demo logic in your browser. Each creates an isolated request.</p>
@@ -174,7 +185,7 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 <p>I built Iara in TypeScript. Claude, Gemini, the Copilot SDK and my own function-calling loop for local Ollama models share a tool registry. File writes and shell commands need the user’s approval. The app has 180 test cases.</p>
 </div>
 <div><b>This browser example</b>
-<p>I replaced speech recognition and model calls with fixed mappings. The demo registry allows two fictional actions. Each approval covers one provider, tool, exact text and request revision. Editing a request or switching providers clears it, even if you switch back.</p>
+<p>I replaced speech recognition and model calls with fixed mappings. The demo simulates a notebook, a reminder board and a terminal with two preset commands. Each approval covers one provider, tool, exact input and request revision. Editing a request or switching providers clears it, even if you switch back.</p>
 </div>
 </div>
 </section>
@@ -182,7 +193,12 @@ footer{padding:18px 0 34px;border-top:1px solid var(--line)}
 </main>
 <script>
 'use strict';
+const examples=new Map([
+ ['git status --short',' M README.md\n?? notes.txt'],
+ ['git branch --show-current','demo/review']
+]);
 const registry=new Map([
+ ['terminal',{tool:'simulate_terminal',target:'Sample repository'}],
  ['save',{tool:'save_note',target:'Notebook',result:'Note added'}],
  ['pin',{tool:'pin_reminder',target:'Board',result:'Reminder pinned'}]
 ]);
@@ -190,8 +206,10 @@ const providers=['Claude','Gemini','Copilot SDK','Ollama'];
 function proposal(action,text,provider,rev){
  const item=registry.get(action);
  const valid=typeof text==='string'&&text.trim().length>0&&text.length<=100&&!/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(text);
- const problem=!item?'Sharing is outside the registry. Only saving and pinning are allowed.':!valid?'Use 1–100 characters of visible text.':!providers.includes(provider)?'Unknown provider.':'';
- const payload=item?{tool:item.tool,target:item.target,text}:null;
+ const problem=!item?'Sharing is outside the registry.':action==='terminal'&&!examples.has(text)?'Choose one of the two command presets.':!valid?'Use 1–100 characters of visible text.':!providers.includes(provider)?'Unknown provider.':'';
+ const payload=!item?null:action==='terminal'?
+   (examples.has(text)?{tool:item.tool,target:item.target,command:text}:null):
+   {tool:item.tool,target:item.target,text};
  return {payload,problem,scope:problem?null:JSON.stringify([provider,rev,action,payload])};
 }
 function session(){
@@ -201,13 +219,13 @@ function session(){
   grant=null;current={action,text,provider,rev:++rev};
   const p=inspect();
   state=p.problem?'blocked':'pending';
-  message=(revoked?'Approval cleared. ':'')+(p.problem||'Check the target and text. Approve once to enable the simulation, or refuse this request.');
+  message=(revoked?'Approval cleared. ':'')+(p.problem||(action==='terminal'?'Check the command. Approve once to preview its sample output.':'Check the target and text. Approve once to enable the simulation, or refuse this request.'));
  }
  function inspect(){return proposal(current.action,current.text,current.provider,current.rev)}
  function approve(){
   if(state!=='pending'||!inspect().scope)return false;
   grant=inspect().scope;state='approved';
-  message='Approved once. Edit the text to cancel approval, or simulate this exact action.';return true;
+  message=current.action==='terminal'?'Approved once. Switch presets to clear approval, or simulate this command.':'Approved once. Edit the text to cancel approval, or simulate this exact action.';return true;
  }
  function deny(){
   if(!['pending','approved'].includes(state))return false;
@@ -219,7 +237,7 @@ function session(){
   if(grant!==incoming.scope||grant!==inspect().scope){edit(action,text,provider);return false}
   grant=null;state='done';count++;
   const item=registry.get(action);
-  last=item.result+' in '+item.target+' · “'+text+'”';
+  last=action==='terminal'?'Sample output\n$ '+text+'\n'+examples.get(text):item.result+' in '+item.target+' · “'+text+'”';
   message='Simulation complete. This approval has been used. Review again to repeat.';return true;
  }
  function view(){return {...current,state,message,count,last,...inspect()}}
@@ -228,13 +246,18 @@ function session(){
 const by=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('.provider button'));
 let flow=session(),selected=0;
-const values=()=>[by('action').value,by('words').value,providers[selected]];
+for(const command of examples.keys())by('command').add(new Option(command,command));
+if(location.hash==='#terminal')by('action').value='terminal';
+const values=()=>[by('action').value,by(by('action').value==='terminal'?'command':'words').value,providers[selected]];
 function render(){
  const s=flow.view(),inactive=['refused','done'].includes(s.state);
+ by('dictation').hidden=s.action==='terminal';
+ by('terminal').hidden=s.action!=='terminal';
+ by('out').classList.toggle('terminal',s.last.startsWith('Sample output'));
  by('review').dataset.state=s.state;
  by('state').textContent=({pending:'Needs review',approved:'Approved once',refused:'Refused',done:'Used',blocked:'Blocked'})[s.state];
  by('mapping').textContent=s.provider+' → '+(s.payload?s.payload.tool:'No matching tool')+' · Request '+s.rev;
- by('payload').textContent=s.payload?JSON.stringify(s.payload,null,2):'No call created.\n\nAllowed tools\n  save_note\n  pin_reminder';
+ by('payload').textContent=s.payload?JSON.stringify(s.payload,null,2):'No call created.\n\nAllowed tools\n  save_note\n  pin_reminder\n  simulate_terminal';
  by('message').textContent=s.message;
  by('approve').disabled=s.state!=='pending';
  by('run').disabled=s.state!=='approved';
@@ -246,7 +269,7 @@ function render(){
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
 }
 function update(){flow.edit(...values());render()}
-by('action').onchange=update;
+by('action').onchange=by('command').onchange=update;
 by('words').oninput=update;
 buttons.forEach((b,i)=>b.onclick=()=>{if(i!==selected){selected=i;update()}});
 by('approve').onclick=()=>{
@@ -257,10 +280,17 @@ by('approve').onclick=()=>{
 by('deny').onclick=()=>{flow.deny();render();by('again').focus()};
 by('run').onclick=()=>{flow.run(...values());render();if(!by('again').hidden)by('again').focus()};
 by('again').onclick=()=>{update();by('approve').focus()};
-by('reset').onclick=()=>{flow=session();selected=0;by('action').value='save';by('words').value=by('words').defaultValue;update()};
+by('reset').onclick=()=>{flow=session();selected=0;by('action').value='save';by('command').selectedIndex=0;by('words').value=by('words').defaultValue;update()};
 update();
 const req=['save','Read the brief','Claude'];
+const terminal=['terminal','git status --short','Claude'];
+const branch=['terminal','git branch --show-current','Claude'];
 const checks=[
+ ['Both presets show sample output',s=>[terminal,branch].every(r=>{s.edit(...r);return s.approve()&&s.run(...r)&&s.view().last.endsWith(examples.get(r[1]))&&!s.run(...r)})],
+ ['Switching presets clears approval',s=>{s.edit(...terminal);s.approve();s.edit(...branch);s.edit(...terminal);return !s.run(...terminal)&&s.view().state==='pending'}],
+ ['A different command cannot reuse approval',s=>{s.edit(...terminal);return s.approve()&&!s.run(...branch)&&!s.view().count}],
+ ['Unlisted commands are blocked',s=>{s.edit('terminal','other','Claude');return !s.approve()&&!s.view().payload}],
+
  ['Same call across four providers',s=>providers.every(p=>JSON.stringify(proposal(req[0],req[1],p,1).payload)===JSON.stringify(s.view().payload))],
  ['No action before approval',s=>!s.run(...req)],
  ['Approve once, refuse a replay',s=>s.approve()&&s.run(...req)&&!s.run(...req)&&s.view().count===1],

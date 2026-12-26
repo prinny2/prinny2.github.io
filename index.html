@@ -89,7 +89,10 @@
 #projects .project-cover:focus-visible{outline-offset:-4px}
 #projects .project-cover img{width:100%;aspect-ratio:1200/630;display:block}
 #projects .feat .k{margin-top:7px}
+.hero .work-links{display:flex;align-items:center;flex-wrap:wrap;gap:2px 20px;margin-top:10px;font-size:14px}
+.hero .work-links a{padding-block:7px}
 </style>
+<link rel="stylesheet" href="assets/panorama.css">
 </head>
 <body>
 <a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
@@ -105,16 +108,17 @@
 <div class="hero-grid"><div>
 <div class="who"><img src="photo.jpg" alt="Vinícius Freire" width="64" height="64"><div><b>Vinícius Freire</b><span data-pt="Belém, Brasil · UTC−3 · Disponível para trabalho remoto">Belém, Brazil · UTC−3 · Open to remote work</span></div></div>
 <h1 data-pt="Desenvolvedor de &lt;em&gt;IA aplicada&lt;/em&gt;">Applied <em>AI</em> Engineer</h1>
-<p class="lead" data-pt="Desenvolvo sistemas em Python que extraem dados de documentos digitalizados e conferem as respostas da IA com as páginas originais.">I build Python systems that extract data from scanned documents and check AI answers against the original pages.</p>
-<p class="scope" data-pt="Com a Orquestra, extraí dados estruturados de &lt;strong&gt;8.099 PDFs&lt;/strong&gt;. Cada valor mantém o arquivo, a página e o trecho de origem.">With Orquestra, I extracted structured data from <strong>8,099 PDFs</strong>. Each value links back to its file, page and source text.</p>
-<div class="cta"><a class="btn p" data-evt="open_demo" href="demos/source-audit/" data-pt="Conferir o laudo →">Try the OCR demo →</a><a href="vinicius-freire-resume.pdf" data-pt="Currículo">Resume</a><a href="#contact" data-pt="Contato">Contact</a></div>
+<p class="lead" data-pt="Desenvolvo sistemas em Python que leem documentos digitalizados, conferem as respostas da IA e encaminham casos duvidosos para revisão.">I build Python systems that read scanned documents, check AI answers against the source and flag uncertain results for review.</p>
+<p class="scope" data-pt="Criei a Orquestra para processar &lt;strong&gt;8.099 PDFs&lt;/strong&gt; de poços brasileiros. Cada valor mantém a referência ao arquivo, à página e ao trecho de origem.">I built Orquestra to process <strong>8,099 PDFs</strong> of Brazilian well records. Each value links back to its file, page and source text.</p>
+<div class="cta"><a class="btn p" data-evt="open_demo" href="demos/source-audit/" data-pt="Testar o OCR →">Try the OCR demo →</a><a href="vinicius-freire-resume.pdf" data-pt="Currículo">Resume</a><a href="#contact" data-pt="Contato">Contact</a></div>
+<div class="work-links"><a href="#demos" data-pt="Ver as 10 demos ↓">All 10 demos ↓</a><a href="#panorama" data-pt="Simular o Panorama ↓">Try Panorama ↓</a><a href="https://resonanza.com.br/atlas/" data-evt="open_atlas" data-pt="Explorar o Atlas ↗">Explore the Water Atlas ↗</a></div>
 </div>
 <article class="sample card" aria-labelledby="sample-title">
-<span class="eyebrow" data-pt="Orquestra · Laudo da ANP de 1983">Orquestra · 1983 lab report</span>
+<span class="eyebrow" data-pt="Acervo público da ANP · Laudo de 1983">ANP public archive · 1983 lab report</span>
 <h2 id="sample-title" data-pt="Qual leitura bate com o laudo?">Which reading matches the scan?</h2>
 <div class="sample-row"><img src="assets/ocr-lab-table.webp" alt="Chloride row from a Brazilian water report. The form uses a dot for thousands and a comma for decimals. The second column reads 3,090.47 meq/L." data-pt-alt="Linha de cloreto de um laudo brasileiro. A segunda coluna indica 3.090,47 meq/L." width="1503" height="837" fetchpriority="high"></div>
 <fieldset>
-<legend data-pt="Compare duas leituras já registradas de cloreto.">Compare two recorded readings for chloride.</legend>
+<legend data-pt="Escolha uma leitura de cloreto para comparar com a segunda coluna.">Choose a chloride reading to check it against the second column.</legend>
 <div class="readings">
 <input id="first-pass" type="radio" name="chloride" value="209591" aria-describedby="sample-result" checked>
 <label for="first-pass" data-pt="209.591 mg/L">209,591 mg/L</label>
@@ -126,12 +130,12 @@
 </div>
 </div>
 </fieldset>
-<div class="detail"><a data-evt="open_demo" href="demos/source-audit/" data-pt="Conferir o cálculo em inglês →">See the math and full scan →</a><small data-pt="Sem cadastro">No sign-in</small></div>
+<div class="detail"><a data-evt="open_demo" href="demos/source-audit/" data-pt="Conferir o cálculo em inglês →">Inspect the scan and calculation →</a><small data-pt="Sem cadastro">No sign-in</small></div>
 </article>
 </div>
 </div></section>
 <section id="demos"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Demos interativas · Sem cadastro">Interactive demos · No sign-in</span><h2 data-pt="Teste o que eu &lt;em&gt;construí&lt;/em&gt;">Try my <em>projects</em></h2><p class="lead" data-pt="O laudo vem de um acervo público. As outras demos usam exemplos fictícios. Todas rodam no navegador.">The scan comes from a public archive. The other demos use fictional examples. All run in your browser.</p></div>
+<div class="sec-h"><span class="eyebrow" data-pt="Demos interativas · Sem cadastro">Interactive demos · No sign-in</span><h2 data-pt="Teste os &lt;em&gt;sistemas&lt;/em&gt;">Try the <em>demos</em></h2><p class="lead" data-pt="A demo de OCR reproduz duas leituras de um laudo público. As outras nove usam dados fictícios. Todas rodam no navegador.">The OCR demo replays two readings of a public lab report. The other nine use fictional data. All ten run in your browser.</p></div>
 <div class="g3">
 <a class="card" data-evt="open_demo" href="demos/source-audit/">
 <img src="demos/source-audit/preview.jpg" alt="" loading="lazy" width="1200" height="630">
@@ -162,7 +166,7 @@
 <img src="demos/lead-scoring/preview.jpg" alt="" loading="lazy" width="1200" height="630">
 <span class="demo-for">LeadSolar · Python / FastAPI · PT</span>
 <h3 data-pt="Teste a pontuação de um lead ↗">Test a lead score ↗</h3>
-<p data-pt="Marque “Telefone válido”. O cadastro passa de rejeitado para revisão, mas a nota continua 10/10.">Add a phone number. A rejected lead moves to review even though the score stays at 10/10.</p></a>
+<p data-pt="Marque “Telefone válido”. O cadastro passa de rejeitado para revisão, mas a nota continua 10/10.">Check “Telefone válido” to mark the phone as valid. The lead moves from rejection to review while its score stays at 10/10.</p></a>
 </div>
 <details><summary data-pt="Mais 4 simulações em inglês · Atendimento, agenda, detecção e vendas">4 more simulations · Support, scheduling, detection and sales</summary>
 <div class="g2">
@@ -170,7 +174,25 @@
 <a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/note-check/"><img src="demos/note-check/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Conferir um agendamento ↗">Check a booking ↗</h3><p data-pt="Um pedido para as 10h virou uma confirmação. Altere a agenda e confira a fonte de cada afirmação.">A request for 10 AM turns into a confirmation. Change the calendar and trace each claim to its source.</p></a>
 <a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/threshold-lab/"><img src="demos/threshold-lab/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Ajustar o limite de detecção ↗">Tune an alert threshold ↗</h3><p data-pt="Mude o limite de 65% para 88%. Veja quais alarmes falsos desaparecem e quais pessoas deixam de ser detectadas.">Raise the threshold from 65% to 88%. See which false alarms disappear and which people the system misses.</p></a>
 <a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/lead-routing/"><img src="demos/lead-routing/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Triar uma proposta ↗">Route a project brief ↗</h3><p data-pt="Altere o orçamento ou o prazo, veja a regra que determinou o resultado e copie o resumo para a equipe.">Change the budget or deadline, inspect the rule that decided the outcome and copy the handoff.</p></a>
-</div></details></div></section>
+</div></details>
+<article id="panorama" aria-labelledby="pw-title">
+<div>
+<span class="eyebrow">Panorama · macOS · Swift + Metal</span>
+<h2 id="pw-title" data-pt="E se eu desligar o Mac?">What stops when I shut down my Mac?</h2>
+<p data-pt="Criei o Panorama para visualizar quais serviços dependem do meu Mac. Desligue o computador nesta simulação para ver o que continua funcionando na nuvem. Os serviços aqui são fictícios.">I built Panorama to map which services depend on my Mac. Switch it off in this browser simulation to see what keeps running in the cloud. The services here are fictional.</p>
+<a href="demos/tool-review/#terminal" data-evt="open_demo" data-pt="Testar a aprovação de comandos da Iara →">Try Iara’s command review →</a>
+</div>
+<div class="sim"><label><input id="mac-off" type="checkbox" aria-controls="mac-states"><span data-pt="Simular o Mac desligado">Simulate Mac shutdown</span></label>
+<div id="mac-states" aria-live="polite" aria-atomic="true">
+<ul>
+<li><span data-pt="OCR local">Local OCR worker</span><b><span class="up" data-pt="Ativo">Running</span><span class="down" data-pt="Parado">Stopped</span></b></li>
+<li><span data-pt="Sincronização local">Local sync job</span><b><span class="up" data-pt="Ativa">Running</span><span class="down" data-pt="Pausada">Paused</span></b></li>
+<li><span data-pt="API na nuvem">Cloud API</span><b data-pt="Ativa">Running</b></li>
+<li><span data-pt="Site publicado">Published site</span><b data-pt="No ar">Online</b></li>
+</ul>
+<small><span class="up" data-pt="O Mac lê os novos documentos e envia os resultados para a API.">The Mac reads new scans and syncs the results to the API.</span><span class="down" data-pt="O site ainda mostra o último resultado. Novos documentos aguardam o Mac ligar.">The site still serves the last result. New scans have to wait for the Mac.</span></small>
+</div></div></article>
+</div></section>
 <section id="projects" class="alt"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Projetos selecionados">Selected projects</span><h2 data-pt="Como verifico os &lt;em&gt;resultados&lt;/em&gt;">How I check the <em>results</em></h2></div>
 <div class="g3">
@@ -231,7 +253,7 @@
 <p style="margin-top:14px"><a href="https://resonanza.com.br/pesquisa/" data-pt="Pesquisa, validação e limitações">Research, validation and limitations</a></p></div></div></div></section>
 <section class="alt" id="lab"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Laboratório">Lab</span><h2 data-pt="Documentos, modelos e um &lt;em&gt;protótipo&lt;/em&gt;.">Documents, models and a <em>prototype</em>.</h2></div>
-<div class="front labc"><a class="card" href="lab.html#documents"><img src="assets/ocr-lab-table.webp" width="1503" height="837" loading="lazy" alt="Scanned lab table from 1983" data-pt-alt="Tabela de laudo escaneada de 1983"><h3 data-pt="Leitura de documentos escaneados">Reading scanned documents</h3><p data-pt="Um dígito errado num laudo de 1983, denunciado pela própria conta do laudo.">One wrong digit in a 1983 form, caught by the form’s own arithmetic.</p></a><a class="card" href="lab.html#models"><img src="assets/acu-depth.webp" width="880" height="495" loading="lazy" alt="Map of the depth to the top of the Açu aquifer" data-pt-alt="Mapa da profundidade do topo do aquífero Açu"><h3 data-pt="Modelagem do subsolo">Modelling the subsurface</h3><p data-pt="Um mapa do aquífero testado em poços escondidos, e o calor por bacia com o seu intervalo.">An aquifer map tested on hidden wells, and heat by basin with its interval.</p></a><a class="card" href="lab.html#prototype"><img src="assets/rz01-bench-3d.webp" width="1390" height="620" loading="lazy" alt="3D model of a sand-bed flow bench" data-pt-alt="Modelo 3D de uma bancada de fluxo em areia"><h3 data-pt="Um protótipo em simulação">A prototype in simulation</h3><p data-pt="Uma bancada de fluxo em areia num app nativo para Mac. Ainda não construída.">A sand-bed flow bench in a native Mac app. Not built yet.</p></a></div></div></section>
+<div class="front labc"><a class="card" href="lab.html#documents"><img src="assets/ocr-lab-table.webp" width="1503" height="837" loading="lazy" alt="Scanned lab table from 1983" data-pt-alt="Tabela de laudo escaneada de 1983"><h3 data-pt="Leitura de documentos escaneados">Reading scanned documents</h3><p data-pt="Um dígito errado num laudo de 1983, denunciado pela própria conta do laudo.">One wrong digit in a 1983 form, caught by the form’s own arithmetic.</p></a><a class="card" href="lab.html#models"><img src="assets/acu-depth.webp" width="880" height="495" loading="lazy" alt="Map of the depth to the top of the Açu aquifer" data-pt-alt="Mapa da profundidade do topo do aquífero Açu"><h3 data-pt="Modelagem do subsolo">Modelling the subsurface</h3><p data-pt="Veja como o erro da previsão cresce com a distância até o poço mais próximo.">See how prediction errors grow with distance from the nearest well.</p></a><a class="card" href="lab.html#prototype"><img src="assets/rz01-bench-3d.webp" width="1390" height="620" loading="lazy" alt="3D model of a sand-bed flow bench" data-pt-alt="Modelo 3D de uma bancada de fluxo em areia"><h3 data-pt="Um protótipo em simulação">A prototype in simulation</h3><p data-pt="Uma bancada de fluxo em areia num app nativo para Mac. Ainda não construída.">A sand-bed flow bench in a native Mac app. Not built yet.</p></a></div></div></section>
 <section id="other"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Outros projetos">Other work</span><h2 data-pt="Outras ferramentas">More tools</h2></div>
 <div class="g3"><div class="card feat"><h3>LeadSolar Intelligence</h3><p data-pt="Qualificação de leads para instaladores solares: regras em Python que explicam cada decisão, com camada de LLM em FastAPI.">Lead qualification for solar installers: a Python rules engine that explains each decision, with a FastAPI LLM layer.</p><a class="more" href="demos/lead-scoring/" data-evt="open_demo" data-pt="Testar a qualificação →">Try scoring in Portuguese →</a><p data-pt="&lt;a href=&quot;https://github.com/prinny2/lead-intelligence&quot;&gt;Código público&lt;/a&gt;"><a href="https://github.com/prinny2/lead-intelligence">Public code</a></p></div><div class="card feat"><h3 data-pt="Iara">Iara</h3><p data-pt="Assistente de voz para macOS em TypeScript. Pergunta antes de mudar qualquer coisa.">A voice assistant for macOS in TypeScript. Asks before changing anything.</p><a class="more" href="demos/tool-review/" data-evt="open_demo" data-pt="Testar permissões em inglês →">Try the approval simulation →</a><a href="genai.html#agents" data-pt="Como a Iara usa ferramentas">How Iara uses tools</a></div><div class="card feat"><h3 data-pt="Motor de PDFs">PDF engine</h3><p data-pt="Um comando transforma um arquivo YAML em proposta com a marca. Python, Jinja e Playwright.">One command turns a YAML file into a branded proposal. Python, Jinja and Playwright.</p></div></div><p style="margin-top:18px"><a href="genai.html" data-pt="Sistemas com LLM: arquitetura, avaliação e limites">LLM systems: architecture, evaluations and limits</a> &middot; <a href="case-studies.html" data-pt="Estudos de caso">Case studies</a></p></div></section>

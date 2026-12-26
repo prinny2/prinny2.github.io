@@ -1,0 +1,14 @@
+#panorama{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(18px,4vw,54px);align-items:center;margin:32px 0 0;padding:clamp(16px,3vw,32px);border:1px solid var(--line2);border-radius:18px;scroll-margin-top:100px}
+#panorama h2{font:500 clamp(28px,3vw,42px)/1.1 var(--sans);margin:12px 0}
+#panorama p{font-size:16px;line-height:1.55;color:var(--mut)}
+#panorama a{display:inline-block;margin-top:14px}
+#panorama .sim{padding:18px;background:#082c25;color:#effff9;min-width:0;border-radius:14px;font:500 14px/1.5 system-ui,sans-serif}
+#panorama .sim label{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-weight:650}
+#panorama .sim input{margin:0;width:22px;height:22px;accent-color:#6ef2bd}
+#panorama .sim ul{margin:12px 0;padding:0}
+#panorama .sim li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #396258}
+#panorama .sim b{font-size:13px;color:#85efc4;white-space:nowrap}
+#panorama .sim small{display:block;color:#cae0d9;font-size:13px;min-height:3em}
+#panorama .sim .down,#panorama .sim:has(:checked) .up{display:none}
+#panorama .sim:has(:checked) .down{display:inline;color:#ffc48e}
+@media(max-width:800px){#panorama{grid-template-columns:1fr}#panorama .sim{padding:14px}}

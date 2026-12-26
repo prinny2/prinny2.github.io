@@ -88,6 +88,11 @@ footer{border-top:1px solid var(--edge);padding:17px 0 28px;margin:12px 0}
 footer a{color:var(--teal);font-weight:650}
 @media(max-width:820px){.grid,.steps{grid-template-columns:1fr;gap:12px}.hero svg{display:none}.hero>div{max-width:100%}.hero{padding:24px 0}.card{padding:17px}.steps div{padding:9px 0}.intro{margin:17px 0 12px}}
 @media(max-width:490px){.hero p{font-size:15px}.bar.intro{display:grid;grid-template-columns:1fr auto}.bar.intro p{grid-column:1/-1;grid-row:2}.intro>div{display:contents}.choices button{padding:10px 8px}.card{padding:14px}.formula,.result{padding:13px}.key{gap:5px 10px}.choices small{font-size:11px}h3{font-size:18px}}
+.audit-control{display:grid;gap:5px;margin:4px 0 12px;font-size:14px;font-weight:600}
+.audit-control input{width:100%;margin:4px 0}.audit-control output{font-variant-numeric:tabular-nums;color:var(--teal)}
+.audit-control small{font-size:13px;line-height:1.45;color:var(--muted);font-weight:400;letter-spacing:normal}
+#export{min-height:44px;padding:9px 15px;margin-top:12px;border-radius:9px;background:#0a4739;color:white;font-size:14px;font-weight:600}
+#export:hover{background:#116550}
 </style>
 <script defer src="../../assets/demo-signals.js"></script>
 </head>
@@ -108,7 +113,7 @@ footer a{color:var(--teal);font-weight:650}
 <path d="m191 106 24 24M154 84l10 10 18-21" stroke="#78edcb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div></div></header>
 <main class="wrap">
-<div class="bar intro"><div><h2>Try it</h2><p>Switch readings or hide the second unit. This replays recorded outputs locally.</p></div><button id="reset" class="link">Reset</button></div>
+<div class="bar intro"><div><h2>Try it</h2><p>Pick a reading, adjust the tolerance and export the result. All checks run in your browser.</p></div><button id="reset" class="link">Reset</button></div>
 <noscript>Enable JavaScript to compare both readings.</noscript>
 <div class="grid">
 <figure class="card">
@@ -127,6 +132,9 @@ footer a{color:var(--teal);font-weight:650}
 </div>
 </fieldset>
 <label class="toggle"><input type="checkbox" id="missing">What if the second unit were missing?</label>
+<div class="audit-control"><label for="tolerance">Allowed difference · <output id="tol" for="tolerance">0.10%</output></label>
+<input type="range" min="0" max="0.25" step="0.01" value="0.10" id="tolerance" aria-describedby="try-rule">
+<small id="try-rule">Try the second reading at 0.03%, then 0.04%. The decision uses the unrounded difference.</small></div>
 <div aria-live="polite" aria-atomic="true">
 <div class="formula"><span class="label">Chloride conversion</span>
 <p id="equation">3,090.47 meq/L × 35.45 mg/meq</p>
@@ -134,7 +142,8 @@ footer a{color:var(--teal);font-weight:650}
 <div class="result" id="result" data-state="fail"><strong id="verdict">Reading conflicts with the page</strong>
 <p id="why">The first reading is 91.31% above the converted value.</p></div>
 </div>
-<details><summary>Check the math</summary><p id="math"></p><p>For this replay, a relative difference of at most 0.1% counts as a match. This illustrative tolerance lets us compare rounded numbers on this page.</p></details>
+<details><summary>Check the math</summary><p id="math"></p><p>The selected tolerance is illustrative. A reading passes when the relative difference is at or below it.</p></details>
+<button type="button" id="export">Download audit record ↓ JSON</button>
 </section></div>
 <section class="build">
 <h2>How I built it</h2>
@@ -149,7 +158,8 @@ footer a{color:var(--teal);font-weight:650}
 </main>
 <script>
 const el=id=>document.getElementById(id)
-const numbers=[209591,109591], limit=0.1
+const numbers=[209591,109591]
+let limit=0.1
 let selected=0
 const fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
 function assess(value,meq){
@@ -161,6 +171,10 @@ function assess(value,meq){
 }
 function update(){
   const missing=el('missing').checked
+  limit=Number(el('tolerance').value)
+  el('tolerance').disabled=missing
+  el('tol').textContent=missing?'Unavailable':fmt(limit,2)+'%'
+  el('tolerance').setAttribute('aria-valuetext',fmt(limit,2)+' percent')
   const value=numbers[selected]
   const {state,expected,difference,percent}=assess(value,missing?null:3090.47)
   el('ocr').setAttribute('aria-pressed',selected===0)
@@ -170,8 +184,8 @@ function update(){
   el('equation').textContent=missing?'No meq/L value available':'3,090.47 meq/L × 35.45 mg/meq'
   el('reference').textContent=missing?'Cannot convert':'≈ '+fmt(expected)+' mg/L'
   el('verdict').textContent=({hold:'Manual review needed',pass:'Reading supported',fail:'Reading conflicts with the page'})[state]
-  el('why').textContent=missing?'The page can no longer corroborate '+fmt(value)+' mg/L. Keep this reading unverified.':fmt(value)+' mg/L is '+fmt(percent,2)+'% above the converted value. '+(state==='pass'?'Keep the reading from the scan.':'Flag this reading and try the other one.')
-  el('math').textContent=missing?'The conversion requires a value in meq/L. Neither candidate can supply that evidence on its own.':'The conversion gives '+fmt(expected,4)+' mg/L. Divide the absolute difference ('+fmt(difference,4)+' mg/L) by this unrounded value, then multiply by 100 to get '+fmt(percent,2)+'%.'
+  el('why').textContent=missing?'The page can no longer corroborate '+fmt(value)+' mg/L. Keep this reading unverified.':fmt(value)+' mg/L is '+fmt(percent,4)+'% above the converted value. '+(state==='pass'?'Keep the reading from the scan.':'Review the reading and the selected tolerance.')
+  el('math').textContent=missing?'The conversion requires a value in meq/L. Neither candidate can supply that evidence on its own.':'The conversion gives '+fmt(expected,4)+' mg/L. Divide the absolute difference ('+fmt(difference,4)+' mg/L) by this unrounded value, then multiply by 100 to get '+fmt(percent,4)+'%.'
 }
 function zoom(on){
   el('frame').classList.toggle('zoom',on)
@@ -182,7 +196,25 @@ el('ocr').onclick=()=>{selected=0;update()}
 el('vision').onclick=()=>{selected=1;update()}
 el('zoom').onclick=()=>zoom(el('zoom').getAttribute('aria-pressed')!=='true')
 el('missing').onchange=update
-el('reset').onclick=()=>{selected=0;el('missing').checked=false;zoom(false);update()}
+el('tolerance').oninput=update
+el('export').onclick=()=>{
+  const reference=el('missing').checked?null:3090.47
+  const check=assess(numbers[selected],reference)
+  const audit={
+    source:{archive:'ANP',year:1983,field:'chloride',image:new URL('../../assets/ocr-lab-table.webp',location.href).href},
+    reading:selected?'vision':'first_ocr',candidate_mg_L:numbers[selected],reference_meq_L:reference,
+    factor_mg_per_meq:35.45,illustrative_tolerance_percent:reference===null?null:limit,
+    converted_mg_L:check.expected??null,absolute_difference_mg_L:check.difference??null,
+    relative_difference_percent:check.percent??null,decision:check.state,
+    scope:'Cross-check of recorded readings. No live model call or independent laboratory validation.'
+  }
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(audit,null,2)],{type:'application/json'}))
+  a.download='chloride-audit-1983.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+el('reset').onclick=()=>{el('tolerance').value='0.10';selected=0;el('missing').checked=false;zoom(false);update()}
 update()
 </script>
 </body>
