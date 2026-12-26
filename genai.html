@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Applied AI case studies · Vinícius Freire</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who sends the reply? | AI workflows and human review">
+<meta property="og:description" content="Inside LeadBellus, retrieval with citations and the tests I use to catch unsupported model output.">
+<meta property="og:url" content="https://prinny2.github.io/genai.html">
+<meta property="og:image" content="https://prinny2.github.io/assets/cover-replies.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LeadBellus offers three draft replies for a person to check before sending.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="How I evaluate document extraction, retrieval and AI agents in Python and TypeScript. Includes OCR benchmarks, citation checks and failure cases.">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://prinny2.github.io/genai.html">
@@ -108,6 +117,7 @@
 
 <h2 id="leadbellus">3. Reviewing WhatsApp drafts in LeadBellus</h2>
 <p class="flow-note">LeadBellus &middot; WhatsApp sales replies for aesthetic clinics &middot; Next.js, TypeScript</p>
+<img src="leadbellus-replies.png" alt="Three Portuguese draft replies with a copy button for each option" width="660" height="550" loading="lazy" style="border-radius:14px;margin:20px auto">
 <ol class="flow" aria-label="Compliance pipeline">
 <li><b>Generate</b>A fallback chain (the code supports OpenAI, Claude and Gemini; production ran on two); per-call timeout, retry, JSON output</li>
 <li><b>Deny-list</b>Guaranteed results, “no risk”, promises of a cure, fixed prices</li>
