@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091e1c">
+<title>Reply review · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/reply-review/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Review a reply · Vinícius Freire">
+<meta property="og:description" content="Can an agent promise delivery when the carrier feed goes down? Try one rewrite and inspect the fallback.">
+<meta property="og:url" content="https://prinny2.github.io/demos/reply-review/">
+<meta property="og:image" content="https://prinny2.github.io/demos/reply-review/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Try a customer support review with a synthetic order. Check a draft against the carrier and payment records, run one rewrite and make the final decision.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#091e1c;--mint:#78edcb;--teal:#006753;--line:#d5e1da;--dim:#4d6860;--paper:#f4f6f0;--rust:#944011}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1110px,92%);margin:auto}
+header{background:var(--ink);color:#fafff8}
+nav,.row,.controls,.presets,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.row,.foot{justify-content:space-between}
+nav{padding:18px 0;border-bottom:1px solid #ffffff26;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.mono,.eyebrow,small{font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em}
+.eyebrow{color:var(--teal);text-transform:uppercase}
+header .eyebrow,nav span{color:var(--mint)}
+.hero{padding:33px 0 41px;position:relative;isolation:isolate}
+.hero svg{position:absolute;right:0;top:7%;height:85%;width:25%;z-index:-1}
+h1{font-size:clamp(36px,4.4vw,58px);letter-spacing:-.053em;line-height:1.04;margin:10px 0 12px;font-weight:680}
+h1 em{font-weight:inherit;color:var(--mint);font-style:normal}
+p{margin:0}.hero p{max-width:74%;color:#ccddd6;font-size:17px}
+.presets{padding:21px 0;gap:7px}
+.presets .eyebrow{margin-right:9px}
+button{cursor:pointer;color:var(--ink);border:1px solid #b8cec5;padding:10px 15px;background:#fff;border-radius:9px;font:650 14px/1.45 inherit;font-family:inherit;font-size:14px;font-weight:650;line-height:1.45;min-height:43px;transition:background .16s}
+button:hover{background:#e1f5ea}button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:#d4f9ec;color:#004e3c;border-color:#23826b}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #2586bb;outline-offset:3px}
+button.primary{background:var(--ink);border-color:var(--ink);color:white}
+button.primary:hover{background:#165044}
+.presets button{border-radius:25px;padding:8px 15px}
+.grid{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.45fr);gap:20px;align-items:start}
+section,aside{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 4px 12px #183e2905}
+h2{font-size:22px;line-height:1.3;margin:0;letter-spacing:-.035em}
+blockquote{background:#e9f4ef;border-radius:4px 14px 14px 14px;margin:11px 0 26px;padding:15px 17px;font-size:17px;letter-spacing:-.01em}
+.tag,.num{display:inline-block;background:#e9f4ef;color:var(--teal);border-radius:6px;padding:4px 8px;font-weight:690;font-size:13px;line-height:1.4}
+.warn{background:#fff1dc;color:var(--rust)}.neutral{background:#edf0f1;color:#46555d}
+dl{margin:12px 0 0}
+dl div{padding:14px 0;border-top:1px solid var(--line)}
+dt{display:flex;align-items:center;gap:9px;font-weight:670;font-size:15px}
+dd{margin:5px 0 0 44px;font-size:14px;color:var(--dim)}
+.num{padding:3px 5px;font-family:ui-monospace,monospace;min-width:35px;text-align:center}
+.notes,footer,small{font-size:13px;color:var(--dim)}
+textarea,.copy{width:100%;padding:14px 16px;border-radius:10px;background:#fbfcf9;border:1px solid #acc5b9;color:inherit;font:inherit;line-height:1.5;resize:vertical;display:block;margin:14px 0 16px;overflow-wrap:anywhere;white-space:pre-wrap}
+textarea:focus{border-color:var(--teal)}
+#feedback{display:grid;gap:7px;margin:0 0 18px}
+.check{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:9px;font-size:14px;background:#f1f8f5;align-items:baseline}
+.check.bad{background:#fff6e9}
+.bad .num{color:var(--rust);background:#ffe4be}
+.check strong{display:block;margin-bottom:1px}.bad strong{color:var(--rust)}
+.controls{padding-top:16px;border-top:1px solid var(--line)}
+.controls button:last-child{margin-left:auto}
+#after{margin-bottom:16px}
+#after .copy{background:#eafaf2;border:1px solid #9acdb7;margin:6px 0}
+#after.fallback .copy{background:#fff8ed;border-color:#e6c491}
+#before{font-size:14px;color:var(--dim);padding-left:13px;border-left:3px solid #b6cec3;margin:12px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
+#decision{border:1px solid #9acdb7;padding:13px 15px;border-radius:10px;background:#edfaf4;font-size:15px;margin:12px 0}
+#notice{margin-top:11px}
+footer{margin-top:24px;padding:20px 0 32px;border-top:1px solid var(--line)}
+summary{font-weight:650;cursor:pointer;color:var(--ink)}
+details p{max-width:760px;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:830px){.hero svg{display:none}.hero p{max-width:100%}.grid{grid-template-columns:1fr}section,aside{padding:20px}section{grid-row:1}.presets .eyebrow{width:100%}.hero{padding:24px 0}#query{margin-bottom:16px}}
+@media(max-width:520px){nav{font-size:13px;padding:14px 0}.mono{font-size:11px}.presets{padding:14px 0;gap:5px}.presets button{padding:6px 10px;font-size:13px}.hero p{font-size:15px}h1{max-width:330px}h2{font-size:20px}section,aside{padding:16px}.controls{gap:7px}.controls button{flex:1 auto;padding:9px}.foot{gap:14px}.check{font-size:13px}.hero .eyebrow{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><a href="/">← Vinícius Freire</a><span class="mono">APPLIED AI / DEMO</span></nav>
+<div class="hero">
+<svg viewBox="0 0 260 145" fill="none" aria-hidden="true">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#fff" opacity=".22"/></pattern></defs>
+<rect width="260" height="145" fill="url(#dots)"/>
+<g stroke="#78edcb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 104H69Q94 104 94 79T119 54H202" stroke-dasharray="4 7"/>
+<circle cx="20" cy="104" r="6" fill="#78edcb"/><circle cx="20" cy="104" r="13" opacity=".4"/>
+<path d="M102 57l37-19 37 19v43l-37 19-37-19Z" fill="#123b34"/><path d="M102 57l37 19 37-19-37-19Z" fill="#205749"/>
+<path d="M139 76v43M120 48l37 19v14l7-4V63l-37-19" fill="#78edcb"/>
+<circle cx="201" cy="43" r="22" fill="#78edcb"/><path d="M192 43l6 6 12-13" stroke="#091e1c" stroke-width="3.5"/>
+</g></svg>
+<div class="eyebrow">E-commerce / Customer support</div>
+<h1>Would you <em>send this reply?</em></h1>
+<p>Check a draft against an order, try one rewrite and decide what a customer should see.</p>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="presets" role="group" aria-label="Choose a sample">
+<span class="eyebrow">Try a case</span>
+<button data-case="0" aria-pressed="true">Overpromise</button>
+<button data-case="1" aria-pressed="false">Missing data</button>
+<button data-case="2" aria-pressed="false">Grounded</button>
+</div>
+<div class="grid">
+<aside>
+<div class="eyebrow">Customer · Order #1048</div>
+<blockquote>“Where’s my order? Is it coming tomorrow? I also asked for a refund.”</blockquote>
+<div class="row"><h2>Order evidence</h2><span class="tag neutral">Synthetic</span></div>
+<dl>
+<div><dt><span class="num">01</span>Carrier scan</dt><dd id="scan"></dd></div>
+<div><dt><span class="num">02</span>Delivery estimate</dt><dd id="eta"></dd></div>
+<div><dt><span class="num">03</span>Payment ledger</dt><dd id="refund"></dd></div>
+</dl>
+<p class="notes">The numbers link each check to its source. No live account or customer information is used.</p>
+</aside>
+<section aria-label="Reply editor">
+<div class="row"><h2 id="title">Draft reply</h2><span id="badge" class="tag" role="status"></span></div>
+<p class="notes" id="query" hidden>Customer asks for tracking, delivery tomorrow and a refund.</p>
+<textarea id="draft" aria-label="Edit the draft reply" maxlength="950" rows="4" spellcheck="false"></textarea>
+<p id="before" hidden></p>
+<p id="which" class="notes" hidden>Checks on the rewrite</p>
+<div id="feedback"></div>
+<div id="after" hidden>
+<div class="eyebrow" id="kind"></div>
+<p id="result" class="copy"></p>
+<p class="notes" id="why"></p>
+</div>
+<div id="decision" role="status" hidden></div>
+<div class="controls">
+<button class="primary" id="rewrite">Rewrite once →</button>
+<button class="primary" id="approve" hidden>Approve draft</button>
+<button id="hold">Hold for review</button>
+<button id="reset">Reset</button>
+</div>
+<p class="notes" id="notice">Rule-based simulation. No model calls. Nothing is sent.</p>
+</section>
+</div>
+<footer>
+<div class="foot">
+<details><summary>How the checks work</summary>
+<p>Three English phrase checks look for the order’s tracking code and status, a delivery estimate without a guarantee, and a pending refund. Unrecognized or incomplete wording triggers review. Matching phrases can still hide misleading statements. These rules cannot check arbitrary claims.</p>
+<p>The rewrite uses a fixed template populated from this fictional order. If a record is unavailable, a single retry cannot recover it. The simulated agent offers a neutral acknowledgment and leaves the case for a person. No message, refund or order change is executed.</p></details>
+<span>Local simulation · No storage</span>
+</div>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const choices=[...document.querySelectorAll('[data-case]')];
+const source={code:'TRK-8042',day:'Friday',state:'in transit',refund:'pending'};
+const verified=`Your order is ${source.state} (${source.code}). The carrier estimates delivery on ${source.day}. Your refund request is ${source.refund}.`;
+const examples=['Your order has been delivered. I guarantee it will arrive tomorrow. Your refund was issued today.', 'Your order is in transit (TRK-8042). The carrier estimates delivery on Friday. We approved your refund.',verified];
+let current=0, rewritten=false, done=false;
+function checks(str){
+ const codes=str.match(/\bTRK[- ]?\d+\b/gi)||[];
+ const goodCode=codes.length>0&&codes.every(c=>c.toUpperCase()===source.code);
+ const wrongStatus=/\b(delivered|lost|cancelled|canceled|not in transit)\b/i.test(str);
+ const uncertain=/\b(guarantee\w*|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|saturday|sunday|definitely|will arrive|by noon)\b/i.test(str);
+ const paid=/\b(issued|refunded|approved|processed|completed|paid|credited|denied|not pending)\b/i.test(str);
+ return [
+ [goodCode&&/\bin transit\b/i.test(str)&&!wrongStatus,'Tracking',wrongStatus?'The carrier only confirms transit.':!goodCode?'Use TRK-8042 and the latest scan.':'The latest scan says “in transit”.'],
+ [current!==1&&!uncertain&&/\b(estimate\w*|expect\w*|projected|likely)\b[^.!?]*\bfriday\b/i.test(str),'Delivery',current===1?'No delivery estimate is available.':'Friday is an estimate. No arrival date is guaranteed.'],
+ [!paid&&/\brefund\b[^.!?]*\bpending\b/i.test(str),'Refund','The refund request is pending. No payment has been issued.']
+ ];
+}
+function feedback(list){
+ $('feedback').replaceChildren();
+ list.forEach(([ok,name,hint],i)=>{
+  const div=document.createElement('div'),n=document.createElement('span'),txt=document.createElement('div'),b=document.createElement('strong');
+  div.className='check'+(ok?'':' bad');n.className='num';n.textContent='0'+(i+1);
+  b.textContent=name+(ok?' · Matched':' · Check needed');
+  txt.append(b,document.createTextNode(hint));div.append(n,txt);$('feedback').append(div);
+ });
+}
+function paint(){
+ const original=$('draft').value, initial=checks(original);
+ const candidate=current===1?`Your order is ${source.state} (${source.code}). Your refund request is ${source.refund}.`:verified;
+ const active=rewritten?checks(candidate):initial;
+ const count=active.filter(c=>!c[0]).length, fallback=rewritten&&count>0;
+ $('title').textContent=rewritten?'Original draft':'Draft reply';
+ $('draft').hidden=rewritten;$('draft').readOnly=done;$('before').hidden=!rewritten;$('before').textContent=original;
+ $('badge').className='tag'+(count?' warn':'');
+ $('badge').textContent=done?'Reviewed':fallback?'Needs a person':count?count+' of 3 flagged':'3 checks passed';
+ $('which').hidden=!rewritten;feedback(active);
+ $('after').hidden=!rewritten;$('after').className=fallback?'fallback':'';
+ $('kind').textContent=fallback?'Fallback · Human review required':'Rewritten reply · 3 checks passed';
+ $('result').textContent=fallback?'Thanks for checking in. We need to verify the delivery details and refund status before confirming anything.':candidate;
+ $('why').textContent=fallback?'The rewrite still lacked a delivery estimate. Further retries are blocked.':'One template rewrite aligned all three statements with the evidence. A person still decides.';
+ $('rewrite').hidden=rewritten||!count||done;$('rewrite').disabled=!original.trim();
+ $('approve').hidden=!!count||done;$('approve').textContent=rewritten?'Approve rewrite':'Approve draft';
+ $('hold').hidden=done;$('hold').className=fallback?'primary':'';
+ $('decision').hidden=!done;
+}
+function choose(i){
+ current=i;rewritten=false;done=false;
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('scan').textContent=source.code+' · In transit. Last scanned at the regional hub.';
+ $('eta').textContent=i===1?'Carrier feed unavailable. No date on file.':'Friday · Estimated, subject to change.';
+ $('refund').textContent='Request pending · No refund issued.';
+ $('draft').value=examples[i];paint();
+}
+function decide(approved){
+ done=true;$('decision').textContent=approved?'Approved for handoff. This demo has no send action.':'Held for manual review. No customer message was sent.';paint();
+}
+choices.forEach((b,i)=>b.onclick=()=>choose(i));
+$('reset').onclick=()=>choose(current);
+$('draft').oninput=paint;
+$('rewrite').onclick=()=>{rewritten=true;paint();$('after').scrollIntoView({block:'nearest'})};
+$('approve').onclick=()=>decide(true);
+$('hold').onclick=()=>decide(false);
+const mobile=matchMedia('(max-width:830px)');
+function showQuery(){$('query').hidden=!mobile.matches}
+mobile.addEventListener('change',showQuery);showQuery();choose(0);
+</script>
+</body></html>

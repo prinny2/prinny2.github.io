@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091e1c">
+<title>Scheduling note check · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/note-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Check a booking · Vinícius Freire">
+<meta property="og:description" content="A request for 10 AM turns into a confirmation. Change the calendar and trace each claim to its source.">
+<meta property="og:url" content="https://prinny2.github.io/demos/note-check/">
+<meta property="og:image" content="https://prinny2.github.io/demos/note-check/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Trace a clinic scheduling draft back to three synthetic records. Test a time change, remove unsupported details and review the result.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#091e1c;--paper:#f4f6f0;--line:#d5e1da;--muted:#506861;--teal:#006753;--mint:#78edcb;--warn:#904010;--peach:#fff0df}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1110px,92%);margin:auto}
+header,.result{background:var(--ink);color:#fafff8}
+.row,nav,.hero,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:14px;padding:18px 0;border-bottom:1px solid #ffffff26}
+a{color:inherit;text-underline-offset:4px}
+nav a{font-weight:650;text-decoration:none}nav a:hover{text-decoration:underline}
+.tag,small,nav span{font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em}
+.tag{color:var(--teal);text-transform:uppercase}
+header .tag,.result .tag,nav span,h1 em{color:var(--mint)}
+.hero{padding:30px 0 38px}.hero svg{width:21%;max-height:144px}.hero>div{max-width:76%}
+h1{font-size:clamp(36px,4.3vw,57px);letter-spacing:-.052em;line-height:1.08;font-weight:690;margin:9px 0 11px}
+em{font-style:normal}
+p{margin:0}header p{color:#c6dad3;max-width:65ch}
+h2{font-size:22px;letter-spacing:-.035em;margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #1479c7;outline-offset:4px}
+.tools{margin:23px 0 16px}
+.tools p,.hint,footer{font-size:14px;color:var(--muted)}
+.tools button{font-size:14px;font-weight:670;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;min-width:0}
+.lead{margin:3px 0 16px}
+.source{padding:12px 14px;border:1px solid var(--line);border-radius:11px;margin-top:10px}
+.source.active{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.source p{margin-top:4px}
+.source small{color:var(--muted);text-transform:uppercase}
+mark{background:transparent;color:inherit;border-radius:3px}
+.active mark{background:#b8f9df;box-shadow:0 0 0 2px #b8f9df}
+select{display:block;background:var(--paper);font-size:15px;width:100%;border:1px solid #b8ccc3;padding:9px;border-radius:9px;margin-top:9px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.switch input{appearance:none;width:37px;height:22px;border-radius:20px;background:#6c807a;padding:3px;cursor:pointer;margin:0;flex:none}
+.switch input:checked{background:var(--teal)}
+.switch input:before{content:"";display:block;background:#fff;border-radius:50%;width:16px;height:16px}
+.switch input:checked:before{transform:translateX(15px)}
+.source label.switch{margin-top:5px}
+.count{background:var(--peach);color:var(--warn);border-radius:30px;padding:5px 10px}
+.count.pass{color:var(--teal);background:#d7faea}
+.switches{display:flex;gap:2px 19px;flex-wrap:wrap;margin:4px 0 12px}
+.claim{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:11px 8px;border-top:1px solid var(--line);font-size:15px}
+.claim:hover,.claim[aria-pressed=true]{background:#f0f6f2}
+.ref{display:grid;place-items:center;font:650 13px ui-monospace,monospace;border-radius:7px;background:#e4ece8;width:28px;height:28px;flex:none}
+[aria-pressed=true] .ref{color:white;background:var(--teal)}
+.claim strong{color:var(--teal);font-size:13px;margin-left:auto;white-space:nowrap}
+.claim.bad strong{color:var(--warn)}
+.reason{font-size:14px;padding:13px;border-radius:10px;background:#e2f8ee;color:#084e3e;margin-top:13px}
+.reason.bad{color:#75310c;background:var(--peach)}
+.result{border-radius:18px;padding:22px 25px;margin:18px 0 14px;display:grid;grid-template-columns:1.65fr 1fr;gap:24px;align-items:center}
+.result p{font-size:18px;margin-top:6px}
+.result .hint{font-size:14px;color:#bbd3cc}
+.review{padding-left:25px;border-left:1px solid #ffffff36}
+.review strong{display:block}
+.review button{padding:10px 17px;border-radius:9px;margin-top:12px;background:var(--mint);font-weight:700;color:var(--ink);font-size:14px}
+.review button:hover{background:#b3ffe5}
+details{padding:9px 0;color:var(--muted);font-size:14px}summary{cursor:pointer;font-weight:650;color:var(--ink)}details p{max-width:88ch;margin:8px 0}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;margin-top:12px}
+@media(max-width:800px){.grid,.result{grid-template-columns:1fr}.hero svg{display:none}.hero>div{max-width:none}.hero{padding:25px 0}.review{border:none;padding:14px 0 0;border-top:1px solid #ffffff36}.result{gap:14px}.card,.result{padding:18px}.tools{margin:14px 0}.tools p{flex:1}.grid{gap:12px}}
+@media(max-width:420px){.claim{flex-wrap:wrap;padding:10px 5px;gap:5px 9px}.claim span:nth-child(2){width:calc(100% - 38px)}.claim strong{margin-left:37px}.hero p{font-size:15px}nav{gap:5px}.card{padding:14px}.switches{gap:1px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="/">← Vinícius Freire</a><span>Interactive demo</span></nav>
+<div class="hero"><div>
+<span class="tag">Clinic operations / Scheduling</span>
+<h1>Was the visit <em>confirmed?</em></h1>
+<p>A request and a booking can look almost identical. Change the calendar record and see which claims survive a check against the source.</p>
+</div>
+<svg viewBox="0 0 220 150" aria-hidden="true" fill="none" stroke="#78edcb" stroke-width="2">
+<rect x="25" y="23" width="152" height="111" rx="13" stroke-opacity=".65"/>
+<path d="M25 53H177M60 12V33M142 12V33" stroke-width="4" stroke-linecap="round"/>
+<path d="M45 73h14m16 0h14m16 0h14m16 0h14M45 95h14m16 0h14m16 0h14m-74 22h14m16 0h14m16 0h14" stroke-opacity=".45" stroke-width="5"/>
+<rect x="69" y="85" width="26" height="20" rx="5" fill="#78edcb"/>
+<circle cx="170" cy="106" r="33" fill="#091e1c"/><path d="m154 106 11 11 21-24" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg></div></div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to try the scheduling checks.</noscript>
+<div class="row tools"><p>Fictional records only · No personal data · Runs locally</p><button id="reset">Reset example</button></div>
+<div class="grid">
+<section class="card" aria-labelledby="s-title">
+<span class="tag">01 / Evidence</span>
+<h2 id="s-title" class="lead">Scheduling records</h2>
+<div class="source" id="source0"><small>A · Request</small>
+<p>“Could I come in <mark>Tuesday at 10:00</mark>?”</p></div>
+<div class="source" id="source1">
+<label for="calendar"><small>B · Booking system</small></label>
+<select id="calendar">
+<option value="pending">Pending · no slot booked</option>
+<option value="10:00">Confirmed · Tuesday at 10:00</option>
+<option value="14:00">Confirmed · Tuesday at 14:00</option>
+<option value="cancelled">Cancelled · no active booking</option>
+</select>
+<p><mark id="booking"></mark></p></div>
+<div class="source" id="source2"><small>C · Room allocation</small>
+<p><mark id="allocation"></mark></p>
+<label class="switch"><input type="checkbox" id="room">Reserve Room 3 for Tuesday at 10:00</label></div>
+</section>
+<section class="card" aria-labelledby="d-title">
+<div class="row"><span class="tag">02 / Draft</span><small class="count" id="count" role="status"></small></div>
+<h2 id="d-title" class="lead">Check each claim</h2>
+<p class="hint">Select a claim to highlight its source. Change the draft to test a different wording.</p>
+<div class="switches">
+<label class="switch"><input id="confirm" type="checkbox" checked>Claim confirmation</label>
+<label class="switch"><input id="detail" type="checkbox" checked>Include Room 3</label>
+</div>
+<div id="claims"></div>
+<p id="reason" class="reason" aria-live="polite"></p>
+</section></div>
+<section class="result" aria-label="Review queue">
+<div aria-live="polite"><span class="tag">03 / Proposed staff note</span>
+<p id="note"></p><p class="hint" id="explanation"></p></div>
+<div class="review"><strong id="status" role="status">Awaiting human review</strong>
+<p class="hint">No message is sent. No calendar is changed.</p>
+<button type="button" id="review">Mark note reviewed</button></div></section>
+<details><summary>How the checks work</summary>
+<p>The demo compares structured fields using fixed rules. A request proves intent. Only an active calendar entry can confirm the same day and time. A room must also match a separate reservation. A different time, cancellation or missing record blocks the affected wording.</p>
+<p>The proposed note keeps the request and reports the calendar’s current state, even if the draft left it out. Changing any input clears the review. All text and records are synthetic. This prototype has no model, live integrations or clinical functions.</p></details>
+<footer><span>Vinícius Freire · Applied AI engineering</span><a href="/">Back to portfolio ↑</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const requested='Tuesday at 10:00'
+function validate(calendar,room,confirm,detail){
+  const booked=['10:00','14:00'].includes(calendar)
+  const slot=booked?'Tuesday at '+calendar:null
+  const match=slot===requested
+  const reserved=room?{slot:requested,name:'Room 3'}:null
+  const roomMatch=match&&reserved?.slot===slot&&reserved.name==='Room 3'
+  const booking=booked?'Booking confirmed for '+slot+'.':calendar==='cancelled'?'Booking cancelled.':'Awaiting confirmation.'
+  const allocation=reserved?reserved.name+' reserved for '+reserved.slot+'.':'No room assigned.'
+  const checks=[
+    {id:0,ok:true,text:'Tuesday at 10:00 was requested.',why:'The request establishes the preferred time. It cannot establish a booking.'},
+    {id:1,ok:confirm?match:!booked,text:confirm?'Tuesday at 10:00 is confirmed.':'There is no active booking.',
+     why:confirm?(match?'The calendar confirms exactly the requested time.':booked?'The calendar shows 14:00. The draft still says 10:00.':booking+' The request alone cannot confirm a visit.'):booked?'The calendar already shows a booking for '+slot+'.':'The calendar shows no active booking.'}
+  ]
+  if(detail)checks.push({id:2,ok:roomMatch,text:'The 10:00 visit is in Room 3.',why:!room?'No room assignment supports the draft.':!match?'The room is reserved for 10:00, but there is no matching appointment.':'Both the booking and the room reservation match Tuesday at 10:00.'})
+  const blocked=checks.filter(c=>!c.ok).length
+  const note='Requested '+requested+'. '+booking+(detail&&roomMatch?' Room 3.':'')
+  return {checks,booking,allocation,note,blocked}
+}
+let selected=1,reviewed=false
+const inputs=['calendar','room','confirm','detail'].map(el)
+function render(){
+  const [calendar,room,confirm,detail]=inputs
+  const result=validate(calendar.value,room.checked,confirm.checked,detail.checked)
+  const {checks,blocked}=result
+  el('booking').textContent=result.booking
+  el('allocation').textContent=result.allocation
+  el('count').textContent=blocked?blocked+' of '+checks.length+' blocked':'All '+checks.length+' supported'
+  el('count').classList.toggle('pass',!blocked)
+  el('claims').innerHTML=checks.map(c=>'<button class="claim'+(c.ok?'':' bad')+'" data-id="'+c.id+'" aria-controls="source'+c.id+' reason"><span class="ref">'+ 'ABC'[c.id]+'</span><span>'+c.text+'</span><strong>'+(c.ok?'✓ Supported':'× Blocked')+'</strong></button>').join('')
+  el('note').textContent=result.note
+  el('explanation').textContent=blocked?'Unsupported wording removed. Calendar status comes from the booking system.':'The draft matches the records. Only staff can sign off.'
+  highlight(checks,selected)
+  for(const b of el('claims').children)b.onclick=()=>highlight(checks,Number(b.dataset.id))
+  reviewState()
+}
+function highlight(checks,id){
+  const c=checks.find(x=>x.id===id)||checks[1]
+  selected=c.id
+  for(let i=0;i<3;i++)el('source'+i).classList.toggle('active',i===selected)
+  for(const b of el('claims').children)b.setAttribute('aria-pressed',Number(b.dataset.id)===selected)
+  el('reason').classList.toggle('bad',!c.ok)
+  el('reason').textContent='Source '+'ABC'[selected]+' · '+c.why
+}
+function reviewState(){
+  el('status').textContent=reviewed?'✓ Staff note reviewed':'Awaiting human review'
+  el('review').textContent=reviewed?'Reopen review':'Mark note reviewed'
+}
+el('review').onclick=()=>{reviewed=!reviewed;reviewState()}
+inputs.forEach((input,i)=>input.onchange=()=>{reviewed=false;selected=(i===1||i===3)&&el('detail').checked?2:1;render()})
+el('reset').onclick=()=>{inputs[0].value='pending';inputs[1].checked=false;inputs[2].checked=inputs[3].checked=true;selected=1;reviewed=false;render()}
+render()
+</script>
+</body>
+</html>
