@@ -1,0 +1,295 @@
+{
+  "_leia": "Fonte única de preços, prazos e condições. Mude aqui e rode `npm run build`. Enquanto algum item tiver \"aprovado\": false, a prévia mostra um aviso e `npm run build:producao` se recusa a gerar o site.",
+  "moeda": "BRL",
+  "condicoesPadrao": {
+    "pagamento": "50% para começar e 50% na entrega, por Pix ou transferência.",
+    "pagamentoProjetosMaiores": "40% para começar, 30% na metade do projeto e 30% na entrega, por Pix ou transferência.",
+    "ajustes": "Duas rodadas de ajustes incluídas antes da entrega.",
+    "propriedade": "Depois do pagamento final, o site ou sistema é seu: código, domínio e contas ficam no seu nome."
+  },
+  "categorias": [
+    {
+      "id": "presenca",
+      "nome": "Presença e vendas online",
+      "resumo": "Páginas e sites que explicam o que você vende e levam o cliente direto para o WhatsApp."
+    },
+    {
+      "id": "ia-automacao",
+      "nome": "IA e automação",
+      "resumo": "Tarefas repetidas feitas pelo sistema, com uma pessoa da sua equipe sempre no controle."
+    },
+    {
+      "id": "sistemas",
+      "nome": "Sistemas, integrações e consultoria",
+      "resumo": "Ferramentas sob medida, conexão entre sistemas e orientação técnica."
+    }
+  ],
+  "servicos": [
+    {
+      "id": "landing-page",
+      "categoria": "presenca",
+      "nome": "Landing page comercial",
+      "preco": 490,
+      "aprovado": false,
+      "paginaSeo": null,
+      "publico": "Quem vende um produto, serviço ou evento e precisa de uma página só para anúncio, bio do Instagram ou link no WhatsApp.",
+      "problema": "O cliente clica no anúncio e cai num perfil bagunçado ou numa conversa sem informação, e desiste antes de perguntar o preço.",
+      "entregaveis": [
+        "Uma página com até 6 seções, pensada para o celular",
+        "Botão de WhatsApp com mensagem pronta",
+        "Textos escritos a partir de uma conversa com você",
+        "Configuração de domínio próprio, se você já tiver um",
+        "Medição de cliques no botão de contato"
+      ],
+      "exemplos": [
+        "Página de inscrição para um curso ou evento",
+        "Página de um serviço específico para usar em anúncio",
+        "Página de pré-venda de um produto"
+      ],
+      "prazo": "3 a 5 dias úteis depois de receber textos e fotos",
+      "limites": [
+        "Uma página, sem área de login nem pagamento online",
+        "Fotos são suas ou de banco gratuito; não inclui ensaio fotográfico",
+        "Não inclui a gestão dos anúncios"
+      ],
+      "pagamento": "padrao",
+      "manutencao": "hospedagem"
+    },
+    {
+      "id": "site-catalogo",
+      "categoria": "presenca",
+      "nome": "Site-catálogo",
+      "preco": 590,
+      "aprovado": false,
+      "paginaSeo": "/sites-para-lojas/",
+      "publico": "Lojas, cozinhas e quem vende pelo WhatsApp ou Instagram e passa o dia mandando foto e preço um por um.",
+      "problema": "Cada cliente pergunta o preço de novo, você responde a mesma coisa dezenas de vezes e perde venda por demora.",
+      "entregaveis": [
+        "Produtos por categoria, com foto, nome e preço",
+        "Botão de pedido no WhatsApp em cada produto, com o nome do produto já escrito",
+        "Chave Pix, endereço, horário e forma de entrega na página",
+        "Link pronto para a bio do Instagram e para a ficha do Google"
+      ],
+      "exemplos": [
+        "Cardápio de encomendas de uma cozinha",
+        "Catálogo de uma loja de roupas ou de material de construção",
+        "Lista de serviços com preço de um salão"
+      ],
+      "prazo": "2 dias úteis depois de receber fotos, nomes e preços",
+      "limites": [
+        "Até 80 produtos na entrega inicial",
+        "O pedido chega no WhatsApp; não cobra o cliente sozinho",
+        "Não inclui foto profissional"
+      ],
+      "pagamento": "padrao",
+      "manutencao": "hospedagem"
+    },
+    {
+      "id": "site-institucional",
+      "categoria": "presenca",
+      "nome": "Site institucional",
+      "preco": 990,
+      "aprovado": false,
+      "paginaSeo": "/sites-institucionais/",
+      "publico": "Empresas de serviço, escritórios e profissionais que precisam aparecer no Google e passar confiança antes do primeiro contato.",
+      "problema": "Quem procura no Google não acha você, ou acha um site antigo que não abre direito no celular.",
+      "entregaveis": [
+        "Até 5 páginas: início, serviços, sobre, perguntas e contato",
+        "Textos organizados para busca no Google da sua cidade",
+        "Formulário de contato que monta a mensagem no WhatsApp",
+        "Dados estruturados para o Google entender quem você é",
+        "Ficha do Google Meu Negócio revisada"
+      ],
+      "exemplos": [
+        "Site de um escritório de contabilidade",
+        "Site de uma empresa de manutenção",
+        "Site de uma clínica com a lista de especialidades"
+      ],
+      "prazo": "7 a 10 dias úteis depois de receber o material",
+      "limites": [
+        "Até 5 páginas; páginas extras são orçadas à parte",
+        "Blog e área de cliente não estão incluídos",
+        "Posição no Google não é garantida por ninguém"
+      ],
+      "pagamento": "padrao",
+      "manutencao": "hospedagem"
+    },
+    {
+      "id": "atendimento-ia",
+      "categoria": "ia-automacao",
+      "nome": "Atendimento com IA",
+      "preco": 1500,
+      "aprovado": false,
+      "paginaSeo": "/ia-para-clinicas/",
+      "publico": "Clínicas e negócios que recebem muitas mensagens parecidas no WhatsApp e querem responder rápido sem perder o tom da casa.",
+      "problema": "A equipe demora para responder, cada pessoa responde de um jeito e perguntas como “quanto custa?” ou “achei caro” ficam sem retorno.",
+      "entregaveis": [
+        "Sugestões de resposta geradas por IA no tom do seu negócio",
+        "Regras que bloqueiam promessas proibidas, como garantia de resultado",
+        "Uma pessoa da equipe revisa e envia; nada sai sozinho",
+        "Treinamento da equipe em uma conversa de 1 hora",
+        "30 dias de ajustes depois da implantação"
+      ],
+      "exemplos": [
+        "Clínica de estética respondendo dúvidas de preço",
+        "Consultório odontológico confirmando avaliação",
+        "Loja respondendo perguntas sobre prazo e entrega"
+      ],
+      "prazo": "7 a 10 dias úteis",
+      "limites": [
+        "Não atende sozinho: a resposta final é sempre de uma pessoa",
+        "O custo de uso da IA e da API oficial do WhatsApp é cobrado pelos fornecedores à parte",
+        "Não substitui orientação de profissional de saúde"
+      ],
+      "pagamento": "padrao",
+      "manutencao": "ia"
+    },
+    {
+      "id": "automacao-empresarial",
+      "categoria": "ia-automacao",
+      "nome": "Automação empresarial",
+      "preco": 1500,
+      "aprovado": false,
+      "paginaSeo": "/automacao-empresarial/",
+      "publico": "Negócios que copiam dados de um lugar para outro, montam relatório na mão ou esquecem de cobrar e lembrar clientes.",
+      "problema": "Horas por semana vão para tarefas repetidas: copiar pedido para planilha, mandar lembrete, juntar número para o fechamento do mês.",
+      "entregaveis": [
+        "Mapeamento do processo atual em uma conversa",
+        "Um fluxo automático do início ao fim, por exemplo pedido, planilha e mensagem de confirmação",
+        "Alertas quando algo falha",
+        "Documentação curta de como funciona e de como desligar"
+      ],
+      "exemplos": [
+        "Pedido do formulário vai para a planilha e o cliente recebe confirmação",
+        "Lembrete de consulta ou de pagamento no dia certo",
+        "Relatório semanal de vendas montado sozinho"
+      ],
+      "prazo": "5 a 15 dias úteis, conforme o fluxo",
+      "limites": [
+        "Um fluxo principal por projeto; outros são orçados à parte",
+        "Depende de as ferramentas que você usa permitirem integração",
+        "Mensalidades de ferramentas de terceiros não estão incluídas"
+      ],
+      "pagamento": "padrao",
+      "manutencao": "suporte"
+    },
+    {
+      "id": "sistema-personalizado",
+      "categoria": "sistemas",
+      "nome": "Sistema personalizado",
+      "preco": 2500,
+      "aprovado": false,
+      "paginaSeo": "/sistemas-personalizados/",
+      "publico": "Quem já tentou planilha e aplicativo pronto e nenhum se encaixa no jeito que o negócio funciona.",
+      "problema": "O controle está espalhado entre planilhas, cadernos e conversas, e ninguém sabe ao certo o que está pendente.",
+      "entregaveis": [
+        "Escopo escrito antes de começar, com o que entra e o que fica fora",
+        "Sistema web com login, cadastro e as telas combinadas",
+        "Banco de dados com cópia de segurança",
+        "Testes automáticos nas partes críticas",
+        "Treinamento e manual de uso"
+      ],
+      "exemplos": [
+        "Controle de ordens de serviço de uma assistência técnica",
+        "Agenda e cadastro de clientes de um estúdio",
+        "Painel de pedidos de uma cozinha"
+      ],
+      "prazo": "3 a 6 semanas, definido no escopo",
+      "limites": [
+        "O preço inicial cobre um sistema pequeno; o valor final sai do escopo",
+        "Aplicativo de loja (Play Store e App Store) não está incluído",
+        "Hospedagem e banco de dados podem ter custo mensal do fornecedor"
+      ],
+      "pagamento": "maior",
+      "manutencao": "suporte"
+    },
+    {
+      "id": "integracao-dados",
+      "categoria": "sistemas",
+      "nome": "Integração de APIs e dados",
+      "preco": null,
+      "aprovado": false,
+      "paginaSeo": null,
+      "publico": "Empresas com sistemas que não conversam entre si, ou com dados presos em PDF, planilha ou sistema antigo.",
+      "problema": "A mesma informação é digitada duas vezes, ou um relatório depende de alguém abrir dez arquivos.",
+      "entregaveis": [
+        "Diagnóstico das fontes de dados e do que dá para conectar",
+        "Integração entre sistemas por API",
+        "Extração de dados de PDF e planilha, com validação",
+        "Relatório do que foi integrado e do que não foi possível"
+      ],
+      "exemplos": [
+        "Pedidos da loja indo direto para o sistema financeiro",
+        "Leitura automática de documentos em PDF para uma base de dados",
+        "Painel juntando dados de anúncios e de vendas"
+      ],
+      "prazo": "Definido depois do diagnóstico",
+      "limites": [
+        "Depende de os sistemas terem API ou exportação",
+        "Dados pessoais só com base legal da LGPD definida por você"
+      ],
+      "pagamento": "maior",
+      "manutencao": "suporte"
+    },
+    {
+      "id": "consultoria",
+      "categoria": "sistemas",
+      "nome": "Consultoria técnica",
+      "preco": null,
+      "aprovado": false,
+      "paginaSeo": null,
+      "publico": "Quem vai contratar ou já contratou tecnologia e quer uma segunda opinião antes de gastar mais.",
+      "problema": "Você recebeu um orçamento, uma proposta de sistema ou um código e não sabe se faz sentido.",
+      "entregaveis": [
+        "Conversa por vídeo para entender o caso",
+        "Relatório escrito com riscos, custos e alternativas",
+        "Revisão de orçamento, arquitetura ou código, conforme o caso"
+      ],
+      "exemplos": [
+        "Avaliar se vale refazer ou consertar um sistema",
+        "Revisar a proposta de uma agência",
+        "Planejar a primeira versão de um produto"
+      ],
+      "prazo": "Combinado na primeira conversa",
+      "limites": [
+        "Consultoria não inclui desenvolvimento",
+        "O relatório é técnico e não substitui parecer jurídico ou contábil"
+      ],
+      "pagamento": "padrao",
+      "manutencao": null
+    }
+  ],
+  "recorrentes": {
+    "hospedagem": {
+      "nome": "Hospedagem e manutenção",
+      "preco": 79,
+      "periodo": "mês",
+      "aprovado": false,
+      "inclui": "Hospedagem, renovação do domínio, troca de preços, produtos e textos quando você pedir, e correção de problemas.",
+      "obrigatorio": false
+    },
+    "suporte": {
+      "nome": "Suporte e evolução",
+      "preco": 197,
+      "periodo": "mês",
+      "aprovado": false,
+      "inclui": "Até 4 horas de ajustes por mês, monitoramento de falhas e resposta em até 1 dia útil.",
+      "obrigatorio": false
+    },
+    "ia": {
+      "nome": "Serviço de IA",
+      "preco": 97,
+      "periodo": "mês",
+      "aprovado": false,
+      "inclui": "Manutenção das regras e do tom das respostas, acompanhamento do custo de IA e ajustes mensais.",
+      "obrigatorio": false
+    }
+  },
+  "faixasInvestimento": [
+    "Até R$ 1.000",
+    "R$ 1.000 a R$ 2.500",
+    "R$ 2.500 a R$ 5.000",
+    "Acima de R$ 5.000",
+    "Ainda não sei"
+  ]
+}
