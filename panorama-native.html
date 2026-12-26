@@ -24,6 +24,7 @@ nav{justify-content:start;margin-bottom:12px;gap:6px}label{position:relative}inp
 label:has(:checked){background:#88f4d1;color:#051a15}label:focus-within,button:focus-visible,a:focus-visible{outline:3px solid #f6bb60;outline-offset:3px}
 figcaption{margin-top:12px;font-size:16px;min-height:3.1em}aside{padding-block:26px;width:min(100%,810px)}h2{font-size:25px;letter-spacing:-.025em;margin:0}footer{border-top:1px solid #294340}
 @media(max-width:900px){article{grid-template-columns:1fr;gap:15px}main{width:min(92%,720px)}p{margin:10px 0}header{padding:12px 0}nav{display:grid;grid-template-columns:repeat(3,1fr)}label{display:grid;place-items:center;text-align:center;height:100%;padding:9px 2px;font-size:13px;min-height:44px}}
+.play{display:block;width:fit-content;background:#88f4d1;color:#051a15;font-weight:700;text-decoration:none;padding:12px 16px;margin:14px 0;border-radius:10px}.play:hover{background:#b4ffe6}
 </style></head><body>
 <main>
 <header><a href="./">← Vinícius Freire</a><button type="button" id="lang">Português</button></header>
@@ -31,6 +32,7 @@ figcaption{margin-top:12px;font-size:16px;min-height:3.1em}aside{padding-block:2
 <small>PANORAMA / macOS · SWIFT + METAL</small>
 <h1 data-pt="Como retomo o fio da meada">How I pick up where I left off</h1>
 <p data-pt="Criei o Panorama para me situar quando volto a um projeto. Imagine que o painel abre, mas o último documento que você revisou ainda não apareceu. Onde você olharia primeiro?">I built Panorama to get my bearings when I switch projects. Say the dashboard loads, but the document you just reviewed is missing. Where would you look first?</p>
+<a class="play" href="panorama.html" data-pt="Desligue o Mac no simulador →">Switch off the Mac in the simulator →</a>
 <small data-pt="Três imagens do grafo nativo · Dados fictícios">Three native graph renders · Sample data</small>
 </div>
 <figure>
@@ -65,7 +67,7 @@ function translate(){
  document.documentElement.lang=pt?'pt-BR':'en';
  for(const [e,en,br] of translations)e.textContent=pt?br:en;
  lang.textContent=pt?'English':'Português';
- q('footer a').href='panorama.html?lang='+(pt?'pt':'en');show();
+ q('.play').href=q('footer a').href='panorama.html?lang='+(pt?'pt':'en');show();
 }
 lang.onclick=()=>{pt=!pt;translate()};q('nav').onchange=show;translate();
 </script></body></html>
