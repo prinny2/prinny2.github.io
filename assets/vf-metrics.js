@@ -61,6 +61,16 @@
     });
     document.addEventListener('vf-preference',e=>{off=e.detail;remember()});
   } else {
+    // The inline Panorama simulator lives on the portfolio home page.
+    const panorama = page === 'home' && origin === hosts[0];
+    if (panorama) {
+      document.addEventListener('change', e => {
+        if (!e.isTrusted || used || !active() || e.target.id !== 'mac-off') return;
+        used = true;
+        view();
+        send('interact');
+      });
+    }
     const bar=document.createElement('div'), label=document.createElement('span'), button=document.createElement('button');
     bar.id='vf-usage';
     bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:10px 5%;font:13px/1.5 system-ui;color:#d8e8e2;background:#11362f';
@@ -71,6 +81,9 @@
     function refresh(){
       const pt=document.documentElement.lang.startsWith('pt');
       label.textContent=off?(pt?'Contagem desativada.':'Counting disabled.'):(pt?'Contamos visualizações e origem por categoria, sem cookies.':'We count page views and referral categories without cookies.');
+      if (panorama && !off) label.textContent += pt
+        ? ' Também contamos o primeiro uso do Panorama.'
+        : ' We also count the first use of Panorama.';
       button.textContent=off?(pt?'Ativar contagem':'Enable counting'):(pt?'Desativar':'Opt out');
       schedule();
     }

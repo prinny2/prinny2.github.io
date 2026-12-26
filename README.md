@@ -25,8 +25,8 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 ## Check a change
 
-Run `python3 -m unittest discover -s tests -v`. The offline tests check demo navigation, local assets, language declarations, heading structure, image alt attributes and accessible label references. GitHub Actions also checks JavaScript syntax on pushes to main and on pull requests.
+Run `python3 -m unittest discover -s tests -v` and `node --test tests/traffic.cjs`. The offline tests check demo navigation, local assets, language declarations, heading structure, image alt attributes and accessible label references. GitHub Actions also checks JavaScript syntax on pushes to main and on pull requests.
 
 ## Privacy
 
-The hosted pages count visible loads by broad source. Demo controls count a first use per load. No form values or full referring URLs are sent to the counters. A random per-load value handles duplicate events. The analytics code honors Do Not Track, Global Privacy Control and the opt-out on the page. Local runs and links with `?test=1` are excluded. Counts describe activity, not individual people.
+The hosted pages count visible loads by broad source. Each demo counts its first control action per load. The homepage tracks the Panorama switch separately. No form values or full referring URLs are sent to the counters. A random per-load value handles duplicate events. The analytics code honors Do Not Track, Global Privacy Control and the opt-out on the page. Local runs and links with `?test=1` are excluded. Counts describe activity, not individual people.

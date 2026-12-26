@@ -16,5 +16,7 @@ jobs:
           persist-credentials: false
       - name: Check navigation, structure and local assets
         run: python3 -m unittest discover -s tests -v
+      - name: Test referral attribution and privacy controls
+        run: node --test tests/traffic.cjs
       - name: Check standalone JavaScript syntax
         run: find assets demos -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
