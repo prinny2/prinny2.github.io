@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where would you set the threshold? · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/threshold-lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tune an alert threshold · Vinícius Freire">
+<meta property="og:description" content="Raise the threshold from 65% to 88%. See which false alarms disappear and which people the system misses.">
+<meta property="og:url" content="https://prinny2.github.io/demos/threshold-lab/">
+<meta property="og:image" content="https://prinny2.github.io/demos/threshold-lab/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Replay a fixed set of synthetic camera detections. Change the confidence threshold and see exactly which errors trade places.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081b19;color:#f7f6ed;font:16px/1.52 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:24px 5vw}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{border-bottom:1px solid #27433e;padding-bottom:18px}a,small,.tag{color:#74e4bd;text-decoration:none}small,.tag,nav,b,output{font:600 13px/1.5 ui-monospace,monospace}h1{font-size:clamp(33px,5vw,60px);letter-spacing:-.054em;line-height:1.06;margin:18px 0 10px}p{color:#bfd1cc;max-width:70ch;margin:10px 0}section{margin-top:24px}article,.panel{background:#102925;border:1px solid #2f5048;border-radius:16px;padding:20px}button{cursor:pointer;border:1px solid #4c6f64;background:transparent;color:inherit;font:inherit;border-radius:30px;padding:7px 14px}button[aria-pressed=true]{background:#82efc9;color:#10251f}button:hover{border-color:#82efc9}button:focus-visible,input:focus-visible{outline:3px solid #ffbd78}input{display:block;width:100%;accent-color:#82efc9;cursor:pointer;height:30px;margin:6px 0 10px}output{font-size:22px;color:#82efc9}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.stats div{border-left:2px solid #426b5e;padding-left:12px;color:#c1d1cb;font-size:14px}strong{display:block;color:#fff;font-size:30px;letter-spacing:-1px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}article{padding:11px}svg{display:block;width:100%;background:#203c38;border-radius:9px;margin-bottom:8px}h2{font-size:21px;letter-spacing:-.03em;margin:0}b{font-size:13px;font-weight:500}footer{font-size:14px;padding:18px 0;color:#a9c3ba}.warn{color:#ffbe7a}.miss{color:#ff9d9d}.desc{font-size:14px;color:#b1c9bf}#caption{font-size:15px;margin:12px 0 0}#buttons{display:flex;gap:5px;flex-wrap:wrap}#buttons button{font-size:14px}@media(max-width:690px){.tiles,.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}main{padding:15px}.row{gap:5px}article{padding:8px}.desc{font-size:12px}b{font-size:12px}nav{font-size:12px}}
+</style>
+<main>
+<nav><a href="/">← Vinícius Freire</a><span>COMPUTER VISION / 01</span></nav>
+<section><small>INTERACTIVE EVALUATION · SYNTHETIC DATA</small>
+<h1>Which alerts would you keep?</h1>
+<p>A camera watches a loading bay for people. Shadows can trigger an alert, but raising the threshold can also hide a person. Move the slider to see the trade-off.</p></section>
+<section class="panel"><div class="row"><label for="score">Alert threshold</label><output id="value" for="score"></output></div><input id="score" type="range" min="0" max="100" step="1" value="65">
+<header><div id="buttons"><button data-score="40">Catch more</button><button data-score="65">Baseline</button><button data-score="88">Fewer alerts</button></div><button id="filter" aria-pressed="false">Errors only</button></header>
+<div aria-live="polite"><div class="stats" id="stats"></div><p id="caption"></p></div></section>
+<section><header><h2 id="title">Replay</h2><span class="desc">Boxes show alerts at or above the threshold.</span></header><div class="tiles" id="grid"></div></section>
+<footer>12 hand-labeled examples with illustrative scores and schematic frames. This page replays predictions locally. No live inference or customer footage. Precision is the share of alerts that are correct. Recall is the share of people detected. With no alerts, precision is undefined.</footer>
+</main>
+<script>
+const examples=[[97,'Person'],[81,'Sign'],[73,'Person'],[58,'Person'],[51,'Shadow'],[33,'Crate'],[91,'Person'],[87,'Person'],[72,'Shadow'],[42,'Person'],[22,'Sign'],[12,'Crate']];
+const el=id=>document.getElementById(id),slider=el('score'),filter=el('filter');
+function frame(i,type,hit){
+ const x=32+(i*41)%155;
+ const drawings={Person:'<circle cx="15" cy="10" r="7"/><path d="M6 20H24L29 42H24L21 32V64H16L15 44L13 64H7V32L4 42H0Z"/>',Crate:'<path d="M-6 30H33V64H-6Z" fill="#b0a889"/><path d="M0 34L29 60M29 34L0 60" stroke="#766e5b" stroke-width="3"/>',Sign:'<path d="M13 5H17V64H13Z"/><rect x="1" y="6" width="28" height="26" fill="#c09964"/><path d="M7 18H23" stroke="white" stroke-width="3"/>',Shadow:'<path d="M3 64L14 51L8 39L24 26L23 46L30 49L19 56L12 64Z" fill="#152a2b"/>'};
+ return '<svg role="img" aria-label="Frame '+(i+1)+', '+type+(hit?', alert':', no alert')+'" viewBox="0 0 260 116"><rect width="260" height="78" fill="#284842"/><path d="M0 78H260M21 78V22H103V78M153 78V22H235V78M75 78L34 116M185 78L226 116" fill="none" stroke="#517068" stroke-width="2"/><path d="M6 101H254" stroke="#91a38a" stroke-dasharray="13 11"/><text x="8" y="15" font-family="monospace" font-size="11" fill="#bad2c6">FRAME '+String(i+1).padStart(2,'0')+'</text><g transform="translate('+x+',26)" fill="#e4e8d7">'+drawings[type]+(hit?'<rect x="-10" y="-2" width="49" height="71" stroke="'+(type==='Person'?'#77ffcd':'#ffb665')+'" stroke-width="2" fill="none"/>':'')+'</g></svg>';
+}
+function render(){
+ const t=+slider.value;el('value').value=t+'%';let good=0,bad=0,missed=0,shown=0,html='';
+ for(const [i,[s,type]] of examples.entries()){
+ const hit=s>=t,truth=type==='Person',error=truth!==hit;
+ if(hit&&truth)good++;if(hit&&!truth)bad++;if(!hit&&truth)missed++;
+ if(!error&&filter.getAttribute('aria-pressed')==='true')continue;
+ shown++;const label=hit?(truth?'Detected':'False alert'):(truth?'Missed':'Correctly ignored');
+ html+='<article>'+frame(i,type,hit)+'<div class="row"><b class="'+(error?(hit?'warn':'miss'):'tag')+'">'+label+'</b><b>'+s+'%</b></div><div class="desc">Actual · '+type+'</div></article>';
+ }
+ const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+ el('stats').innerHTML=[['Precision',pct(good,good+bad)],['Recall',pct(good,good+missed)],['False alerts',bad],['Missed people',missed]].map(([label,v])=>'<div>'+label+'<strong>'+v+'</strong></div>').join('');
+ el('caption').textContent=good+' of 6 people detected. '+(bad+good)+' alerts to review.'+(t===65?' Try 88% to see what the quieter setting costs.':'');
+ el('grid').innerHTML=html;el('title').textContent='Replay · '+shown+' of 12';
+ document.querySelectorAll('[data-score]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.score===t))
+}
+slider.oninput=render;document.querySelectorAll('[data-score]').forEach(b=>b.onclick=()=>{slider.value=b.dataset.score;render()});filter.onclick=()=>{filter.setAttribute('aria-pressed',filter.getAttribute('aria-pressed')!=='true');render()};render()
+</script></html>
