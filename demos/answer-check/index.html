@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the citation support the answer? · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/answer-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Check a citation · Vinícius Freire">
+<meta property="og:description" content="An answer cites the right well but the wrong measurement. Swap the citation and see when the system rejects the claim.">
+<meta property="og:url" content="https://prinny2.github.io/demos/answer-check/">
+<meta property="og:image" content="https://prinny2.github.io/demos/answer-check/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Try Orquestra’s approach to checking numerical answers against synthetic well records. Change the reading, swap citations or ask about a missing measurement.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#092a22;--mint:#78edcb;--line:#d4dfd7;--muted:#4b635b;--green:#00674e;--rust:#963b16;--paper:#f4f6f0}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif;margin:0}
+header{background:var(--ink);color:var(--paper)}
+.wrap{width:min(1100px,91%);margin:auto}
+nav,.head,.row,.presets,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:19px 0;border-bottom:1px solid #365148;font-weight:600}
+a{color:var(--green);text-underline-offset:4px}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+code,.label,nav span,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em}
+nav span{color:var(--mint)}
+.head{padding:32px 0 36px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 clamp(39px,4.7vw,64px)/1.01 Georgia,serif;letter-spacing:-.042em}
+h1 em{color:var(--mint)}
+.head p{max-width:550px;margin-top:14px;color:#c8dad4}
+svg{width:34%;max-height:162px}
+h2{font-size:32px;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.3}
+button,input,select{font:inherit;color:inherit;background:white;min-height:43px;border:1px solid #b8ccc1;border-radius:8px;padding:8px 12px}
+button,select{cursor:pointer}
+button{font-size:14px;font-weight:600}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cf812e;outline-offset:3px}
+.presets{justify-content:flex-start;flex-wrap:wrap;padding:24px 0 17px;gap:8px}
+.presets h2{margin-right:12px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:stretch}
+article,.evidence{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.label,.tag{display:block;text-transform:uppercase;color:var(--muted)}
+article h3{margin:7px 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{font-size:14px;font-weight:600}
+input,select{min-width:0;width:100%;font-size:16px;font-weight:500;margin-top:5px}
+:disabled{opacity:.56}
+.switch{justify-content:flex-start;font-size:14px;margin-top:6px;min-height:43px;gap:8px;cursor:pointer;width:fit-content}
+.switch input{width:18px;min-height:18px;accent-color:var(--green);margin:0}
+.verdict{padding:16px 18px;border-radius:11px;background:#fff1e7;color:var(--rust);margin-top:9px}
+.verdict[data-type=pass]{background:#d3f9eb;color:#075e44}
+.verdict[data-type=empty]{background:#e5eff8;color:#194871}
+.verdict b{display:block;font-size:17px}
+.verdict p{margin:3px 0 14px;font-size:14px}
+.verdict .label{color:inherit;border-top:1px solid #092a2226;padding-top:12px;margin-bottom:4px}
+#answer{font-weight:600;overflow-wrap:anywhere;color:var(--ink)}
+.row{flex-wrap:wrap}
+.tag{color:var(--green)}
+.evidence{background:#fbfcf9}
+.fact{padding:15px 14px;margin-top:11px;border:1px solid var(--line);border-radius:10px;background:white}
+.fact.cited{background:#e5fbf2;border-color:#198a6e}
+.fact strong{font-size:18px}
+code{color:var(--green);font-size:13px}
+.fact p{font-size:14px;margin:6px 0}
+small{display:block;color:var(--muted);font-size:13px}
+.fact small{overflow-wrap:anywhere}
+#missing{border-style:dashed}
+.evidence>small{margin-top:12px}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px 0 60px;color:var(--muted);font-size:15px}
+footer h2{grid-column:1/-1;color:var(--ink);margin-bottom:-8px}
+footer a{display:inline-block;margin-top:12px;font-weight:600}
+@media(max-width:800px){
+.grid,footer{grid-template-columns:1fr}
+.head{padding:24px 0}
+svg{display:none}
+article,.evidence{padding:18px}
+.presets h2{width:100%;margin:0 0 4px}
+.presets{gap:6px;padding:18px 0 14px}
+footer{gap:12px}footer h2{margin-bottom:2px}
+}
+@media(max-width:490px){
+nav{font-size:14px}nav span{font-size:11px}
+h1{font-size:clamp(32px,8.5vw,40px)}
+.head p{font-size:14px;margin-top:10px}
+.presets button{font-size:13px;padding:7px 9px;min-height:40px}
+.fields{grid-template-columns:minmax(80px,.9fr) minmax(117px,1.1fr);gap:7px}
+article,.evidence{padding:14px}
+select,input{padding:6px}
+.verdict{padding:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="/">← Vinícius Freire</a><span>ORQUESTRA / 02</span></nav>
+<div class="head">
+<div><h1>Does the citation<br><em>support the answer?</em></h1>
+<p>A well report lists two depths. A draft can quote a real number from the right file and still answer the wrong question.</p></div>
+<svg viewBox="0 0 330 162" fill="none" aria-hidden="true">
+<defs><pattern id="strata" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(33)"><path d="M1 0v8" stroke="#78edcb" opacity=".34"/></pattern></defs>
+<g stroke="#4b7568">
+<path d="M0 30Q80 23 120 30T235 30M0 72Q79 95 145 73T235 67M0 124Q55 94 132 110T235 97M0 156Q70 117 145 142T235 133"/>
+<path d="M0 124Q55 94 132 110T235 97V133Q195 158 145 142T0 156Z" fill="url(#strata)"/>
+</g>
+<path d="M84 8h42v12H84zM96 20h18v114H96Z" fill="#092a22" stroke="#b6d7ce" stroke-width="2"/>
+<path d="M100 52h10v78h-10Z" fill="#78edcb" opacity=".65"/>
+<path d="M105 52H247M105 134H247" stroke="#78edcb" stroke-dasharray="3 4"/>
+<g fill="#78edcb"><circle cx="105" cy="52" r="4"/><circle cx="105" cy="134" r="4"/>
+<g font-family="monospace" font-size="14"><text x="255" y="56">18 m</text><text x="255" y="138">84 m</text></g></g>
+</svg>
+</div></div></header>
+<main class="wrap">
+<section aria-labelledby="try">
+<div class="presets"><h2 id="try">Try it</h2>
+<button data-case="mix">Wrong depth</button>
+<button data-case="ok">Correct pair</button>
+<button data-case="invent">Invented value</button>
+<button data-case="unknown">Unknown ID</button>
+<button data-case="none">Missing data</button>
+</div>
+<div class="grid">
+<article>
+<span class="label" id="target">Draft answer</span>
+<h3 id="question">How deep is well A?</h3>
+<div class="fields">
+<label>Depth (m)<input id="value" type="text" inputmode="decimal" maxlength="10" autocomplete="off" value="18"></label>
+<label>Evidence ID<select id="cite"><option>F1</option><option>F2</option><option>M1</option><option>F9</option><option value="">No citation</option></select></label>
+</div>
+<label class="switch"><input type="checkbox" id="skip">Abstain from answering</label>
+<div class="verdict" role="status" aria-live="polite" aria-atomic="true" id="result">
+<b id="decision"></b><p id="reason"></p>
+<span class="label" id="route"></span><div id="answer"></div>
+</div>
+</article>
+<aside class="evidence" aria-label="Evidence">
+<div class="row"><h3>Source records</h3><span class="tag">Synthetic data</span></div>
+<div class="fact" data-id="F1">
+<div class="row"><code>[F1] Well A</code><strong>84 m</strong></div>
+<p>“Total drilled depth of 84 m below ground.”</p>
+<small>A-report.pdf · page 2 · Drilling log</small>
+</div>
+<div class="fact" data-id="F2">
+<div class="row"><code>[F2] Well A</code><strong>18 m</strong></div>
+<p>“Static water level at 18 m below ground.”</p>
+<small>A-report.pdf · page 2 · Water level</small>
+</div>
+<div class="fact" data-id="M1" id="missing">
+<div class="row"><code>[M1] Well B</code><strong>No reading</strong></div>
+<p>“Total drilled depth left blank.”</p>
+<small>B-report.pdf · page 1 · Missing field</small>
+</div>
+<small>Green highlights the selected source. Edit the draft or choose another example to rerun the check.</small>
+</aside>
+</div></section>
+<footer>
+<h2>How I built it</h2>
+<div>In Orquestra, Python looks up a well by ID and assembles facts with page references. A local language model drafts an answer. Code checks the numbers, citation IDs and whether the evidence calls for abstention. If a check fails, code builds a reply from the records.<br><a href="/genai.html#orquestra">Read the 30-case evaluation →</a></div>
+<div><strong>Limits of this demo.</strong> These examples use fixed records and run in your browser without a model. I added a strict field check here so you can see why a water level cannot stand in for total depth. The checker accepts a single measurement in metres. It cannot judge arbitrary prose or detect mistakes in the original report.</div>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const cases={
+  mix:['A','18','F2'],ok:['A','84','F1'],invent:['A','48','F1'],
+  unknown:['A','84','F9'],none:['B','84','F1']
+};
+const facts={F1:{well:'A',depth:84},F2:{well:'A',level:18},M1:{well:'B',depth:null}};
+function verify(well,raw,cite,abstain){
+  const expected=well==='A'?'F1':'M1', depth=facts[expected].depth;
+  const fallback=depth===null?'Well B has no recorded depth [M1].':'Well A is '+depth+' m deep [F1].';
+  const reject=why=>['fail','Draft rejected',why,'Fallback from records',fallback];
+  if(depth===null){
+    if(abstain)return ['empty','Correct abstention','The depth field is blank. There is no measurement to cite.','Answer shown',fallback];
+    return ['empty','Abstention required','Well B has no depth measurement. A reading from well A cannot fill that gap.','Fallback from records',fallback];
+  }
+  if(abstain)return reject('The drilling log gives a depth for well A. The evidence supports an answer.');
+  if(!/^\d{1,6}([.,]\d{1,3})?$/.test(raw.trim()))return reject('Enter a single depth in metres with up to three decimal places.');
+  const n=Number(raw.trim().replace(',','.'));
+  if(!cite)return reject('The draft needs a citation. Choose the record that supports this measurement.');
+  if(!Object.hasOwn(facts,cite))return reject('['+cite+'] does not exist in the source records.');
+  const fact=facts[cite];
+  if(fact.well!==well)return reject('['+cite+'] belongs to well '+fact.well+'. The question is about well '+well+'.');
+  if(n!==depth&&n!==facts.F2.level)return reject(n+' m does not appear in either measurement for well A.');
+  if(cite!==expected)return reject('[F2] records the water level, 18 m below ground. The drilling log gives the full depth.');
+  if(n!==fact.depth)return reject('[F1] says '+fact.depth+' m. The '+n+' m reading belongs to the water level in [F2].');
+  return ['pass','Draft accepted','The well, measurement, value and citation all agree.','Answer shown','Well '+well+' is '+n+' m deep ['+cite+'].'];
+}
+let well;
+function update(){
+  const skip=el('skip').checked, cite=el('cite').value, value=el('value').value;
+  el('cite').disabled=el('value').disabled=skip;
+  document.querySelectorAll('[data-case]').forEach(button=>{
+    const [w,v,c]=cases[button.dataset.case];
+    button.setAttribute('aria-pressed',String(!skip&&well===w&&value===v&&cite===c));
+  });
+  document.querySelectorAll('[data-id]').forEach(card=>card.classList.toggle('cited',!skip&&card.dataset.id===cite));
+  const [state,...lines]=verify(well,value,cite,skip);
+  el('result').dataset.type=state;
+  ['decision','reason','route','answer'].forEach((key,index)=>el(key).textContent=lines[index]);
+}
+function setCase(name){
+  const [w,v,c]=cases[name];
+  well=w;
+  el('question').textContent='How deep is well '+well+'?';
+  el('value').value=v;el('cite').value=c;el('skip').checked=false;
+  update();
+}
+document.querySelectorAll('[data-case]').forEach(button=>button.onclick=()=>setCase(button.dataset.case));
+['value','cite','skip'].forEach(id=>el(id).oninput=update);
+setCase('mix');
+</script>
+</body></html>
