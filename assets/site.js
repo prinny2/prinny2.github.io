@@ -16,6 +16,7 @@
   d.title=l==='pt'?ptTitle:enTitle;if(descEl)descEl.content=l==='pt'?ptDesc:enDesc;
   var b=d.getElementById('lang');
   if(b){b.querySelector('.l-en').className='l-en '+(l==='en'?'on':'off');b.querySelector('.l-pt').className='l-pt '+(l==='pt'?'on':'off');}
+  d.querySelectorAll('a[href^="panorama-native.html"]').forEach(function(a){a.setAttribute('href',l==='pt'?'panorama-native.html?lang=pt':'panorama-native.html');});
   setMail(l);
  }
 

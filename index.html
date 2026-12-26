@@ -95,7 +95,22 @@
 <link rel="stylesheet" href="assets/panorama.css">
 <script src="/assets/vf-metrics.js" data-page="home" defer></script>
 <script defer src="/assets/panorama.js"></script>
-</head>
+<style>
+.first-demos{display:grid;gap:9px;margin-top:18px}
+.first-demos a{display:grid;grid-template-columns:clamp(68px,7vw,94px) 1fr auto;gap:13px;align-items:center;padding:9px 14px 9px 9px;border-radius:14px;background:var(--card-solid);border:1px solid var(--line2);text-decoration:none;line-height:1.32;color:var(--ink)}
+.first-demos a:hover,.first-demos a:focus-visible{border-color:var(--agua)}
+.first-demos img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:7px}
+.first-demos b{display:block;font-size:16px}
+.first-demos span span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.first-demos span[aria-hidden]{color:var(--agua);font-size:20px}
+.hero .cta a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:540px){
+ section.hero{padding-top:18px}.hero .lead{font-size:18px;line-height:1.38}
+ .first-demos a{gap:10px;padding:8px;grid-template-columns:64px 1fr auto}
+ .first-demos span span{font-size:13px}.first-demos b{font-size:15px}
+ .hero .cta{margin-top:12px;gap:4px 13px}.hero .cta .btn{padding:11px 12px}
+}
+</style></head>
 <body>
 <a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -110,10 +125,17 @@
 <div class="hero-grid"><div>
 <div class="who"><img src="photo.jpg" alt="Vinícius Freire" width="64" height="64"><div><b>Vinícius Freire</b><span data-pt="Belém, Brasil · UTC−3 · Disponível para trabalho remoto">Belém, Brazil · UTC−3 · Open to remote work</span></div></div>
 <h1 data-pt="Desenvolvedor de &lt;em&gt;IA aplicada&lt;/em&gt;">Applied <em>AI</em> Engineer</h1>
-<p class="lead" data-pt="Desenvolvo sistemas em Python que leem documentos digitalizados, conferem as respostas da IA e encaminham casos duvidosos para revisão.">I build Python systems that read scanned documents, check AI answers against the source and flag uncertain results for review.</p>
-<p class="scope" data-pt="Criei a Orquestra para processar &lt;strong&gt;8.099 PDFs&lt;/strong&gt; de poços brasileiros. Cada valor mantém a referência ao arquivo, à página e ao trecho de origem.">I built Orquestra to process <strong>8,099 PDFs</strong> of Brazilian well records. Each value links back to its file, page and source text.</p>
-<div class="cta"><a class="btn p" data-evt="open_demo" href="demos/source-audit/" data-pt="Comparar as leituras de OCR →">Compare two OCR readings →</a><a href="vinicius-freire-resume.pdf" data-pt="Currículo">Resume</a><a href="#contact" data-pt="Contato">Contact</a></div>
-<div class="work-links"><a href="#demos" data-pt="Ver as 10 demos ↓">All 10 demos ↓</a><a href="#panorama" data-pt="Simular o Panorama ↓">Try Panorama ↓</a><a href="https://resonanza.com.br/atlas/" data-evt="open_atlas" data-pt="Explorar o Atlas ↗">Explore the Water Atlas ↗</a></div>
+<p class="lead" data-pt="Desenvolvo APIs em Python e sistemas de IA que mostram de onde veio cada resposta.">I build Python APIs and AI systems that show where each answer came from.</p>
+<p class="scope" data-pt="Na ResonAnza, criei a Orquestra para extrair dados de &lt;strong&gt;8.099 PDFs&lt;/strong&gt; de poços brasileiros. Dá para conferir cada valor na página original.">At ResonAnza, I built Orquestra to extract data from <strong>8,099 PDFs</strong> about Brazilian wells. You can trace each value back to the page it came from.</p>
+<div class="first-demos">
+<a href="panorama-native.html" data-evt="open_demo">
+<img width="94" height="61" src="assets/panorama-trace.jpg" alt="">
+<span><b>Panorama</b><span data-pt="Desligue o Mac na simulação. O que para de funcionar?">Switch off the Mac in a simulation. What breaks?</span></span><span aria-hidden="true">→</span></a>
+<a href="demos/answer-check/" data-evt="open_demo">
+<img width="94" height="61" src="demos/answer-check/preview.jpg" alt="">
+<span><b data-pt="Verificação de respostas · EN">AI answer check</b><span data-pt="A fonte citada confirma a resposta da IA?">Does the cited passage support the answer?</span></span><span aria-hidden="true">→</span></a>
+</div>
+<div class="cta"><a class="btn p" href="mailto:vpaes.freire02@gmail.com" data-pt="Fale comigo ↗">Email me ↗</a><a href="vinicius-freire-resume.pdf" data-pt="Currículo">Résumé</a><a href="https://github.com/prinny2">GitHub</a><a href="#demos" data-pt="10 demos ↓">10 demos ↓</a></div>
 </div>
 <article class="sample card" aria-labelledby="sample-title">
 <span class="eyebrow" data-pt="Acervo público da ANP · Laudo de 1983">ANP public archive · 1983 lab report</span>
