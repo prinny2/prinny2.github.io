@@ -50,9 +50,10 @@ a,button{color:#80ffd6;text-underline-offset:4px}header button{background:none;b
 <footer><span data-pt="Simulação fictícia baseada no meu app para macOS.">Fictional pipeline based on my macOS app.</span><a href="./#demos" data-pt="Ver mais demos →">Explore my other demos →</a><a href="https://www.linkedin.com/in/viniciuspaesfreire/" data-pt="Fale comigo no LinkedIn →">Talk to me on LinkedIn →</a></footer>
 </main><script>
 const translations = [...document.querySelectorAll('[data-pt]')].map(el=>[el,el.textContent]);
-document.getElementById('lang').onclick=()=>{
- const pt=document.documentElement.lang==='en';
+function setLanguage(pt){
  document.documentElement.lang=pt?'pt-BR':'en';
  for (const [el,en] of translations) el.textContent=pt?el.dataset.pt:en;
-};
+}
+document.getElementById('lang').onclick=()=>setLanguage(document.documentElement.lang==='en');
+setLanguage(new URLSearchParams(location.search).get('lang')==='pt');
 </script></body></html>
