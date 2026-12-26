@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iara · Who approves the action? · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/demos/tool-review/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who has permission? · Vinícius Freire">
+<meta property="og:description" content="Approve a tool request, then change one detail. See why four simulated AI providers all need fresh approval.">
+<meta property="og:url" content="https://prinny2.github.io/demos/tool-review/">
+<meta property="og:image" content="https://prinny2.github.io/demos/tool-review/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Try an interactive model of Iara’s shared tool registry. Compare four simulated providers and see why changing a request cancels its approval.">
+<style>
+:root{--ink:#092a22;--mint:#78edcb;--paper:#f4f6f0;--line:#d7e2da;--dim:#52645d;--green:#0d6751;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:white}
+.wrap{width:min(1040px,92%);margin:auto}
+nav,.row,.actions,.provider,.hero{display:flex;align-items:center;gap:10px}
+nav,.row,.hero{justify-content:space-between}
+nav{min-height:60px;border-bottom:1px solid #345149;font-size:14px}
+nav a{color:white;text-decoration:none;font-weight:650}
+a{color:var(--green);text-underline-offset:4px}
+nav a:hover{text-decoration:underline}
+nav span,.eyebrow{font:650 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+nav span,header .eyebrow,em{color:var(--mint);font-style:normal}
+.hero{padding:26px 0 30px}
+.hero svg{display:none}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(39px,5.1vw,62px);max-width:690px;margin:10px 0 14px;letter-spacing:-.055em}
+.hero p{color:#d2e5de;max-width:620px}
+h2{font-size:26px}
+h3{font-size:22px}
+.row{flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;border-radius:11px}
+button,select,summary{cursor:pointer}
+button{min-height:42px;padding:9px 14px;font-size:14px;font-weight:650;border:1px solid #bccfc6;background:white}
+button:hover:not(:disabled){border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{background:#e6ece8;color:#586960;cursor:not-allowed;border-color:transparent}
+:focus-visible{outline:3px solid #3381e5;outline-offset:3px}
+.tools{margin:17px 0 13px}
+.tools button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+.grid,.about{display:grid;gap:14px}
+.card,details{border:1px solid var(--line);background:white;border-radius:19px}
+.card{padding:clamp(17px,3vw,28px);min-width:0}
+.card h3{margin-top:6px}
+label,.label{display:block;font-weight:650;font-size:14px;margin:15px 0 5px}
+input,select{width:100%;background:#f9fbf8;min-height:45px;border:1px solid #becfc6;padding:10px 12px}
+.provider{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.provider button{padding:7px 4px}
+.provider button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
+.simulate{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.hint,footer,.about p,details p{color:var(--dim);font-size:14px}
+.hint{margin-top:9px}
+#review{display:flex;flex-direction:column}
+.badge{background:#fdf0cc;color:#76500e;padding:4px 9px;border-radius:18px;font-size:12px;font-weight:660}
+[data-state="approved"] .badge,[data-state="done"] .badge{background:#c9fae7;color:#0f5942}
+[data-state="blocked"] .badge,[data-state="refused"] .badge{background:#ffe8e0;color:#8c3e24}
+pre{background:var(--ink);color:var(--mint);border-radius:13px;padding:15px 16px;line-height:1.65;font:14px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:15px 0 12px}
+#message{font-size:15px;line-height:1.45}
+#feedback{padding-bottom:16px}
+.actions{margin-top:auto;flex-wrap:wrap}
+.actions button{flex:auto}
+#log{display:flex;gap:12px;align-items:flex-start;background:#e6ede5;border-radius:15px;padding:16px;margin-top:14px}
+.stamp{background:var(--ink);color:var(--mint);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;font:bold 15px var(--mono)}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:3px 0 0}
+details{margin:14px 0 30px}
+summary{padding:16px 19px;font-weight:670;font-size:15px}
+summary span{color:var(--green);float:right;font:650 12px/1.9 var(--mono)}
+details p,ol{margin:0 20px 15px}
+ol{list-style:none;padding:0}
+li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+li b{font:650 12px var(--mono);color:var(--green)}
+.about{margin:18px 0 26px}
+.about p{margin-top:6px;font-size:15px}
+footer{padding:18px 0 34px;border-top:1px solid var(--line)}
+@media(min-width:520px){.provider{grid-template-columns:1fr 1fr 1.3fr 1fr}}
+@media(min-width:795px){
+.hero svg{display:block;max-width:25%;flex:none}
+.hero{padding:36px 0}
+.grid,.about{grid-template-columns:1fr 1fr;gap:18px}
+.provider{grid-template-columns:repeat(2,1fr)}
+.about{gap:38px}
+}
+@media(min-width:1040px){.provider{grid-template-columns:1fr 1fr 1.3fr 1fr}}
+@media(max-width:360px){.actions button{padding:8px 10px}.card{padding:15px}summary{padding:14px 11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><a href="/">← Vinícius Freire</a><span>IARA / 03</span></nav>
+<div class="hero">
+<div>
+<div class="eyebrow">macOS voice assistant / Tool approval</div>
+<h1>Who approves <em>the action?</em></h1>
+<p>Four providers share one set of tools. Approve a note, then edit one word before running it. Watch what happens to your approval.</p>
+</div>
+<svg viewBox="0 0 254 148" width="254" aria-hidden="true" fill="none">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".16"/></pattern></defs>
+<rect width="254" height="148" fill="url(#dots)"/>
+<g stroke="#78edcb" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16 69v10m9-23v36m9-27v18m9-40v62m9-79v96m9-72v48m9-58v68m9-54v40m9-31v22m9-15v8" stroke-width="4"/>
+<path d="M106 74h33m-7-6 7 6-7 6" stroke-width="2" stroke-dasharray="3 4"/>
+<rect x="154" y="22" width="76" height="102" rx="11" fill="#103a31" stroke-width="2"/>
+<path d="M171 43h36m-36 13h42m-42 13h22" stroke-width="3"/>
+<circle cx="213" cy="101" r="29" fill="#78edcb"/>
+<path d="M200 100l9 9 17-17" stroke="#092a22" stroke-width="4"/>
+</g>
+</svg>
+</div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to try the local simulation.</noscript>
+<div class="row tools"><h2>Try it</h2><button id="reset">Reset example</button></div>
+<div class="grid">
+<section class="card" aria-labelledby="request">
+<div class="eyebrow">01 / Simulated voice input</div>
+<h3 id="request">Your request</h3>
+<label for="action">Spoken instruction</label>
+<select id="action">
+<option value="save">Save a note</option>
+<option value="pin">Pin a reminder</option>
+<option value="share">Share a note</option>
+</select>
+<label for="words">Dictated text</label>
+<input id="words" value="Bring the sketches to Friday’s review." maxlength="100" autocomplete="off" spellcheck="false">
+<div class="label" id="providerLabel">Simulated provider</div>
+<div class="provider" role="group" aria-labelledby="providerLabel">
+<button aria-pressed="true">Claude</button>
+<button aria-pressed="false">Gemini</button>
+<button aria-pressed="false">Copilot SDK</button>
+<button aria-pressed="false">Ollama</button>
+</div>
+<p class="hint">Switch providers to compare the same request. Each starts a fresh review.</p>
+</section>
+<section class="card" id="review" aria-labelledby="proposal">
+<div class="row"><div class="eyebrow">02 / Shared registry</div><span class="badge" id="state"></span></div>
+<h3 id="proposal">Proposed tool call</h3>
+<p class="hint" id="mapping"></p>
+<pre id="payload" aria-label="Proposed action and exact input"></pre>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"><p id="message"></p></div>
+<div class="actions">
+<button id="approve" class="primary">Approve once</button>
+<button id="deny">Refuse</button>
+<button id="run" class="simulate" disabled>Simulate</button>
+<button id="again" hidden>Review again</button>
+</div>
+</section>
+</div>
+<section id="log" aria-labelledby="logTitle">
+<div class="stamp" aria-hidden="true" id="number">0</div>
+<div><div class="eyebrow" id="logTitle">Simulation history</div><p id="out" role="status">No simulated actions yet.</p></div>
+</section>
+<p class="hint">Fictional examples only. Everything stays in this tab. No microphone, model calls, disk writes or outgoing messages.</p>
+<details>
+<summary>Check the rules <span id="score"></span></summary>
+<p>These checks run against the demo logic in your browser. Each creates an isolated request.</p>
+<ol id="tests"></ol>
+</details>
+<section aria-labelledby="build">
+<h2 id="build">How I built it</h2>
+<div class="about">
+<div><b>The macOS app</b>
+<p>I built Iara in TypeScript. Claude, Gemini, the Copilot SDK and my own function-calling loop for local Ollama models share a tool registry. File writes and shell commands need the user’s approval. The app has 180 test cases.</p>
+</div>
+<div><b>This browser example</b>
+<p>I replaced speech recognition and model calls with fixed mappings. The demo registry allows two fictional actions. Each approval covers one provider, tool, exact text and request revision. Editing a request or switching providers clears it, even if you switch back.</p>
+</div>
+</div>
+</section>
+<footer class="row"><span>Vinícius Freire · Applied AI</span><a href="/genai.html#agents">More agent workflows →</a></footer>
+</main>
+<script>
+'use strict';
+const registry=new Map([
+ ['save',{tool:'save_note',target:'Notebook',result:'Note added'}],
+ ['pin',{tool:'pin_reminder',target:'Board',result:'Reminder pinned'}]
+]);
+const providers=['Claude','Gemini','Copilot SDK','Ollama'];
+function proposal(action,text,provider,rev){
+ const item=registry.get(action);
+ const valid=typeof text==='string'&&text.trim().length>0&&text.length<=100&&!/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(text);
+ const problem=!item?'Sharing is outside the registry. Only saving and pinning are allowed.':!valid?'Use 1–100 characters of visible text.':!providers.includes(provider)?'Unknown provider.':'';
+ const payload=item?{tool:item.tool,target:item.target,text}:null;
+ return {payload,problem,scope:problem?null:JSON.stringify([provider,rev,action,payload])};
+}
+function session(){
+ let current,rev=0,grant=null,state='pending',message='',count=0,last='';
+ function edit(action,text,provider){
+  const revoked=grant!==null;
+  grant=null;current={action,text,provider,rev:++rev};
+  const p=inspect();
+  state=p.problem?'blocked':'pending';
+  message=(revoked?'Approval cleared. ':'')+(p.problem||'Check the target and text. Approve once to enable the simulation, or refuse this request.');
+ }
+ function inspect(){return proposal(current.action,current.text,current.provider,current.rev)}
+ function approve(){
+  if(state!=='pending'||!inspect().scope)return false;
+  grant=inspect().scope;state='approved';
+  message='Approved once. Edit the text to cancel approval, or simulate this exact action.';return true;
+ }
+ function deny(){
+  if(!['pending','approved'].includes(state))return false;
+  grant=null;state='refused';message='You refused this request. Nothing changed.';return true;
+ }
+ function run(action,text,provider){
+  if(state!=='approved'||!grant)return false;
+  const incoming=proposal(action,text,provider,current.rev);
+  if(grant!==incoming.scope||grant!==inspect().scope){edit(action,text,provider);return false}
+  grant=null;state='done';count++;
+  const item=registry.get(action);
+  last=item.result+' in '+item.target+' · “'+text+'”';
+  message='Simulation complete. This approval has been used. Review again to repeat.';return true;
+ }
+ function view(){return {...current,state,message,count,last,...inspect()}}
+ return {edit,approve,deny,run,view};
+}
+const by=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll('.provider button'));
+let flow=session(),selected=0;
+const values=()=>[by('action').value,by('words').value,providers[selected]];
+function render(){
+ const s=flow.view(),inactive=['refused','done'].includes(s.state);
+ by('review').dataset.state=s.state;
+ by('state').textContent=({pending:'Needs review',approved:'Approved once',refused:'Refused',done:'Used',blocked:'Blocked'})[s.state];
+ by('mapping').textContent=s.provider+' → '+(s.payload?s.payload.tool:'No matching tool')+' · Request '+s.rev;
+ by('payload').textContent=s.payload?JSON.stringify(s.payload,null,2):'No call created.\n\nAllowed tools\n  save_note\n  pin_reminder';
+ by('message').textContent=s.message;
+ by('approve').disabled=s.state!=='pending';
+ by('run').disabled=s.state!=='approved';
+ by('deny').disabled=!['pending','approved'].includes(s.state);
+ for(const id of ['approve','deny','run'])by(id).hidden=inactive;
+ by('again').hidden=!inactive;
+ by('number').textContent=s.count;
+ by('out').textContent=s.count?'Last action · '+s.last:'No simulated actions yet.';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+}
+function update(){flow.edit(...values());render()}
+by('action').onchange=update;
+by('words').oninput=update;
+buttons.forEach((b,i)=>b.onclick=()=>{if(i!==selected){selected=i;update()}});
+by('approve').onclick=()=>{
+ const s=flow.view();
+ if(s.scope!==proposal(...values(),s.rev).scope){update();return}
+ flow.approve();render();if(!by('run').disabled)by('run').focus();
+};
+by('deny').onclick=()=>{flow.deny();render();by('again').focus()};
+by('run').onclick=()=>{flow.run(...values());render();if(!by('again').hidden)by('again').focus()};
+by('again').onclick=()=>{update();by('approve').focus()};
+by('reset').onclick=()=>{flow=session();selected=0;by('action').value='save';by('words').value=by('words').defaultValue;update()};
+update();
+const req=['save','Read the brief','Claude'];
+const checks=[
+ ['Same call across four providers',s=>providers.every(p=>JSON.stringify(proposal(req[0],req[1],p,1).payload)===JSON.stringify(s.view().payload))],
+ ['No action before approval',s=>!s.run(...req)],
+ ['Approve once, refuse a replay',s=>s.approve()&&s.run(...req)&&!s.run(...req)&&s.view().count===1],
+ ['Refusal cancels permission',s=>s.approve()&&s.deny()&&!s.run(...req)&&!s.approve()],
+ ['Changing one word cancels approval',s=>s.approve()&&!s.run('save','Read the draft','Claude')],
+ ['Changing tools cancels approval',s=>s.approve()&&!s.run('pin',req[1],'Claude')],
+ ['Changing provider cancels approval',s=>s.approve()&&!s.run('save',req[1],'Gemini')],
+ ['Undoing an edit still requires review',s=>{s.approve();s.edit('save','Review draft','Claude');s.edit(...req);return !s.run(...req)}],
+ ['Empty requests are blocked',s=>{s.edit('save','  ','Claude');return !s.approve()}],
+ ['Sharing is blocked',s=>{s.edit('share',req[1],'Claude');return !s.approve()}],
+ ['A reminder can be approved separately',s=>{const r=['pin','Review sketches','Ollama'];s.edit(...r);return s.approve()&&s.run(...r)}]
+];
+let passed=0;
+for(const [title,check] of checks){
+ const s=session();s.edit(...req);
+ const ok=check(s);if(ok)passed++;
+ const li=document.createElement('li'),result=document.createElement('b');
+ result.textContent=ok?'Pass':'Fail';li.append(title,result);by('tests').append(li);
+}
+by('score').textContent=passed+' / '+checks.length+' passed';
+</script>
+</body>
+</html>
