@@ -65,7 +65,7 @@
     const panorama = page === 'home' && origin === hosts[0];
     if (panorama) {
       document.addEventListener('change', e => {
-        if (!e.isTrusted || used || !active() || e.target.id !== 'mac-off') return;
+        if (!e.isTrusted || used || !active() || !['mac-off','worker-cloud','sync-cloud'].includes(e.target.id)) return;
         used = true;
         view();
         send('interact');

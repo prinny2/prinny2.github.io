@@ -94,6 +94,7 @@
 </style>
 <link rel="stylesheet" href="assets/panorama.css">
 <script src="/assets/vf-metrics.js" data-page="home" defer></script>
+<script defer src="/assets/panorama.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
@@ -180,19 +181,25 @@
 <div>
 <span class="eyebrow">Panorama · macOS · Swift + Metal</span>
 <h2 id="pw-title" data-pt="E se eu desligar o Mac?">What stops when I shut down my Mac?</h2>
-<p data-pt="Criei o Panorama para visualizar quais serviços dependem do meu Mac. Desligue o computador nesta simulação para ver o que continua funcionando na nuvem. Os serviços aqui são fictícios.">I built Panorama to map which services depend on my Mac. Switch it off in this browser simulation to see what keeps running in the cloud. The services here are fictional.</p>
+<p data-pt="Criei o Panorama para visualizar quais serviços dependem do meu Mac. Nesta simulação, os documentos chegam à nuvem. Como manter o site atualizado com o Mac desligado? Mova uma tarefa por vez. Os serviços são fictícios.">I built Panorama to map which services depend on my Mac. In this simulation, scans arrive in cloud storage. Can you keep the site up to date with the Mac off? Try moving one job at a time. All services here are fictional.</p>
 <a href="demos/tool-review/#terminal" data-evt="open_demo" data-pt="Testar a aprovação de comandos da Iara →">Try Iara’s command review →</a>
 </div>
 <div class="sim"><label><input id="mac-off" type="checkbox" aria-controls="mac-states"><span data-pt="Simular o Mac desligado">Simulate Mac shutdown</span></label>
+<div class="moves">
+<label><input type="checkbox" id="worker-cloud"><span data-pt="OCR na nuvem">Move OCR to cloud</span></label>
+<label><input type="checkbox" id="sync-cloud"><span data-pt="Sincronização na nuvem">Move sync to cloud</span></label>
+</div>
 <div id="mac-states" aria-live="polite" aria-atomic="true">
 <ul>
-<li><span data-pt="OCR local">Local OCR worker</span><b><span class="up" data-pt="Ativo">Running</span><span class="down" data-pt="Parado">Stopped</span></b></li>
-<li><span data-pt="Sincronização local">Local sync job</span><b><span class="up" data-pt="Ativa">Running</span><span class="down" data-pt="Pausada">Paused</span></b></li>
+<li><span data-pt="Leitura por OCR">OCR worker</span><b id="ocr-state">Mac · Running</b></li>
+<li><span data-pt="Sincronização">Sync job</span><b id="sync-state">Mac · Running</b></li>
 <li><span data-pt="API na nuvem">Cloud API</span><b data-pt="Ativa">Running</b></li>
 <li><span data-pt="Site publicado">Published site</span><b data-pt="No ar">Online</b></li>
+<li><span data-pt="Dados exibidos">Displayed data</span><b id="fresh">Current</b></li>
 </ul>
-<small><span class="up" data-pt="O Mac lê os novos documentos e envia os resultados para a API.">The Mac reads new scans and syncs the results to the API.</span><span class="down" data-pt="O site ainda mostra o último resultado. Novos documentos aguardam o Mac ligar.">The site still serves the last result. New scans have to wait for the Mac.</span></small>
-</div></div></article>
+<small id="explain">New scans reach the site. Switch off the Mac to test this setup.</small>
+</div><button type="button" id="pw-reset" data-pt="Reiniciar">Reset simulation</button>
+</div></article>
 </div></section>
 <section id="projects" class="alt"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Projetos selecionados">Selected projects</span><h2 data-pt="Como verifico os &lt;em&gt;resultados&lt;/em&gt;">How I check the <em>results</em></h2></div>

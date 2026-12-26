@@ -12,3 +12,12 @@
 #panorama .sim .down,#panorama .sim:has(:checked) .up{display:none}
 #panorama .sim:has(:checked) .down{display:inline;color:#ffc48e}
 @media(max-width:800px){#panorama{grid-template-columns:1fr}#panorama .sim{padding:14px}}
+#panorama .sim b[data-status="wait"]{color:#ffbd8b}
+#panorama .sim .moves{display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid #396258;border-bottom:1px solid #396258}
+#panorama .sim .moves label{font-size:13px;font-weight:500;gap:8px}
+#panorama .sim input{flex-shrink:0}
+#panorama .sim .moves input{width:17px;height:17px}
+#panorama .sim button{background:none;color:#9ff5cd;cursor:pointer;font:inherit;border:none;text-decoration:underline;padding:10px 0}
+#panorama .sim li:last-child{font-size:16px;font-weight:600}
+#panorama .sim li:last-child b{font-size:16px}
+#panorama .sim small{min-height:4.5em}
