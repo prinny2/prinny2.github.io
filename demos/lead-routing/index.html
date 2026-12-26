@@ -215,9 +215,12 @@ $('reset').onclick=()=>load(cases[selected]);
 document.querySelector('form').oninput=display;
 document.querySelector('form').onsubmit=e=>e.preventDefault();
 $('copy').onclick=async()=>{
+ if($('copy').disabled)return;
+ $('copy').disabled=true;
  const text=packet;
  try{await navigator.clipboard.writeText(text);if(packet===text)$('notice').textContent='Copied to clipboard.'}
  catch{if(packet!==text)return;$('notice').textContent='Select and copy the handoff below.';$('manual').value=text;$('manual').hidden=false;$('manual').select()}
+ finally{$('copy').disabled=false}
 };
 const tests=[
  ['Exact acceptance boundary','site',5000,4,'yes','accept'],
