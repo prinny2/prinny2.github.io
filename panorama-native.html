@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panorama · How I pick up where I left off | Vinícius Freire</title>
+<meta name="description" content="Walk through three views from my native macOS app and trace a missing update from a document to a dashboard.">
+<link rel="canonical" href="https://prinny2.github.io/panorama-native.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Panorama · How I pick up where I left off">
+<meta property="og:description" content="The dashboard loads. The latest record is missing. Follow the trail with me in three views from my Mac app.">
+<meta property="og:url" content="https://prinny2.github.io/panorama-native.html">
+<meta property="og:image" content="https://prinny2.github.io/assets/panorama-trace.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="2260"><meta property="og:image:height" content="1470">
+<meta property="og:image:alt" content="Panorama highlights the path through Review, Sync and the cloud API to the dashboard.">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="assets/vf-metrics.js" data-page="home"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071615;color:#f3f9f7;font:17px/1.55 system-ui,sans-serif}
+main{width:min(94%,1400px);margin:auto}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer{padding:20px 0;font-size:15px}
+a,small{color:#87f7d4;text-underline-offset:4px}button,label{cursor:pointer;border-radius:9px;border:1px solid #35635c;color:#dcfff5;background:#0a201d;padding:10px 13px;font:600 14px/1.4 system-ui}
+article{border-block:1px solid #294340;padding:clamp(20px,4vw,60px) 0;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:3vw}
+h1{font-size:clamp(38px,4vw,66px);line-height:1.04;letter-spacing:-.048em;margin:16px 0}
+small{font:600 13px/1.5 monospace;letter-spacing:.075em}p,figcaption{color:#c6d9d5}figure{margin:0;min-width:0}img{display:block;width:100%;height:auto;border-radius:12px;background:#050809}
+nav{justify-content:start;margin-bottom:12px;gap:6px}label{position:relative}input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(:checked){background:#88f4d1;color:#051a15}label:focus-within,button:focus-visible,a:focus-visible{outline:3px solid #f6bb60;outline-offset:3px}
+figcaption{margin-top:12px;font-size:16px;min-height:3.1em}aside{padding-block:26px;width:min(100%,810px)}h2{font-size:25px;letter-spacing:-.025em;margin:0}footer{border-top:1px solid #294340}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:15px}main{width:min(92%,720px)}p{margin:10px 0}header{padding:12px 0}nav{display:grid;grid-template-columns:repeat(3,1fr)}label{display:grid;place-items:center;text-align:center;height:100%;padding:9px 2px;font-size:13px;min-height:44px}}
+</style></head><body>
+<main>
+<header><a href="./">← Vinícius Freire</a><button type="button" id="lang">Português</button></header>
+<article><div>
+<small>PANORAMA / macOS · SWIFT + METAL</small>
+<h1 data-pt="Como retomo o fio da meada">How I pick up where I left off</h1>
+<p data-pt="Criei o Panorama para me situar quando volto a um projeto. Imagine que o painel abre, mas o último documento que você revisou ainda não apareceu. Onde você olharia primeiro?">I built Panorama to get my bearings when I switch projects. Say the dashboard loads, but the document you just reviewed is missing. Where would you look first?</p>
+<small data-pt="Três imagens do grafo nativo · Dados fictícios">Three native graph renders · Sample data</small>
+</div>
+<figure>
+<nav aria-label="Panorama">
+<label><input type="radio" id="pw-map" name="view" value="0"><span data-pt="Mapa geral">Full map</span></label>
+<label><input type="radio" id="pw-sync" name="view" value="1" checked><span data-pt="Seguir Sync">Trace Sync</span></label>
+<label><input type="radio" id="pw-off" name="view" value="2"><span data-pt="Mac offline">Mac offline</span></label>
+</nav>
+<a id="full" href="assets/panorama-trace.jpg" target="_blank" rel="noopener"><img src="assets/panorama-trace.jpg" width="2260" height="1470" alt="Sync connects Review to the cloud API and the dashboard."></a>
+<figcaption aria-live="polite">Sync sends reviewed records to the cloud API. The highlighted path shows how those records reach the dashboard.</figcaption>
+<a id="zoom" href="assets/panorama-trace.jpg" target="_blank" rel="noopener" data-pt="Abrir imagem em tamanho original ↗">Open full-size image ↗</a>
+</figure></article>
+<aside><h2 data-pt="O que eu confiro em seguida">What I check next</h2>
+<p data-pt="No Terminal, confiro o último registro enviado pelo Sync. No Chrome DevTools, abro a aba Network e comparo esse registro com a resposta da API. Se eu delegar uma revisão a um agente na Azure, consigo fazer uma pergunta específica. O que acontece quando o Sync para depois da revisão?">In Terminal, I check the last record Sync sent. In Chrome DevTools, I open the Network tab and compare that record with the API response. If I ask an agent on Azure for a review, I can give it a specific question. What happens if Sync stops just after a review?</p>
+</aside>
+<footer><a href="panorama.html" data-pt="Testar outra configuração no simulador →">Try a different setup in the simulator →</a><a href="https://www.linkedin.com/in/viniciuspaesfreire/">LinkedIn ↗</a></footer></main>
+<script>
+const captions=[
+['The public site has two paths into it. Builds delivers the code. The cloud API supplies the records. Which one would explain a missing document?','O site recebe o código de Builds e os registros da API na nuvem. Qual desses caminhos explicaria o documento ausente?'],
+['Sync sends reviewed records to the cloud API. The highlighted path shows how those records reach the dashboard.','O Sync envia os registros revisados à API na nuvem. O caminho iluminado mostra como eles chegam ao painel.'],
+['In this scenario, five local jobs stop. The dashboard can still display saved records, but new ones get stuck before they reach the API.','Neste cenário, cinco tarefas locais param. O painel ainda pode mostrar registros salvos, mas os novos ficam pelo caminho antes de chegar à API.']
+];
+const q=s=>document.querySelector(s), lang=q('#lang'), translations=[...document.querySelectorAll('[data-pt]')].map(e=>[e,e.textContent,e.dataset.pt]);
+let pt=new URLSearchParams(location.search).get('lang')==='pt';
+function show(){
+ const i=Number(q('input:checked').value),url='assets/panorama-'+['wiring','trace','off'][i]+'.jpg';
+ q('#zoom').href=q('#full').href=q('img').src=url;
+ q('figcaption').textContent=captions[i][+pt];
+ q('img').alt=[['All thirteen services','Os treze serviços'],['Sync and its dependencies','Sync e suas dependências'],['Five stopped jobs','Cinco tarefas paradas']][i][+pt];
+}
+function translate(){
+ document.documentElement.lang=pt?'pt-BR':'en';
+ for(const [e,en,br] of translations)e.textContent=pt?br:en;
+ lang.textContent=pt?'English':'Português';
+ q('footer a').href='panorama.html?lang='+(pt?'pt':'en');show();
+}
+lang.onclick=()=>{pt=!pt;translate()};q('nav').onchange=show;translate();
+</script></body></html>

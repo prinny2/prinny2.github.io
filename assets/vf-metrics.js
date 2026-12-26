@@ -61,11 +61,11 @@
     });
     document.addEventListener('vf-preference',e=>{off=e.detail;remember()});
   } else {
-    // The inline Panorama simulator lives on the portfolio home page.
+    // Count the first intentional change in the Panorama gallery or simulator.
     const panorama = page === 'home' && origin === hosts[0];
     if (panorama) {
       document.addEventListener('change', e => {
-        if (!e.isTrusted || used || !active() || !['mac-off','worker-cloud','sync-cloud'].includes(e.target.id)) return;
+        if (!e.isTrusted || used || !active() || !['mac-off','worker-cloud','sync-cloud','pw-map','pw-sync','pw-off'].includes(e.target.id)) return;
         used = true;
         view();
         send('interact');
