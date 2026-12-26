@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panorama · Can you keep the data current? | Vinícius Freire</title>
+<meta name="description" content="Switch off the Mac, move the jobs and see what breaks in a simulated document pipeline.">
+<link rel="canonical" href="https://prinny2.github.io/panorama.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panorama · Can you fix it with the Mac off?">
+<meta property="og:description" content="Try the interactive architecture challenge by Vinícius Freire.">
+<meta property="og:url" content="https://prinny2.github.io/panorama.html">
+<meta property="og:image" content="https://prinny2.github.io/assets/panorama-challenge.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A scan reaches cloud storage. The Mac is off, so both OCR and sync stop while the website stays online.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/panorama.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#05191a radial-gradient(#173230 1px,transparent 1px) 0 0/24px 24px;color:#effff9;font:16px/1.48 system-ui,sans-serif;--line2:#2c514c;--mut:#bfd4cf}
+main{max-width:1120px;width:94%;margin:auto;padding:25px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+a,button{color:#80ffd6;text-underline-offset:4px}header button{background:none;border:1px solid #418477;padding:10px 13px;border-radius:18px;font-weight:600;cursor:pointer}
+#panorama{background:#092321;margin:20px 0}h1{font-size:clamp(30px,4vw,55px);letter-spacing:-.04em;line-height:1.06;margin:14px 0}strong{font:600 14px monospace;color:#80ffcc;letter-spacing:2px}footer{font-size:14px}
+@media(max-width:800px){main{max-width:580px;padding:12px 0}#panorama{margin:12px 0;padding:13px;gap:12px}#panorama p{margin:0;font-size:15px}#panorama .sim li{padding:7px 0}#panorama .sim .moves{gap:0 12px}#panorama .sim label{font-size:14px}h1{margin:8px 0}header{font-size:14px}}
+</style>
+<script defer src="assets/panorama.js"></script>
+<script defer src="assets/vf-metrics.js" data-page="home"></script></head>
+<body><main>
+<header><a href="./">Vinícius Freire</a><button id="lang" type="button" data-pt="English">Português</button></header>
+<article id="panorama" aria-labelledby="pw-title"><div>
+<strong>PANORAMA / SWIFT + METAL</strong>
+<h1 id="pw-title" data-pt="O site está no ar. E os dados?">The site is live. Is the data fresh?</h1>
+<p data-pt="Um novo documento chegou à nuvem. Desligue o Mac na simulação. Quais tarefas precisam mudar para que o site mostre o novo resultado?">A new scan just landed in cloud storage. Switch off the Mac in this simulation. Which jobs have to move for the new result to reach the site?</p>
+</div><div class="sim"><label><input id="mac-off" type="checkbox" aria-controls="mac-states"><span data-pt="Simular o Mac desligado">Simulate Mac shutdown</span></label>
+<div class="moves">
+<label><input type="checkbox" id="worker-cloud"><span data-pt="OCR na nuvem">Move OCR to cloud</span></label>
+<label><input type="checkbox" id="sync-cloud"><span data-pt="Sincronização na nuvem">Move sync to cloud</span></label>
+</div>
+<div id="mac-states" aria-live="polite" aria-atomic="true">
+<ul>
+<li><span data-pt="Leitura por OCR">OCR worker</span><b id="ocr-state">Mac · Running</b></li>
+<li><span data-pt="Sincronização">Sync job</span><b id="sync-state">Mac · Running</b></li>
+<li><span data-pt="API na nuvem">Cloud API</span><b data-pt="Ativa">Running</b></li>
+<li><span data-pt="Site publicado">Published site</span><b data-pt="No ar">Online</b></li>
+<li><span data-pt="Dados exibidos">Displayed data</span><b id="fresh">Current</b></li>
+</ul>
+<small id="explain">New scans reach the site. Switch off the Mac to test this setup.</small>
+</div><button type="button" id="pw-reset" data-pt="Reiniciar">Reset simulation</button>
+</div></article>
+<footer><span data-pt="Simulação fictícia baseada no meu app para macOS.">Fictional pipeline based on my macOS app.</span><a href="./#demos" data-pt="Ver mais demos →">Explore my other demos →</a><a href="https://www.linkedin.com/in/viniciuspaesfreire/" data-pt="Fale comigo no LinkedIn →">Talk to me on LinkedIn →</a></footer>
+</main><script>
+const translations = [...document.querySelectorAll('[data-pt]')].map(el=>[el,el.textContent]);
+document.getElementById('lang').onclick=()=>{
+ const pt=document.documentElement.lang==='en';
+ document.documentElement.lang=pt?'pt-BR':'en';
+ for (const [el,en] of translations) el.textContent=pt?el.dataset.pt:en;
+};
+</script></body></html>
