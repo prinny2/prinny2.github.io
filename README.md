@@ -8,6 +8,7 @@ The examples run in a browser without an API key or a login. The document audit 
 
 | Demo | Try this |
 | --- | --- |
+| [Panorama](https://prinny2.github.io/panorama-native.html?utm_source=github) | Trace Sync in the native macOS captures, then try the [shutdown simulation](https://prinny2.github.io/panorama.html?utm_source=github) with fictional data. |
 | [Source audit](https://prinny2.github.io/demos/source-audit/?utm_source=github) | Compare two readings with the second unit on a scanned page. |
 | [Answer check](https://prinny2.github.io/demos/answer-check/?utm_source=github) | Test a valid citation attached to the wrong measurement. |
 | [Tool approval](https://prinny2.github.io/demos/tool-review/?utm_source=github) | Edit the input after approval. |
@@ -29,4 +30,4 @@ Run `python3 -m unittest discover -s tests -v` and `node --test tests/traffic.cj
 
 ## Privacy
 
-The hosted pages count visible loads by broad source. Each demo counts its first control action per load. The homepage tracks the Panorama switch separately. No form values or full referring URLs are sent to the counters. A random per-load value handles duplicate events. The analytics code honors Do Not Track, Global Privacy Control and the opt-out on the page. Local runs and links with `?test=1` are excluded. Counts describe activity, not individual people.
+The hosted pages count visible loads by broad source. Each demo counts its first control action per load. The homepage and the two Panorama pages share one counter. Their first Panorama control change counts once per page load. No form values or full referring URLs are sent to the counters. A random per-load value handles duplicate events. The analytics code honors Do Not Track, Global Privacy Control and the opt-out on the page. Local runs and links with `?test=1` are excluded. Counts describe activity, not individual people.

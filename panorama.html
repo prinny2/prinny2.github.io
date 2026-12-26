@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panorama · Can you keep the data current? | Vinícius Freire</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<title data-pt="Panorama · Você consegue manter os dados atualizados? | Vinícius Freire">Panorama · Can you keep the data current? | Vinícius Freire</title>
 <meta name="description" content="Switch off the Mac, move the jobs and see what breaks in a simulated document pipeline.">
 <link rel="canonical" href="https://prinny2.github.io/panorama.html">
 <meta property="og:type" content="website">
@@ -50,10 +51,28 @@ a,button{color:#80ffd6;text-underline-offset:4px}header button{background:none;b
 <footer><span data-pt="Simulação fictícia baseada no meu app para macOS.">Fictional pipeline based on my macOS app.</span><a href="./#demos" data-pt="Ver mais demos →">Explore my other demos →</a><a href="https://www.linkedin.com/in/viniciuspaesfreire/" data-pt="Fale comigo no LinkedIn →">Talk to me on LinkedIn →</a></footer>
 </main><script>
 const translations = [...document.querySelectorAll('[data-pt]')].map(el=>[el,el.textContent]);
-function setLanguage(pt){
+function initialPortuguese(){
+ const code=new URLSearchParams(location.search).get('lang');
+ if(code==='pt'||code==='en')return code==='pt';
+ try{return localStorage.getItem('rz-lang')==='pt'}catch{return false}
+}
+function syncLanguage(pt,changed){
+ const code=pt?'pt':'en',url=new URL(location.href);
  document.documentElement.lang=pt?'pt-BR':'en';
+ document.querySelector('header a').href='./?lang='+code;
+ if(changed||url.searchParams.get('lang')===code){
+  try{localStorage.setItem('rz-lang',code)}catch{}
+ }
+ if(changed){
+  url.searchParams.set('lang',code);
+  history.replaceState(history.state,'',url);
+ }
+}
+function setLanguage(pt,changed=false){
+ syncLanguage(pt,changed);
+ document.querySelector('footer a').href='./?lang='+(pt?'pt':'en')+'#demos';
  for (const [el,en] of translations) el.textContent=pt?el.dataset.pt:en;
 }
-document.getElementById('lang').onclick=()=>setLanguage(document.documentElement.lang==='en');
-setLanguage(new URLSearchParams(location.search).get('lang')==='pt');
+document.getElementById('lang').onclick=()=>setLanguage(document.documentElement.lang==='en',true);
+setLanguage(initialPortuguese());
 </script></body></html>

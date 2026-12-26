@@ -372,3 +372,6 @@ footer a{color:var(--mut)}
 .article .lead+div{margin-top:4px}
 .article .lead+div p{margin-top:14px}
 .article .lead+div p:first-child{margin-top:0}
+
+/* Mobile touch targets */
+@media(max-width:768px){.tools .btn-i{min-height:44px;min-width:44px}}

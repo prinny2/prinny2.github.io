@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Case studies · Vinícius Freire</title>
 <meta name="description" content="Three projects in depth, with architecture, results and honest status: a curated base of Brazil's public well data, an LLM question engine that must quote its sources, and real-time audio leveling in C.">
 <meta property="og:title" content="Case studies · Vinícius Freire, AI & Python engineer">
@@ -112,11 +113,49 @@ footer p { color: var(--lilac); max-width: 38em; }
   .flow li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -20px; transform: translateX(-50%); }
 }
 @media (max-width: 520px) { nav ul li:not(:last-child) { display: none; } }
+.distance { width:100%; margin:16px 0; border-collapse:collapse; font-size:.95rem; text-align:left }
+.distance caption { text-align:left; font-weight:600; margin-bottom:8px }
+.distance td,.distance th { border-bottom:1px solid var(--line); padding:7px 12px }
+.distance thead { background:#eae4f0; color:var(--ink) }
+.distance tbody th { width:32%; font-weight:600 }
+@page { size:A4; margin:15mm 15mm 14mm }
 @media print {
-  .top, footer { background: none; color: var(--ink); }
-  nav, .toc, .toplinks, .ways { display: none; }
-  .tags li { border-color: var(--line); background: none; }
-  article { break-before: page; }
+  body { font:10.5pt/1.37 Arial,sans-serif; background:white }
+  body,body * { color:#142032 !important; opacity:1 !important }
+  .top, footer, .tags li, .toc a, article .facts li, .ways a, .status { background:white !important; border:1px solid #bdc6ce }
+  .top,footer,article { border:0; padding:0 }
+  .wrap { padding:0; max-width:none }
+  nav { padding:0 0 12pt; border-bottom:1px solid #b8c0ca }
+  nav ul,.toplinks,.flow li::after,#vf-usage { display:none !important }
+  .top h1 { font-size:36pt; margin:20pt 0 12pt }
+  .top .lede { font-size:13pt }
+  .tags li,.ways a { font-size:10pt; padding:5pt 9pt }
+  .toc,.how ul { display:grid; grid-template-columns:repeat(3,1fr); gap:10pt }
+  .toc a,.how li,.card { padding:11pt }
+  .toc span,.how span,.card p { font-size:10.5pt }
+  .how { padding-top:24pt }
+  .how h2,.also h2,footer h2 { font-size:20pt; line-height:1.1; margin:0 0 10pt }
+  article,.also { break-before:page }
+  article h2 { font-size:23pt; margin:0 0 6pt }
+  article h3 { font-size:13pt; margin:10pt 0 4pt; break-after:avoid }
+  p,.meta,article ul { margin-bottom:7pt }
+  .kicker,.caption { font-size:9pt }
+  .facts,.flow.f4 { grid-template-columns:repeat(4,1fr) }
+  .facts { margin-bottom:8pt; gap:6pt }
+  .facts li,.flow li { padding:7pt; margin:0; line-height:1.24 }
+  .facts b { font-size:17pt }
+  .facts span,.flow li,.distance { font-size:9pt }
+  .flow { grid-template-columns:repeat(5,1fr); gap:6pt; margin:5pt 0 }
+  .flow li b { font-size:10pt }
+  .status,.stack,.evidence { font-size:9.5pt; margin-top:7pt }
+  .status,.stack { padding:6pt 8pt }
+  .distance { margin:6pt 0 }
+  .distance td,.distance th { padding:4pt 6pt }
+  .facts,.flow,.distance,.stack,.status,.card { break-inside:avoid }
+  .cards { grid-template-columns:1fr 1fr }
+  .also { padding:0 }
+  footer { margin-top:22pt }
+  a { text-decoration:underline }
 }
 </style>
 <script src="/assets/vf-metrics.js" data-page="case-studies" defer></script>
@@ -155,7 +194,7 @@ footer p { color: var(--lilac); max-width: 38em; }
     <h2>How I work</h2>
     <ul>
       <li><b>Measured or modeled, always labeled</b><span>Every number keeps its source and says whether it was measured or estimated, so nobody mistakes a screening for a measurement.</span></li>
-      <li><b>Blind tests before I believe it</b><span>I fix the pass criteria before I see the result, and I drop the idea when the data says no.</span></li>
+      <li><b>Tests with held-out data</b><span>I define the test first. For aquifer maps, I hold out entire geographic areas and measure how the errors change with distance.</span></li>
       <li><b>The whole thing, shipped</b><span>Data pipeline, API, app, tests and deploy. I take a messy problem to a working system without waiting for a team.</span></li>
     </ul>
   </div>
@@ -168,43 +207,41 @@ footer p { color: var(--lilac); max-width: 38em; }
     <p class="meta">Founder and engineer · May 2026 to now</p>
     <p><a href="demos/source-audit/">Compare two readings from a 1983 scan</a> · <a href="demos/answer-check/">Test a citation on a synthetic well record</a> · <a href="index.html#open-water">Explore the public Atlas</a></p>
     <ul class="facts">
-      <li><b>52,701</b><span>public ANP documents inventoried, including 8,099 PDFs with structured data extracted</span></li>
+      <li><b>52,701</b><span>ANP documents inventoried</span></li>
       <li><b>157,282</b><span>public water wells</span></li>
-      <li><b>451</b><span>legacy oil-well records behind the Açu aquifer map</span></li>
-      <li><b>24 m</b><span>median error on the aquifer top within 10 km of a training well</span></li>
+      <li><b>451</b><span>oil wells used to map the Açu aquifer</span></li>
+      <li><b>24 m</b><span>median depth error within 10 km</span></li>
     </ul>
     <h3>Problem</h3>
-    <p>Brazil has published decades of oil-exploration records from its regulator (ANP): scanned well reports, sheets and logs. They were collected to find oil, but they also describe the rock and the water above it. Water wells sit in a separate national registry (SIAGAS), so near onshore oil fields nobody reads one against the other. The data exists. It just isn't usable.</p>
+    <p>I extracted structured data from 8,099 PDFs in Brazil’s oil regulator archive (ANP) to compare them with records from the separate national water-well registry (SIAGAS).</p>
     <h3>Architecture</h3>
     <ol class="flow" aria-label="ResonAnza pipeline">
       <li><b>Sources</b>ANP public well documents and log archive, SIAGAS water wells</li>
-      <li><b>Ingest</b>OCR on about 19,900 scanned PDFs and direct text extraction where available</li>
-      <li><b>Quality</b>Every value keeps its source and is labeled measured or modeled; known traps in the public data become rules</li>
-      <li><b>Model</b>Kriging and Gaussian processes on a 1-km grid, with prediction intervals and blind tests by 15-km spatial block</li>
+      <li><b>Ingest</b>OCR for scans and direct extraction for searchable PDFs</li>
+      <li><b>Quality</b>Traceable values labeled as measured or modeled</li>
+      <li><b>Model</b>Kriging and Gaussian processes on a 1-km grid</li>
       <li><b>Use</b>Aquifer maps with their uncertainty, and the best places to measure next</li>
     </ol>
-    <p class="caption">Orquestra is the machine: a Swift app on macOS and Python jobs scheduled with launchd that download, read, retest and rebuild on their own.</p>
-    <h3>How I kept it honest</h3>
-    <ul>
-      <li>The blind test hides whole 15-km blocks, so nearby wells cannot leak into the score.</li>
-      <li>Base and thickness of the aquifer still differ by about 84 m from published studies, so they are labeled preliminary.</li>
-      <li>An older geothermal conclusion rested on 5 to 12 wells. With 2,918 wells the gradients come out at about 26–29 °C/km (assuming INMET surface temperatures), and I corrected it.</li>
-      <li>Salinity from well logs does not yet beat a baseline that uses depth alone, so I paused it.</li>
-    </ul>
-    <h3>Results</h3>
-    <ul>
-      <li>A map of the Açu aquifer from 451 legacy oil-well records on a 1-km grid: median error on the aquifer top was 24 m within 10 km of a training well and 55–70 m at 15–30 km. There were no validation wells beyond 30 km. The 90% prediction interval covered 399 of 451 held-out wells (88.5%). <a href="https://github.com/prinny2/agua-brasil-aberto/blob/main/data/potiguar-acu/acu_validation_summary.json">View the validation data</a>.</li>
-      <li>In 447 wells the file records where the Açu aquifer starts; only 67 of them also document casing below that point. That is a documentation gap, not evidence of failure.</li>
-      <li>Geothermal gradients from 2,918 wells, at about 26–29 °C/km.</li>
-    </ul>
-    <figure style="margin:28px 0 0"><img src="acu-infographic.jpg" alt="Map of the Açu aquifer in the onshore Potiguar Basin from 451 oil-well records on a 1-km grid: depth to the aquifer top, the 90% prediction interval, and the best places to measure next." width="1080" height="1350" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;border-radius:12px"></figure>
+    <p class="caption">Orquestra runs scheduled Python jobs alongside a Swift app on macOS.</p>
+    <h3>Validation and limits</h3>
+    <p>For spatial cross-validation, I held out whole geographic blocks and predicted the depth to the top of the Açu aquifer at wells in those blocks. The farther a well was from the training data, the larger the typical error.</p>
+    <table class="distance">
+      <caption>Median error in the predicted depth to the top of the Açu aquifer, by distance to the nearest training well</caption>
+      <thead><tr><th scope="col">Distance</th><th scope="col">Median error</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Within 10 km</th><td>24 m (95% confidence interval, 18–34 m)</td></tr>
+        <tr><th scope="row">15–30 km</th><td>55–70 m</td></tr>
+        <tr><th scope="row">Beyond 30 km</th><td>Unvalidated. No test wells at this distance.</td></tr>
+      </tbody>
+    </table>
+    <p>The 90% interval covered 399 of 451 held-out wells (88.5%). On the southern Apodi margin, the predicted base was about 84 m too deep at six of seven wells. <a href="https://github.com/prinny2/agua-brasil-aberto/blob/main/data/potiguar-acu/acu_validation_summary.json">View the validation data</a>.</p>
+    <p>Of 447 wells audited, only 67 had records documenting casing below the aquifer top. The rest need review.</p>
     <p class="status"><b>Where it stands:</b> early stage. The results above are preliminary and published with their uncertainty.</p>
     <ul class="evidence">
       <li><a href="https://resonanza.com.br">resonanza.com.br</a></li>
       <li><a href="https://github.com/prinny2/resonanza-architecture">Architecture docs and the Horner module with tests (MIT)</a></li>
-      <li>Product code is private; I'll walk through it in an interview.</li>
     </ul>
-    <p class="stack"><b>Stack:</b> Python, Swift/macOS, local LLM (Ollama), OCR, geostatistics (kriging, Gaussian processes), launchd automation.</p>
+    <p class="stack"><b>Stack:</b> Python, Swift, macOS, Ollama, OCR, geostatistics and launchd.</p>
   </div>
 </article>
 
@@ -214,29 +251,30 @@ footer p { color: var(--lilac); max-width: 38em; }
     <h2>A source-verified question engine for public-service exams</h2>
     <p class="meta">Personal project · October and November 2026 · in daily use</p>
     <ul class="facts">
-      <li><b>1,364</b><span>questions in the bank</span></li>
-      <li><b>25</b><span>real past exams measured</span></li>
-      <li><b>574</b><span>topics across 3 exams</span></li>
-      <li><b>0</b><span>unsourced legal claims allowed</span></li>
+      <li><b>1,664</b><span>questions in the source bank</span></li>
+      <li><b>30</b><span>past exams represented</span></li>
+      <li><b>234</b><span>generated questions in one review batch</span></li>
+      <li><b>203</b><span>approved in that batch</span></li>
     </ul>
     <h3>Problem</h3>
     <p>Brazilian public-service exams are written by different examiners (FCC, Consulplan, CETAP), each with its own style, and they test statutes that change often. Off-the-shelf study material regularly quotes repealed or suspended law. LLMs make it worse: they write plausible questions that cite articles that don't say what the question claims.</p>
     <h3>Architecture</h3>
     <ol class="flow" aria-label="Question engine pipeline">
-      <li><b>Past exams</b>25 real exams parsed into an SQLite bank, with each examiner's formats measured</li>
+      <li><b>Past exams</b>Questions parsed into SQLite and grouped by exam and topic</li>
       <li><b>Generate</b>Questions in the examiner's style, each quoting the statute in force on the exam date</li>
-      <li><b>Verify</b>Automated checks that the quoted text exists and supports the answer</li>
-      <li><b>Blind test</b>A second model answers without the key; disagreements get rejected or rewritten</li>
+      <li><b>Verify</b>Code checks each quotation against the source. Reviewers assess whether it supports the answer.</li>
+      <li><b>Independent answer</b>Another model solves the question without seeing the key. Disagreements trigger review.</li>
       <li><b>Use</b>Gaps log, topic forecast per examiner, offline study app with voice</li>
     </ol>
     <h3>What the checks caught</h3>
     <ul>
-      <li>Measured formats: FCC is 58% direct, 19% case-based, 9% item lists and 6% code; Consulplan is 42% direct, 19% item lists and 14% negative commands.</li>
+      <li>In one batch of 234 generated questions, the review process approved 203, corrected 27 and discarded four. These counts describe one run. They do not measure overall accuracy.</li>
       <li>The gaps log records, article by article, what could not be confirmed instead of guessing. It caught a state statute contradicting the Federal Constitution, a ministerial ordinance cited by the exam but already superseded, and clauses suspended by the Supreme Court.</li>
     </ul>
+    <p class="caption"><a href="vinicius-freire-resume.pdf">Source counts and review results in my résumé</a> · Selected projects</p>
     <h3>Why it matters beyond exams</h3>
-    <p>This is the core problem of putting LLMs in front of legal, regulatory or compliance content: generation is easy, trust is hard. The pattern (literal source quotes, independent verifiers, explicit gaps) carries straight over to contract review, regulatory Q&amp;A and support bots for regulated industries.</p>
-    <p class="status"><b>Where it stands:</b> in daily use for my own study. Private code; I can demo it live.</p>
+    <p>A quotation can be exact and still fail to support an answer. Checking both the wording and the interpretation matters whenever a model answers questions about a contract or a regulation.</p>
+    <p class="status"><b>Where it stands:</b> I use the engine for my own exam preparation.</p>
     <p class="stack"><b>Stack:</b> Python, SQLite, LLM workflows (Claude, Codex, Grok), JavaScript, HTML and PDF generation, ElevenLabs voice, launchd.</p>
   </div>
 </article>
@@ -263,7 +301,7 @@ footer p { color: var(--lilac); max-width: 38em; }
     </ol>
     <h3>What I fixed in real use</h3>
     <p>Version 0.3 fixed a new song coming in too loud after a fade and a pause. I found it listening with a Soundcore Liberty 5 and YouTube Music, wrote a test for it in C, then fixed it.</p>
-    <p class="status"><b>Where it stands:</b> in daily use on my Mac. Private code; demo on request.</p>
+    <p class="status"><b>Where it stands:</b> I use Decibel daily on my Mac.</p>
     <p class="stack"><b>Stack:</b> C, Swift, Core Audio, unit tests in C.</p>
   </div>
 </article>

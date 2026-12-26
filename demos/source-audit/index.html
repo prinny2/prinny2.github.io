@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#092a22">
+<link rel="icon" type="image/png" href="/favicon.png">
 <title>One digit, two units · Orquestra · Vinícius Freire</title>
 <link rel="canonical" href="https://prinny2.github.io/demos/source-audit/">
 <meta property="og:type" content="website">
@@ -143,7 +144,7 @@ footer a{color:var(--teal);font-weight:650}
 <div class="result" id="result" data-state="fail"><strong id="verdict">Reading conflicts with the page</strong>
 <p id="why">The first reading is 91.31% above the converted value.</p></div>
 </div>
-<details><summary>Check the math</summary><p id="math"></p><p>The selected tolerance is illustrative. A reading passes when the relative difference is at or below it.</p></details>
+<details id="math-details"><summary>Check the math</summary><p id="math"></p><p>The selected tolerance is illustrative. A reading passes when the relative difference is at or below it.</p></details>
 <button type="button" id="export">Download audit record ↓ JSON</button>
 </section></div>
 <section class="build">
@@ -215,7 +216,7 @@ el('export').onclick=()=>{
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-el('reset').onclick=()=>{el('tolerance').value='0.10';selected=0;el('missing').checked=false;zoom(false);update()}
+el('reset').onclick=()=>{el('tolerance').value='0.10';selected=0;el('missing').checked=false;el('math-details').open=false;zoom(false);update()}
 update()
 </script>
 </body>
