@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GenAI engineering · Vinícius Freire</title>
-<meta name="description" content="How I build LLM systems that have to be right: grounded answers with citation checks, document intelligence at scale, evaluations and guardrails.">
+<title>Applied AI case studies · Vinícius Freire</title>
+<meta name="description" content="How I evaluate document extraction, retrieval and AI agents in Python and TypeScript. Includes OCR benchmarks, citation checks and failure cases.">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://prinny2.github.io/genai.html">
 <script>(function(){try{var t=localStorage.getItem('rz-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -32,6 +32,9 @@
   .doc ul{padding-left:20px}
   .doc li{margin:4px 0}
   .back{font:500 14px/1.6 var(--mono);margin:0 0 22px}
+  .doc h2[id]{scroll-margin-top:84px}
+  .doc{overflow-wrap:anywhere}.doc th,.doc td{hyphens:auto}
+  @media(max-width:500px){table.m{font-size:13px}table.m td,table.m th{padding:7px 4px}}
 </style>
 </head>
 <body>
@@ -39,19 +42,19 @@
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Vinícius Freire</a></div></header>
 <main id="main" class="doc">
 <p class="back"><a href="index.html">&larr; Portfolio</a> &middot; <a href="lab.html">Lab</a> &middot; <a href="case-studies.html">Case studies</a> &middot; <a href="vinicius-freire-resume.pdf">Resume</a></p>
-<p class="kicker">GenAI engineering</p>
-<h1>LLM systems that have to be right</h1>
-<p class="lede">These are four systems I designed and built. LeadBellus is paused; the others run in my own daily work. Each one handles documents or answers questions with an LLM, and each has a check that does not trust the model. For each, this page gives the architecture, the decisions, the numbers that decided them, and what is still missing. Most of the code is private; I can walk through it in an interview.</p>
+<p class="kicker">Applied AI · Python and TypeScript</p>
+<h1>How I test AI systems</h1>
+<p class="lede">A well report can contain a misread digit. A model can cite the right page and still give the wrong answer. Here’s how I test for both, and when I send a result back for review.</p>
 
 <div class="box">
-<p><b>In short.</b> I build LLM features that check their own output before anyone sees it. The model writes, and code verifies against the source documents. When the check fails, the system says so or falls back to a safe answer. Every claim on this page comes with how it was measured and what is still missing.</p>
+<p><a href="#orquestra">Citations and abstention</a> · <a href="#extraction">OCR and extraction</a> · <a href="#leadbellus">LeadBellus</a> · <a href="#rag">RAG</a> · <a href="#agents">Agents</a></p><p>For a public Python example, <a href="https://prinny2.github.io/statement-check/">try Statement Check</a> or <a href="https://github.com/prinny2/statement-check">inspect the 41 tests</a>. All bank statements in the demo are synthetic.</p>
 </div>
 
 <div class="box">
-<p><b>How I work.</b> I own the architecture, data, LLM layer, tests and deployment. I direct AI coding agents through reviewed pull requests: Claude Code plans, tests and merges; Codex implements in isolated git worktrees; Grok and Copilot review the diffs. Most of my 2026 commits are co-written with these agents. The design decisions, the evaluation sets and the review are mine.</p>
+<p><b>My role.</b> I designed the systems, chose the evaluation data and reviewed the changes. I used Claude Code and Codex to help implement and test them. Most of my 2026 commits were co-written with coding agents.</p>
 </div>
 
-<h2>1. Answers that cite their evidence or abstain</h2>
+<h2 id="orquestra">1. How Orquestra checks citations</h2>
 <p class="flow-note">Orquestra (ResonAnza) &middot; &ldquo;Explain this result&rdquo; &middot; Python, local LLM (qwen3:8b on Ollama)</p>
 <p>The question is about one object: a well, a water sample, a map cell. The answer has to rest on the report it came from, and the model must not add numbers of its own.</p>
 <ol class="flow" aria-label="Pipeline">
@@ -83,8 +86,9 @@
 <p>The verifier checks numbers, citations and abstention. It catches invented facts, but it does not prove that a fluent sentence is semantically right; the fallback and the evaluation exist for that reason. Thirty cases is a small set, enough to catch regressions but not to estimate rates precisely.</p>
 <p><b>Not yet:</b> semantic search across the corpus, and a measurement of how often real questions fall back to the deterministic answer.</p>
 
-<h2>2. Reading 50,000 well documents</h2>
+<h2 id="extraction">2. Extracting data from historical well reports</h2>
 <p class="flow-note">Orquestra &middot; Python, Swift, Claude API, Azure Document Intelligence, MLX</p>
+<p><a href="lab.html#documents">See a misread digit on a 1983 lab report and the calculation that caught it.</a></p>
 <p>The useful values sit in tables from the 1970s to the 1990s, with stamps over the numbers and misaligned columns. The rule is to use code wherever code can do the job, a model only where it cannot, and to measure before paying for anything.</p>
 <ul>
 <li><b>OCR:</b> Apple Vision on the Mac, for the PDFs that are scans: about 19,900 of about 52,700, from about 17,700 well folders, and more than 1.2 million pages. The other PDFs already carry text, which is read directly.</li>
@@ -102,33 +106,33 @@
 </table>
 <p>On raw page text the gain is small. The bottleneck there is the OCR, not the model, and this is the result I report.</p>
 
-<h2>3. An LLM in a product, with guardrails</h2>
+<h2 id="leadbellus">3. Reviewing WhatsApp drafts in LeadBellus</h2>
 <p class="flow-note">LeadBellus &middot; WhatsApp sales replies for aesthetic clinics &middot; Next.js, TypeScript</p>
 <ol class="flow" aria-label="Compliance pipeline">
 <li><b>Generate</b>A fallback chain (the code supports OpenAI, Claude and Gemini; production ran on two); per-call timeout, retry, JSON output</li>
 <li><b>Deny-list</b>Guaranteed results, “no risk”, promises of a cure, fixed prices</li>
 <li><b>Fact check</b>Schedules, availability or payment terms the clinic never gave</li>
-<li><b>Rewrite once</b>Only the failing reply, with the reason</li>
+<li><b>Rewrite once</b>Request a new draft and replace only the replies that failed the checks</li>
 <li class="alt"><b>Safe text</b>Still failing: neutral text and a warning to the user</li>
 </ol>
 <p>A person always sends the reply. The AI layer has its own test suite, with every network call mocked.</p>
 <p><b>Known limits:</b> the timeout does not cancel the losing request; retries do not back off; the fact detector is regex for Portuguese, and its recall on real traffic has not been measured.</p>
 
-<h2>4. Retrieval with citations, and multi-model verification</h2>
+<h2 id="rag">4. Retrieval and independent review for exam questions</h2>
 <p class="flow-note">Study engine &middot; Python, SQLite, JavaScript, Claude</p>
 <ul>
 <li><b>Generation that must quote its source:</b> every legal fact in a generated question must be a passage that a checker finds word for word in the official text. Three independent LLM reviewers check each batch: source, hostile appeal, and blind solve. A corrector and a skeptic follow. In one batch of 234 questions, 203 were approved, 27 corrected and 4 discarded.</li>
 <li><b>RAG with citations:</b> BM25 retrieval, written by hand, over 874 study notes. The top passages go to Claude, the answer links to the notes it used, and when the model fails, the extract from the notes is shown instead.</li>
 </ul>
 
-<h2>Agents</h2>
+<h2 id="agents">Agent workflows</h2>
 <ul>
 <li><b>Iara</b> (TypeScript): one tool registry serves Claude, Gemini, the Copilot SDK and a hand-written function-calling loop for local models. Writing files or running shell commands needs the user's approval. 180 test cases.</li>
 <li><b>Orquestra's router:</b> background jobs go by task type to Claude, Codex, local models or a GPU VM. It enforces a monthly USD cap and backs off a provider on quota errors. Telemetry records metadata only (1,544 calls logged).</li>
 </ul>
 
-<h2>What I have not built yet</h2>
-<p>I use MCP servers every day in Claude Code and Codex, but I have not published an MCP server of my own. My retrieval so far is by ID, BM25 or in-memory embeddings, with no vector database. I have not used A2A. I would rather say this here than in an interview.</p>
+<h2>Retrieval and tooling</h2>
+<p>I use exact IDs for individual well records, BM25 for study notes and in-memory embeddings for similarity search. I also use MCP tools in Claude Code and Codex. These projects do not require a dedicated vector database.</p>
 
 <p style="margin-top:48px"><a href="index.html">&larr; Back to the portfolio</a> &middot; <a href="https://github.com/prinny2">GitHub</a> &middot; <a href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a></p>
 </main>
