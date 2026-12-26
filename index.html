@@ -54,17 +54,67 @@
 #first-pass:checked~div .mismatch,#second-pass:checked~div .match{display:block}
 .sample .detail{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
 #demos{padding-block:clamp(36px,5vw,64px)}
-#demos .sec-h{gap:10px;margin-bottom:24px}
-#demos .card{color:inherit;text-decoration:none;padding:0;overflow:hidden;gap:10px;align-content:stretch;grid-template-rows:auto auto auto 1fr}
-#demos .card:hover{border-color:var(--agua)}
-#demos .card img{width:100%;height:auto;border-bottom:1px solid var(--line)}
-#demos .card :is(h3,p,.demo-for){margin-inline:18px}
-#demos .card p{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:18px}
-.demo-for{font:500 12px/1.4 var(--mono);color:var(--agua);margin-top:6px}
-#demos details{margin-top:24px}
-#demos summary{cursor:pointer;color:var(--agua);font-weight:500;padding:10px 0}
-#demos details .g2{margin-top:12px}
-#demos details .card{grid-template-rows:auto auto 1fr}
+#demos .sec-h{gap:10px;margin-bottom:22px}
+#demos a.card{color:inherit;text-decoration:none;transition:border-color .18s ease,transform .18s ease,background-color .18s ease}
+#demos a.card:hover{border-color:var(--agua)}
+#demos .demo-feat{padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0}
+#demos .demo-thumb{position:relative;aspect-ratio:1200/630;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2)}
+#demos .demo-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .32s ease}
+#demos .demo-thumb.is-scan{background:var(--paper);box-shadow:inset 0 0 0 1px rgba(4,20,15,.08)}
+#demos .demo-thumb.is-scan img{object-position:36% 46%}
+#demos .demo-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+#demos .demo-body p,#demos .sim-card p{color:var(--mut);font-size:15px;line-height:1.5}
+#demos .demo-meta{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.demo-for{font:500 12px/1.3 var(--mono);color:var(--agua)}
+.demo-pill{font:500 11px/1.2 var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);background:color-mix(in srgb,var(--bg2) 60%,transparent);white-space:nowrap}
+.demo-pill.real{color:var(--agua);border-color:color-mix(in srgb,var(--agua) 38%,transparent);background:var(--agua2)}
+#demos .arr{display:inline-block;color:var(--agua);margin-left:2px;transition:transform .18s ease}
+#demos #panorama{margin-top:clamp(22px,3vw,30px);background:var(--card)}
+.demo-tier2{margin-top:clamp(40px,5.5vw,60px);padding-top:clamp(30px,4vw,46px);border-top:1px solid var(--line)}
+.demo-tier2 .sec-h{margin-bottom:18px}
+.demo-links{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 14px/1.4 var(--sans)}
+.demo-links a{display:inline-flex;align-items:center;min-height:36px}
+.demo-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:18px}
+.demo-filters{display:flex;flex-wrap:wrap;gap:8px}
+.demo-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mut);font:500 13px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+.demo-chip:hover{border-color:var(--agua);color:var(--ink)}
+.demo-chip[aria-pressed="true"]{border-color:var(--agua);background:var(--agua2);color:var(--agua)}
+.demo-chip .chip-n{font-size:11.5px;opacity:.82;font-variant-numeric:tabular-nums}
+.demo-count{font:500 12px/1.4 var(--mono);color:var(--dim)}
+#demos .sim-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+#demos .sim-card[hidden]{display:none}
+#demos .sim-card h3,#demos .demo-feat h3{font-size:18px;line-height:1.28}
+.sim-case{margin-top:auto;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 72%,var(--card-solid));display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:500 11.5px/1.35 var(--mono);color:var(--ink)}
+.sim-case .sep{color:var(--dim);user-select:none}
+.sim-case .ctx{color:var(--mut)}
+.sim-case .out{padding:2px 7px;border-radius:6px;font-size:11px;white-space:nowrap}
+.sim-case .out.bad{color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,transparent);border:1px solid color-mix(in srgb,var(--rose) 34%,transparent)}
+.sim-case .out.warn{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent)}
+.sim-case .out.ok{color:var(--agua);background:var(--agua2);border:1px solid color-mix(in srgb,var(--agua) 36%,transparent)}
+#demos .demo-more{margin-top:22px}
+#demos .demo-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);transition:border-color .15s ease}
+#demos .demo-more summary::-webkit-details-marker{display:none}
+#demos .demo-more summary:hover,#demos .demo-more[open] summary{border-color:var(--agua)}
+.demo-more-title{display:grid;gap:2px}
+.demo-more-title b{font:600 15px/1.3 var(--sans);color:var(--ink)}
+.demo-more-title span{font:400 13.5px/1.35 var(--sans);color:var(--mut)}
+.demo-more-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#demos .demo-more .chev{width:18px;height:18px;color:var(--agua);transition:transform .2s ease;flex-shrink:0}
+#demos .demo-more[open] .chev{transform:rotate(180deg)}
+#demos .demo-more .g2{margin-top:14px}
+@media(prefers-reduced-motion:no-preference){
+  #demos a.card:hover{transform:translateY(-2px)}
+  #demos .demo-feat:hover .demo-thumb img{transform:scale(1.025)}
+  #demos a.card:hover .arr{transform:translate(2px,-2px)}
+}
+@media(max-width:560px){
+  #demos .demo-body{padding:14px 16px 16px}
+  #demos .sim-card{padding:15px}
+  #demos .demo-chip{padding:0 11px;font-size:12px;gap:6px}
+  #demos .demo-filters{gap:7px}
+  #demos .demo-more summary{padding:12px 14px}
+  #demos .demo-more-right .demo-pill{display:none}
+}
 @media(min-width:901px){.hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
 @media(max-width:900px){.hero-grid{max-width:620px;margin:auto}.hero .lead{max-width:none}}
 @media(max-width:560px){
@@ -95,6 +145,7 @@
 <link rel="stylesheet" href="assets/panorama.css">
 <script src="/assets/vf-metrics.js" data-page="home" defer></script>
 <script defer src="/assets/panorama.js"></script>
+<script defer src="assets/demos-filter.js"></script>
 <style>
 .first-demos{display:grid;gap:9px;margin-top:18px}
 .first-demos a{display:grid;grid-template-columns:clamp(68px,7vw,94px) 1fr auto;gap:13px;align-items:center;padding:9px 14px 9px 9px;border-radius:14px;background:var(--card-solid);border:1px solid var(--line2);text-decoration:none;line-height:1.32;color:var(--ink)}
@@ -159,62 +210,35 @@
 </div>
 </div></section>
 <section id="demos"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Aplicativo · Documento · Pesquisa">App · Document · Research</span><h2 data-pt="Projetos em &lt;em&gt;detalhe&lt;/em&gt;">Inside the <em>projects</em></h2></div>
-<div class="g3">
-<a class="card" data-evt="open_demo" href="panorama-native.html">
-<img src="assets/panorama-trace.jpg" style="aspect-ratio:1200/630;object-fit:cover" alt="" loading="lazy" width="2260" height="1470">
-<span class="demo-for" data-pt="Panorama · Imagens do app">Panorama · Native app captures</span>
-<h3 data-pt="Siga o caminho de um registro ↗">Trace a missing record ↗</h3>
-<p data-pt="Três imagens geradas pelo meu app em Swift e Metal. Os serviços são fictícios para preservar a privacidade.">Three views rendered by my Swift and Metal app. The service names and connections are fictional for privacy.</p></a>
-<a class="card" data-evt="open_demo" href="demos/source-audit/">
-<img src="demos/source-audit/preview.jpg" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for">Orquestra · OCR · EN</span>
-<h3 data-pt="Encontre o erro de OCR ↗">Catch a misread digit ↗</h3>
-<p data-pt="Oculte a segunda coluna do laudo de 1983 e veja por que a leitura precisa de revisão humana.">Hide the second column on the 1983 scan. See why the reading now needs human review.</p></a>
-<a class="card" href="https://prinny2.github.io/agua-brasil-aberto/">
-<img src="assets/proximity-map.webp" style="aspect-ratio:1200/630;object-fit:cover" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for" data-pt="Atlas · Dados públicos">Water Atlas · Public data</span>
-<h3 data-pt="Explore o mapa do Brasil ↗">Explore the map of Brazil ↗</h3>
-<p data-pt="Explore mapas e fontes públicas. A proximidade entre poços orienta a investigação, sem demonstrar contaminação.">Explore public records and regional studies. Proximity helps prioritize follow-up. It cannot establish contamination.</p></a>
+<div class="sec-h">
+<span class="eyebrow" data-pt="Aplicativo · Documento · Pesquisa">App · Document · Research</span>
+<h2 data-pt="Projetos em &lt;em&gt;detalhe&lt;/em&gt;">Inside the <em>projects</em></h2>
+<p class="lead" data-pt="Capturas reais, laudos do acervo e dados públicos — cada exemplo ligado à sua origem.">Real captures, archival scans, and public datasets — each linked to its source.</p>
 </div>
-<div class="sec-h" style="margin-top:44px"><span class="eyebrow" data-pt="Dados fictícios · Sem chamadas a modelos">Fictional data · No live model calls</span>
-<h2 data-pt="Simulações no &lt;em&gt;navegador&lt;/em&gt;">Browser <em>simulations</em></h2>
-<p class="lead" data-pt="Exercícios para testar decisões isoladas. Para conferir a implementação em Python, veja o código e os testes do LeadSolar.">These exercises let you test individual decisions. For the Python implementation, see the LeadSolar source and tests.</p>
-<a href="https://github.com/prinny2/lead-intelligence" data-pt="Código e testes no GitHub ↗">Source and tests on GitHub ↗</a></div>
 <div class="g3">
-<a class="card" data-evt="open_demo" href="demos/answer-check/">
-<img src="demos/answer-check/preview.jpg" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for">Orquestra · RAG · EN</span>
-<h3 data-pt="Confira a fonte da resposta ↗">Spot a wrong citation ↗</h3>
-<p data-pt="O poço tem 84 m de profundidade. A água está a 18 m. Troque a citação e veja qual resposta a fonte sustenta.">The well is 84 m deep. The water level is 18 m. Change the citation and see which answer the evidence supports.</p></a>
-<a class="card" data-evt="open_demo" href="demos/tool-review/">
-<img src="demos/tool-review/preview.jpg" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for">Iara · TypeScript · EN</span>
-<h3 data-pt="Teste a autorização do agente ↗">Test an agent’s permissions ↗</h3>
-<p data-pt="Autorize uma anotação. Mude uma palavra ou troque o modelo. O agente simulado precisa pedir permissão de novo.">Approve a note, then change one word or switch models. The simulated agent has to ask again.</p></a>
-<a class="card" data-evt="open_demo" href="demos/clinic-replies/">
-<img src="demos/clinic-replies/preview.jpg" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for">LeadBellus · Next.js · PT</span>
-<h3 data-pt="Revise uma resposta no WhatsApp ↗">Review a WhatsApp reply ↗</h3>
-<p data-pt="Deixe a agenda sem informação. Peça a reescrita e veja qual resposta ainda promete a consulta às 14h.">Leave the schedule blank. Ask for a rewrite and see which reply still promises a 2 PM appointment.</p></a>
-<a class="card" data-evt="open_demo" href="demos/webhook-replay/">
-<img src="demos/webhook-replay/preview.jpg" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for">LeadBellus · Node.js · EN</span>
-<h3 data-pt="Repita um evento ↗">Replay a webhook ↗</h3>
-<p data-pt="Repita um aviso de entrega e depois envie um evento atrasado. Veja quais atualizações o sistema ignora.">Send the same delivery update twice, then send an earlier status. Watch which events the handler skips.</p></a>
-<a class="card" data-evt="open_demo" href="demos/lead-scoring/">
-<img src="demos/lead-scoring/preview.jpg" alt="" loading="lazy" width="1200" height="630">
-<span class="demo-for">LeadSolar · Python / FastAPI · PT</span>
-<h3 data-pt="Teste a pontuação de um lead ↗">Test a lead score ↗</h3>
-<p data-pt="Marque “Telefone válido”. O cadastro passa de rejeitado para revisão, mas a nota continua 10/10.">Check “Telefone válido” to mark the phone as valid. The lead moves from rejection to review while its score stays at 10/10.</p></a>
+<a class="card demo-feat" data-evt="open_demo" href="panorama-native.html">
+<div class="demo-thumb"><img src="assets/panorama-trace.jpg" alt="" loading="lazy" width="2260" height="1470"></div>
+<div class="demo-body">
+<div class="demo-meta"><span class="demo-for">Panorama · Swift + Metal</span><span class="demo-pill real" data-pt="Capturas do app">App captures</span></div>
+<h3><span data-pt="Siga o caminho de um registro">Trace a missing record</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Três telas geradas pelo meu app nativo para macOS. Os serviços são fictícios para preservar a privacidade.">Three views rendered by my Swift and Metal app. The service names and connections are fictional for privacy.</p>
+</div></a>
+<a class="card demo-feat" data-evt="open_demo" href="demos/source-audit/">
+<div class="demo-thumb is-scan"><img src="assets/ocr-lab-table.webp" alt="" loading="lazy" width="1503" height="837"></div>
+<div class="demo-body">
+<div class="demo-meta"><span class="demo-for">Orquestra · OCR · EN</span><span class="demo-pill real" data-pt="Laudo de 1983">1983 ANP scan</span></div>
+<h3><span data-pt="Encontre o erro de OCR">Catch a misread digit</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Oculte a segunda coluna do laudo de 1983 e veja por que a leitura precisa de revisão humana.">Hide the second column on the 1983 scan. See why the reading now needs human review.</p>
+</div></a>
+<a class="card demo-feat" href="https://resonanza.com.br/atlas/">
+<div class="demo-thumb"><img src="assets/proximity-map.webp" alt="" loading="lazy" width="976" height="900"></div>
+<div class="demo-body">
+<div class="demo-meta"><span class="demo-for" data-pt="Atlas · ANP × SIAGAS">Water Atlas · ANP × SIAGAS</span><span class="demo-pill real" data-pt="Dados públicos">Public data</span></div>
+<h3><span data-pt="Explore o mapa do Brasil">Explore the map of Brazil</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Explore mapas e fontes públicas. A proximidade entre poços orienta a investigação, sem demonstrar contaminação.">Explore public records and regional studies. Proximity helps prioritize follow-up. It cannot establish contamination.</p>
+</div></a>
 </div>
-<details><summary data-pt="4 simulações independentes em inglês · Atendimento, agenda, detecção e vendas">4 standalone simulations · Support, scheduling, detection and sales</summary>
-<div class="g2">
-<a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/reply-review/"><img src="demos/reply-review/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Revisar uma resposta ↗">Review a reply ↗</h3><p data-pt="O agente pode prometer uma entrega sem a previsão da transportadora? Teste uma reescrita e confira a resposta de segurança.">Can an agent promise delivery when the carrier feed goes down? Try one rewrite and inspect the fallback.</p></a>
-<a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/note-check/"><img src="demos/note-check/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Conferir um agendamento ↗">Check a booking ↗</h3><p data-pt="Um pedido para as 10h virou uma confirmação. Altere a agenda e confira a fonte de cada afirmação.">A request for 10 AM turns into a confirmation. Change the calendar and trace each claim to its source.</p></a>
-<a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/threshold-lab/"><img src="demos/threshold-lab/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Ajustar o limite de detecção ↗">Tune an alert threshold ↗</h3><p data-pt="Mude o limite de 65% para 88%. Veja quais alarmes falsos desaparecem e quais pessoas deixam de ser detectadas.">Raise the threshold from 65% to 88%. See which false alarms disappear and which people the system misses.</p></a>
-<a class="card" style="color:inherit;text-decoration:none" data-evt="open_demo" href="demos/lead-routing/"><img src="demos/lead-routing/preview.jpg" alt="" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:12px"><h3 data-pt="Triar uma proposta ↗">Route a project brief ↗</h3><p data-pt="Altere o orçamento ou o prazo, veja a regra que determinou o resultado e copie o resumo para a equipe.">Change the budget or deadline, inspect the rule that decided the outcome and copy the handoff.</p></a>
-</div></details>
+
 <article id="panorama" aria-labelledby="pw-title">
 <div>
 <span class="eyebrow">Panorama · macOS · Swift + Metal</span>
@@ -239,6 +263,114 @@
 <small id="explain">New scans reach the site. Switch off the Mac to test this setup.</small>
 </div><button type="button" id="pw-reset" data-pt="Reiniciar">Reset simulation</button>
 </div></article>
+
+<div class="demo-tier2">
+<div class="sec-h">
+<span class="eyebrow" data-pt="Dados fictícios · Sem chamadas a modelos">Fictional data · No live model calls</span>
+<h2 data-pt="Simulações no &lt;em&gt;navegador&lt;/em&gt;">Browser <em>simulations</em></h2>
+<p class="lead" data-pt="Modos de falha extraídos de projetos reais para testar cada regra diretamente no navegador.">Interactive failure modes extracted from real projects so you can test each safeguard directly in the browser.</p>
+<div class="demo-links">
+<a href="https://github.com/prinny2/lead-intelligence" data-pt="LeadSolar: código e testes no GitHub ↗">LeadSolar source &amp; tests ↗</a>
+<a href="https://github.com/prinny2/statement-check" data-pt="Statement Check: Python e 41 testes ↗">Statement Check · 41 tests ↗</a>
+</div>
+</div>
+
+<div class="demo-toolbar">
+<div class="demo-filters" id="demo-filters" role="group" aria-label="Filter simulations by topic" data-pt-aria="Filtrar simulações por tema">
+<button type="button" class="demo-chip" data-filter="all" aria-pressed="true"><span data-pt="Todas">All</span><span class="chip-n">6</span></button>
+<button type="button" class="demo-chip" data-filter="grounding" aria-pressed="false"><span data-pt="IA com fontes">Grounded AI</span><span class="chip-n">2</span></button>
+<button type="button" class="demo-chip" data-filter="agents" aria-pressed="false"><span data-pt="Agentes e eventos">Agents &amp; Events</span><span class="chip-n">2</span></button>
+<button type="button" class="demo-chip" data-filter="rules" aria-pressed="false"><span data-pt="Regras e auditoria">Rules &amp; Audits</span><span class="chip-n">2</span></button>
+</div>
+<span class="demo-count" id="demo-filter-status" aria-live="polite">Showing all 6 simulations.</span>
+</div>
+
+<div class="g3" id="demo-sim-grid">
+<a class="card sim-card" data-cat="grounding" data-evt="open_demo" href="demos/answer-check/">
+<div class="demo-meta"><span class="demo-for">Orquestra · RAG</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Confira a fonte da resposta">Spot a wrong citation</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="O poço tem 84 m de profundidade. A água está a 18 m. Troque a citação e veja qual resposta a fonte sustenta.">The well is 84 m deep. The water level is 18 m. Change the citation and see which answer the evidence supports.</p>
+<div class="sim-case"><span data-pt="Texto 18 m">18 m claim</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Poço 84 m">84 m file</span><span class="sep" aria-hidden="true">→</span><span class="out bad" data-pt="Rejeitar">Reject</span></div>
+</a>
+
+<a class="card sim-card" data-cat="agents" data-evt="open_demo" href="demos/tool-review/">
+<div class="demo-meta"><span class="demo-for">Iara · TypeScript</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Teste a autorização do agente">Test an agent’s permissions</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Autorize uma anotação. Mude uma palavra ou troque o modelo. O agente simulado precisa pedir permissão de novo.">Approve a note, then change one word or switch models. The simulated agent has to ask again.</p>
+<div class="sim-case"><span data-pt="Aprovado">Approved</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="1 palavra mudou">1 word edited</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Revogado">Revoked</span></div>
+</a>
+
+<a class="card sim-card" data-cat="grounding" data-evt="open_demo" href="demos/clinic-replies/">
+<div class="demo-meta"><span class="demo-for">LeadBellus · Next.js</span><span class="demo-pill" data-pt="Fictício · PT">Fictional · PT</span></div>
+<h3><span data-pt="Revise uma resposta no WhatsApp">Review a WhatsApp reply</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Deixe a agenda sem informação. Peça a reescrita e veja qual resposta ainda promete a consulta às 14h.">Leave the schedule blank. Ask for a rewrite and see which reply still promises a 2 PM appointment.</p>
+<div class="sim-case"><span data-pt="Consulta 14h">2 PM slot</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Agenda vazia">No schedule</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Revisar">Rewrite</span></div>
+</a>
+
+<a class="card sim-card" data-cat="agents" data-evt="open_demo" href="demos/webhook-replay/">
+<div class="demo-meta"><span class="demo-for">LeadBellus · Node.js</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Repita um evento">Replay a webhook</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Repita um aviso de entrega e depois envie um evento atrasado. Veja quais atualizações o sistema ignora.">Send the same delivery update twice, then send an earlier status. Watch which events the handler skips.</p>
+<div class="sim-case"><span data-pt="Duplicado">Duplicate</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Atrasado">Out-of-order</span><span class="sep" aria-hidden="true">→</span><span class="out ok" data-pt="Ignorado">Skipped</span></div>
+</a>
+
+<a class="card sim-card" data-cat="rules" data-evt="open_demo" href="demos/lead-scoring/">
+<div class="demo-meta"><span class="demo-for">LeadSolar · FastAPI</span><span class="demo-pill" data-pt="Fictício · PT">Fictional · PT</span></div>
+<h3><span data-pt="Teste a pontuação de um lead">Test a lead score</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Marque “Telefone válido”. O cadastro passa de rejeitado para revisão, mas a nota continua 10/10.">Check “Telefone válido” to mark the phone as valid. The lead moves from rejection to review while its score stays at 10/10.</p>
+<div class="sim-case"><span data-pt="Nota 10/10">Score 10/10</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Sem telefone">No phone</span><span class="sep" aria-hidden="true">→</span><span class="out bad" data-pt="Rejeitado">Rejected</span></div>
+</a>
+
+<a class="card sim-card" data-cat="rules" data-evt="open_demo" href="https://prinny2.github.io/statement-check/">
+<div class="demo-meta"><span class="demo-for">Statement Check</span><span class="demo-pill" data-pt="Sintético · 41 testes">Synthetic · 41 tests</span></div>
+<h3><span data-pt="Detecte um saldo divergente">Flag a mismatched balance</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Um depósito subiu de 1.380 para 7.380 num extrato sintético enquanto o saldo manteve +1.380. Compare as três amostras.">A deposit was altered from 1,380 to 7,380 on a synthetic bank statement while the balance only rose by 1,380. Compare all three samples.</p>
+<div class="sim-case"><span data-pt="1.380 → 7.380">1,380 → 7,380</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Saldo +1.380">Bal +1,380</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Sinalizado">Flagged</span></div>
+</a>
+</div>
+
+<details class="demo-more">
+<summary>
+<span class="demo-more-title">
+<b data-pt="4 simulações independentes">4 standalone simulations</b>
+<span data-pt="Atendimento, agenda, limite de detecção e triagem de vendas">Support fallback, booking checks, alert thresholds &amp; brief routing</span>
+</span>
+<span class="demo-more-right">
+<span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</span>
+</summary>
+<div class="g2">
+<a class="card sim-card" data-evt="open_demo" href="demos/reply-review/">
+<div class="demo-meta"><span class="demo-for" data-pt="Independente · Atendimento">Standalone · Support</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Revisar uma resposta">Review a reply</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="O agente pode prometer uma entrega sem a previsão da transportadora? Teste uma reescrita e confira a resposta de segurança.">Can an agent promise delivery when the carrier feed goes down? Try one rewrite and inspect the fallback.</p>
+<div class="sim-case"><span data-pt="Sem previsão">No carrier ETA</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Resposta segura">Safe fallback</span></div>
+</a>
+
+<a class="card sim-card" data-evt="open_demo" href="demos/note-check/">
+<div class="demo-meta"><span class="demo-for" data-pt="Independente · Agenda">Standalone · Scheduling</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Conferir um agendamento">Check a booking</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Um pedido para as 10h virou uma confirmação. Altere a agenda e confira a fonte de cada afirmação.">A request for 10 AM turns into a confirmation. Change the calendar and trace each claim to its source.</p>
+<div class="sim-case"><span data-pt="Pedido 10h">10 AM request</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Checar fonte">Trace source</span></div>
+</a>
+
+<a class="card sim-card" data-evt="open_demo" href="demos/threshold-lab/">
+<div class="demo-meta"><span class="demo-for" data-pt="Independente · Detecção">Standalone · Detection</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Ajustar o limite de detecção">Tune an alert threshold</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Mude o limite de 65% para 88%. Veja quais alarmes falsos desaparecem e quais pessoas deixam de ser detectadas.">Raise the threshold from 65% to 88%. See which false alarms disappear and which people the system misses.</p>
+<div class="sim-case"><span>65% → 88%</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Precisão vs. cobertura">Precision vs. recall</span></div>
+</a>
+
+<a class="card sim-card" data-evt="open_demo" href="demos/lead-routing/">
+<div class="demo-meta"><span class="demo-for" data-pt="Independente · Vendas">Standalone · Sales</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
+<h3><span data-pt="Triar uma proposta">Route a project brief</span> <span class="arr" aria-hidden="true">↗</span></h3>
+<p data-pt="Altere o orçamento ou o prazo, veja a regra que determinou o resultado e copie o resumo para a equipe.">Change the budget or deadline, inspect the rule that decided the outcome and copy the handoff.</p>
+<div class="sim-case"><span data-pt="Orçamento / prazo">Budget / deadline</span><span class="sep" aria-hidden="true">→</span><span class="out ok" data-pt="Resumo da regra">Rule handoff</span></div>
+</a>
+</div>
+</details>
+</div>
 </div></section>
 <section id="projects" class="alt"><div class="wrap">
 <div class="sec-h"><span class="eyebrow" data-pt="Projetos selecionados">Selected projects</span><h2 data-pt="Como verifico os &lt;em&gt;resultados&lt;/em&gt;">How I check the <em>results</em></h2></div>
