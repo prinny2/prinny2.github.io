@@ -59,3 +59,23 @@ test('fluxo para com segurança quando a planilha falha', async () => {
   assert.match(p.querySelector('[data-estado]').textContent, /parado com segurança/);
   assert.equal(p.querySelectorAll('.etapas-fluxo li.feito').length, 2);
 });
+
+test('idioma acompanha os links entre portfólio e demonstrações', () => {
+  const script = readFileSync(new URL('../../assets/site.js', import.meta.url), 'utf8');
+  for (const [file, path, target] of [
+    ['../../en/index.html', '/en/', '../demos/clinic-replies/'],
+    ['../../demos/clinic-replies/index.html', '/demos/clinic-replies/', '/en/'],
+    ['../../demos/lead-scoring/index.html', '/demos/lead-scoring/', '/en/']
+  ]) {
+    const page = new JSDOM(readFileSync(new URL(file, import.meta.url), 'utf8'), {
+      url: `https://prinny2.github.io${path}`, runScripts: 'outside-only'
+    });
+    page.window.eval(script);
+    page.window.document.querySelector('[data-language="pt"]').click();
+    const link = page.window.document.querySelector(`a[href^="${target}"]`);
+    assert.equal(new URL(link.href).searchParams.get('lang'), 'pt', path);
+    page.window.document.querySelector('[data-language="en"]').click();
+    assert.equal(new URL(link.href).searchParams.get('lang'), 'en', path);
+    page.window.close();
+  }
+});
