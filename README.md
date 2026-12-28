@@ -2,7 +2,7 @@
 
 [![Demo checks](https://github.com/prinny2/prinny2.github.io/actions/workflows/demos.yml/badge.svg)](https://github.com/prinny2/prinny2.github.io/actions/workflows/demos.yml)
 
-[Explore the live portfolio](https://prinny2.github.io/?utm_source=github#demos) · [Read the architecture notes](https://github.com/prinny2/resonanza-architecture)
+[Explore the live portfolio](https://prinny2.github.io/?utm_source=github#demos) · [Read the architecture notes](https://github.com/Resonanza/resonanza-architecture)
 
 The examples run in a browser without an API key or a login. The document audit replays a public historical record. The other demos use illustrative data.
 
