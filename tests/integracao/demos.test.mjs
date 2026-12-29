@@ -79,3 +79,16 @@ test('idioma acompanha os links entre portfólio e demonstrações', () => {
     page.window.close();
   }
 });
+
+test('portfólio atualizado abre links internos e responde ao mapa', () => {
+  const html = readFileSync(new URL('../../en/index.html', import.meta.url), 'utf8');
+  const page = new JSDOM(html, { url: 'https://prinny2.github.io/en/#demos', runScripts: 'outside-only' });
+  page.window.HTMLElement.prototype.scrollIntoView = () => {};
+  page.window.eval(readFileSync(new URL('../../assets/site.js', import.meta.url), 'utf8'));
+  page.window.eval(readFileSync(new URL('../../assets/home.js', import.meta.url), 'utf8'));
+  assert.equal(page.window.document.querySelector('#more-box').open, true);
+  page.window.document.querySelector('[data-name="Bahia"]').click();
+  assert.equal(page.window.document.querySelector('#st-value').textContent, '154');
+  assert.equal(page.window.document.querySelector('#st-name').textContent, 'Bahia');
+  page.window.close();
+});
