@@ -81,7 +81,7 @@
     function refresh(){
       const pt=document.documentElement.lang.startsWith('pt');
       label.textContent=off?(pt?'Contagem desativada.':'Counting disabled.'):(pt?'Contamos visualizações e origem por categoria, sem cookies.':'We count page views and referral categories without cookies.');
-      if (panorama && !off) label.textContent += pt
+      if (panorama && !off && document.getElementById?.('mac-off')) label.textContent += pt
         ? ' Também contamos o primeiro uso do Panorama.'
         : ' We also count the first use of Panorama.';
       button.textContent=off?(pt?'Ativar contagem':'Enable counting'):(pt?'Desativar':'Opt out');

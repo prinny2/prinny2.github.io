@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en" data-pt-title="Vinícius Freire · IA aplicada e Python" data-pt-desc="Desenvolvo sistemas em Python para extrair dados de documentos, conferir valores e responder com fontes. Belém, Brasil.">
+<html lang="en" data-pt-title="Vinícius Freire · IA aplicada e Python" data-pt-desc="Engenheiro de IA aplicada e fundador da ResonAnza. Python, OCR e sistemas que mostram a fonte. Belém, Brasil.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vinícius Freire · Applied AI Engineer | Python &amp; Document Intelligence</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vinícius Freire · Applied AI Engineer">
-<meta property="og:description" content="Try a 1983 scan, catch a wrong citation or test an AI agent’s permissions. Explore the Python and TypeScript systems behind each demo.">
+<meta property="og:description" content="Applied AI Engineer and founder of ResonAnza. ResonAnza Atlas, selected projects and browser demos.">
 <meta property="og:url" content="https://prinny2.github.io/">
 <meta property="og:image" content="https://prinny2.github.io/assets/cover-applied.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Inventory of 52,701 historical documents with structured data from 8,099 PDFs.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Python, OCR and retrieval systems for scanned records. See how I check extracted data, evaluate LLM answers and handle uncertain results.">
+<meta name="description" content="Applied AI Engineer and founder of ResonAnza. Python, OCR and systems that show their sources. Belém, Brazil.">
 <meta name="theme-color" content="#04140f"><meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://prinny2.github.io/">
@@ -32,432 +32,174 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=lang2">
-<style>.who{display:flex;gap:14px;align-items:center;margin-bottom:8px}.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line2)}.who b{display:block}.who span{color:var(--mut);font-size:15px}.pipe h3{font-size:16px}@media(max-width:1000px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe li::after{display:none}}@media(max-width:560px){.pipe{grid-template-columns:1fr}}@media(min-width:821px){.front{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1000px){.pipe li::after{display:none!important}}.labc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#fff}@media(min-width:821px){.front.labc{grid-template-columns:repeat(3,minmax(0,1fr))}}#leadbellus{scroll-margin-top:82px}
-.hero{padding-block:clamp(28px,5vw,64px)}
-.hero-grid{align-items:center}
-.hero .lead{max-width:46ch;line-height:1.5}
-.hero .scope{margin-top:14px;font-size:16px;color:var(--mut)}
-.hero .scope strong{color:var(--ink)}
-.hero .cta{margin-top:22px;align-items:center;gap:14px 20px}
-.hero .cta a:not(.btn){font-size:15px;color:var(--ink)}
-.hero .cta .btn{width:auto}
-.sample{margin:0;display:grid;gap:12px;padding:clamp(14px,2vw,22px);background:var(--card-solid);border-color:var(--line2)}
-.sample .eyebrow{letter-spacing:.08em;font-size:11px;line-height:1.4}
-.sample h2{font:600 clamp(19px,2vw,23px)/1.2 var(--sans)}
-.sample-row{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4.3;background:var(--paper)}
-.sample-row img{position:absolute;max-width:none;width:155%;top:50%;left:0;transform:translateY(-50.5%)}
-.sample-row::after{content:"";position:absolute;left:42.9%;width:52.7%;top:37%;height:25%;border-radius:3px;box-shadow:0 0 0 2px #b45100;background:#ffb45038;transform:rotate(1.5deg)}
-.sample fieldset{padding:0;border:0;margin:0}
-.sample legend,.sample small{font-size:13px;color:var(--mut);line-height:1.4}
-.sample legend{margin:0 0 7px;padding:0}
-.readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.readings label{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid var(--line2);border-radius:9px;padding:10px 3px;font:500 clamp(13px,1.3vw,16px)/1.3 var(--mono);min-height:46px}
-.readings input{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
-.readings label::before{content:"";width:13px;height:13px;border:1px solid var(--mut);border-radius:50%;flex:none}
-.readings input:checked+label::before{border-color:var(--agua);background:var(--agua);box-shadow:inset 0 0 0 3px var(--card-solid)}
-@media(forced-colors:active){.readings input:checked+label::before{background:Highlight;forced-color-adjust:none}}
-.readings input:checked+label{border-color:var(--agua);background:var(--agua2)}
-.readings input:focus+label{outline:2px solid var(--gold);outline-offset:2px}
-.match,.mismatch{font-size:15px;line-height:1.45}
-.match b{color:var(--agua)}.mismatch b{color:var(--gold)}
-.sample [role=status]{grid-column:1/-1;margin-top:4px}
-.sample [role=status] p{display:none}
-#first-pass:checked~div .mismatch,#second-pass:checked~div .match{display:block}
-.sample .detail{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
-#demos{padding-block:clamp(36px,5vw,64px)}
-#demos .sec-h{gap:10px;margin-bottom:22px}
-#demos a.card{color:inherit;text-decoration:none;transition:border-color .18s ease,transform .18s ease,background-color .18s ease}
-#demos a.card:hover{border-color:var(--agua)}
-#demos .demo-feat{padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0}
-#demos .demo-thumb{position:relative;aspect-ratio:1200/630;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2)}
-#demos .demo-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .32s ease}
-#demos .demo-thumb.is-scan{background:var(--paper);box-shadow:inset 0 0 0 1px rgba(4,20,15,.08)}
-#demos .demo-thumb.is-scan img{object-position:36% 46%}
-#demos .demo-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-#demos .demo-body p,#demos .sim-card p{color:var(--mut);font-size:15px;line-height:1.5}
-#demos .demo-meta{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
-.demo-for{font:500 12px/1.3 var(--mono);color:var(--agua)}
-.demo-pill{font:500 11px/1.2 var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);background:color-mix(in srgb,var(--bg2) 60%,transparent);white-space:nowrap}
-.demo-pill.real{color:var(--agua);border-color:color-mix(in srgb,var(--agua) 38%,transparent);background:var(--agua2)}
-#demos .arr{display:inline-block;color:var(--agua);margin-left:2px;transition:transform .18s ease}
-#demos #panorama{margin-top:clamp(22px,3vw,30px);background:var(--card)}
-.demo-tier2{margin-top:clamp(40px,5.5vw,60px);padding-top:clamp(30px,4vw,46px);border-top:1px solid var(--line)}
-.demo-tier2 .sec-h{margin-bottom:18px}
-.demo-links{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 14px/1.4 var(--sans)}
-.demo-links a{display:inline-flex;align-items:center;min-height:36px}
-.demo-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:18px}
-.demo-filters{display:flex;flex-wrap:wrap;gap:8px}
-.demo-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mut);font:500 13px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
-.demo-chip:hover{border-color:var(--agua);color:var(--ink)}
-.demo-chip[aria-pressed="true"]{border-color:var(--agua);background:var(--agua2);color:var(--agua)}
-.demo-chip .chip-n{font-size:11.5px;opacity:.82;font-variant-numeric:tabular-nums}
-.demo-count{font:500 12px/1.4 var(--mono);color:var(--dim)}
-#demos .sim-card{padding:18px;display:flex;flex-direction:column;gap:10px}
-#demos .sim-card[hidden]{display:none}
-#demos .sim-card h3,#demos .demo-feat h3{font-size:18px;line-height:1.28}
-.sim-case{margin-top:auto;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 72%,var(--card-solid));display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:500 11.5px/1.35 var(--mono);color:var(--ink)}
-.sim-case .sep{color:var(--dim);user-select:none}
-.sim-case .ctx{color:var(--mut)}
-.sim-case .out{padding:2px 7px;border-radius:6px;font-size:11px;white-space:nowrap}
-.sim-case .out.bad{color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,transparent);border:1px solid color-mix(in srgb,var(--rose) 34%,transparent)}
-.sim-case .out.warn{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent)}
-.sim-case .out.ok{color:var(--agua);background:var(--agua2);border:1px solid color-mix(in srgb,var(--agua) 36%,transparent)}
-#demos .demo-more{margin-top:22px}
-#demos .demo-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);transition:border-color .15s ease}
-#demos .demo-more summary::-webkit-details-marker{display:none}
-#demos .demo-more summary:hover,#demos .demo-more[open] summary{border-color:var(--agua)}
-.demo-more-title{display:grid;gap:2px}
-.demo-more-title b{font:600 15px/1.3 var(--sans);color:var(--ink)}
-.demo-more-title span{font:400 13.5px/1.35 var(--sans);color:var(--mut)}
-.demo-more-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-#demos .demo-more .chev{width:18px;height:18px;color:var(--agua);transition:transform .2s ease;flex-shrink:0}
-#demos .demo-more[open] .chev{transform:rotate(180deg)}
-#demos .demo-more .g2{margin-top:14px}
-@media(prefers-reduced-motion:no-preference){
-  #demos a.card:hover{transform:translateY(-2px)}
-  #demos .demo-feat:hover .demo-thumb img{transform:scale(1.025)}
-  #demos a.card:hover .arr{transform:translate(2px,-2px)}
-}
-@media(max-width:560px){
-  #demos .demo-body{padding:14px 16px 16px}
-  #demos .sim-card{padding:15px}
-  #demos .demo-chip{padding:0 11px;font-size:12px;gap:6px}
-  #demos .demo-filters{gap:7px}
-  #demos .demo-more summary{padding:12px 14px}
-  #demos .demo-more-right .demo-pill{display:none}
-}
-@media(min-width:901px){.hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
-@media(max-width:900px){.hero-grid{max-width:620px;margin:auto}.hero .lead{max-width:none}}
-@media(max-width:560px){
-  .hero{padding-block:22px 28px}.hero-grid{gap:20px}
-  .hero h1{margin:12px 0;font-size:clamp(33px,9.8vw,48px)}
-  .hero .scope{font-size:14px;margin-top:9px}.hero .cta{gap:10px 16px;margin-top:16px}
-  .hero .cta :is(.btn,a:not(.btn)){font-size:14px}
-  .who img{width:48px;height:48px}.who span{display:block;font-size:13px;line-height:1.35}
-  .sample{gap:10px}.sample .eyebrow{font-size:10px}
-}
-@media(max-width:360px){.readings label{font-size:11px;gap:4px}.hero .cta{column-gap:12px}.hero .cta .btn{padding-inline:10px}}
-#open-water .stat{display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow-wrap:anywhere}
-#open-water .stat b{font-size:clamp(30px,2.45vw,38px)}
-#open-water .stat .tag{margin-top:auto}
-#open-water .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,197px),1fr));margin-bottom:22px}
-@media(max-width:480px){.stat b{font-size:34px}.stat{gap:4px 12px;padding:14px}.stat span{font-size:14px}.stat .tag{font-size:11px}.hero{padding:32px 0}.hero .btn{padding:13px 14px}}
-@media(max-width:430px){.top .wrap{gap:8px}.brand{font-size:clamp(18px,5.65vw,24px);gap:5px}.tools{gap:4px;flex-shrink:0}.btn-i{padding:0 8px}}
-@media(max-width:350px){.top .wrap{padding-inline:12px}.btn-i{gap:4px}}
-#projects .feat{overflow:hidden;padding:0 0 22px;gap:12px}
-#projects .feat>:not(.project-cover){margin-inline:20px}
-#projects .project-cover{display:block;background:#071e1b}
-#projects .project-cover:focus-visible{outline-offset:-4px}
-#projects .project-cover img{width:100%;aspect-ratio:1200/630;display:block}
-#projects .feat .k{margin-top:7px}
-.hero .work-links{display:flex;align-items:center;flex-wrap:wrap;gap:2px 20px;margin-top:10px;font-size:14px}
-.hero .work-links a{padding-block:7px}
-</style>
-<link rel="stylesheet" href="assets/panorama.css">
+<link rel="stylesheet" href="assets/home.css">
 <script src="/assets/vf-metrics.js" data-page="home" defer></script>
-<script defer src="/assets/panorama.js"></script>
-<script defer src="assets/demos-filter.js"></script>
-<style>
-.first-demos{display:grid;gap:9px;margin-top:18px}
-.first-demos a{display:grid;grid-template-columns:clamp(68px,7vw,94px) 1fr auto;gap:13px;align-items:center;padding:9px 14px 9px 9px;border-radius:14px;background:var(--card-solid);border:1px solid var(--line2);text-decoration:none;line-height:1.32;color:var(--ink)}
-.first-demos a:hover,.first-demos a:focus-visible{border-color:var(--agua)}
-.first-demos img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:7px}
-.first-demos b{display:block;font-size:16px}
-.first-demos span span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
-.first-demos span[aria-hidden]{color:var(--agua);font-size:20px}
-.hero .cta a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:540px){
- section.hero{padding-top:18px}.hero .lead{font-size:18px;line-height:1.38}
- .first-demos a{gap:10px;padding:8px;grid-template-columns:64px 1fr auto}
- .first-demos span span{font-size:13px}.first-demos b{font-size:15px}
- .hero .cta{margin-top:12px;gap:4px 13px}.hero .cta .btn{padding:11px 12px}
-}
-</style></head>
+</head>
 <body>
-<a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
+<a href="#main" class="skip" data-pt="Pular para o conteúdo">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="./">Vinícius <span>Freire</span></a>
-<nav class="nav" aria-label="Sections" data-pt-aria="Seções"><a href="#demos" data-pt="Demos">Demos</a><a href="#projects" data-pt="Projetos">Projects</a><a href="genai.html" data-pt="Estudos de caso">Case studies</a><a href="lab.html" data-pt="Laboratório">Lab</a><a href="#open-water" data-pt="Pesquisa">Research</a><a href="#stack" data-pt="Tecnologias">Stack</a><a href="#contact" data-pt="Contato">Contact</a></nav>
+<nav class="nav" aria-label="Sections" data-pt-aria="Seções"><a href="#resonanza" data-pt="Atlas">Atlas</a><a href="#projects" data-pt="Projetos">Projects</a><a href="#more" data-pt="Mais">More</a><a href="#contact" data-pt="Contato">Contact</a></nav>
 <div class="tools"><div id="lang" role="group" aria-label="Language" data-pt-aria="Idioma">
 <button type="button" lang="en" data-language="en" aria-pressed="true" aria-label="English">English</button>
 <button type="button" lang="pt-BR" data-language="pt" aria-pressed="false" aria-label="Português">PT</button>
 </div>
 <button class="btn-i" id="theme" type="button" aria-label="Switch light or dark theme" data-pt-aria="Alternar tema claro ou escuro"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<details class="menu" id="menu"><summary class="btn-i" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="menu-p" aria-label="Sections" data-pt-aria="Seções"><a href="#demos" data-pt="Demos">Demos</a><a href="#projects" data-pt="Projetos">Projects</a><a href="genai.html" data-pt="Estudos de caso">Case studies</a><a href="lab.html" data-pt="Laboratório">Lab</a><a href="#open-water" data-pt="Pesquisa">Research</a><a href="#stack" data-pt="Tecnologias">Stack</a><a href="#contact" data-pt="Contato">Contact</a></nav></details></div>
+<details class="menu" id="menu"><summary class="btn-i" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="menu-p" aria-label="Sections" data-pt-aria="Seções"><a href="#resonanza" data-pt="Atlas">Atlas</a><a href="#projects" data-pt="Projetos">Projects</a><a href="#more" data-pt="Mais">More</a><a href="#contact" data-pt="Contato">Contact</a></nav></details></div>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
-<div class="hero-grid"><div>
-<div class="who"><img src="photo.jpg" alt="Vinícius Freire" width="64" height="64"><div><b>Vinícius Freire</b><span data-pt="Belém, Brasil · UTC−3">Belém, Brazil · UTC−3</span></div></div>
-<h1 data-pt="Desenvolvedor de &lt;em&gt;IA aplicada&lt;/em&gt;">Applied <em>AI</em> Engineer</h1>
-<p class="lead" data-pt="Desenvolvo APIs em Python e sistemas de IA que mostram de onde veio cada resposta.">I build Python APIs and AI systems that show where each answer came from.</p>
-<p class="scope" data-pt="Na ResonAnza, criei a Orquestra para extrair dados de &lt;strong&gt;8.099 PDFs&lt;/strong&gt; de poços brasileiros. Dá para conferir cada valor na página original.">At ResonAnza, I built Orquestra to extract data from <strong>8,099 PDFs</strong> about Brazilian wells. You can trace each value back to the page it came from.</p>
-<div class="first-demos">
-<a href="panorama-native.html" data-evt="open_demo">
-<img width="94" height="61" src="assets/panorama-trace.jpg" alt="">
-<span><b>Panorama</b><span data-pt="Veja como rastreio dependências no meu app para macOS.">Trace a sync failure in three views from my Mac app.</span></span><span aria-hidden="true">→</span></a>
-<a href="demos/source-audit/" data-evt="open_demo">
-<img width="94" height="61" src="assets/ocr-lab-table.webp" alt="">
-<span><b data-pt="Orquestra · Auditoria de OCR · EN">Orquestra · OCR audit</b><span data-pt="Confira um dígito que mudou a leitura em 100.000 mg/L.">Check the digit that changed a reading by 100,000 mg/L.</span></span><span aria-hidden="true">→</span></a>
-</div>
-<div class="cta"><a class="btn p" href="mailto:vpaes.freire02@gmail.com" data-pt="Fale comigo ↗">Email me ↗</a><a href="vinicius-freire-resume.pdf" data-pt="Currículo">Résumé</a><a href="https://github.com/prinny2">GitHub</a><a href="#demos" data-pt="Demos ↓">Demos ↓</a></div>
-</div>
-<article class="sample card" aria-labelledby="sample-title">
-<span class="eyebrow" data-pt="Acervo público da ANP · Laudo de 1983">ANP public archive · 1983 lab report</span>
-<h2 id="sample-title" data-pt="Qual leitura bate com o laudo?">Which reading matches the scan?</h2>
-<div class="sample-row"><img src="assets/ocr-lab-table.webp" alt="Chloride row from a Brazilian water report. The form uses a dot for thousands and a comma for decimals. The second column reads 3,090.47 meq/L." data-pt-alt="Linha de cloreto de um laudo brasileiro. A segunda coluna indica 3.090,47 meq/L." width="1503" height="837" fetchpriority="high"></div>
-<fieldset>
-<legend data-pt="Escolha uma leitura de cloreto para comparar com a segunda coluna.">Choose a chloride reading to check it against the second column.</legend>
-<div class="readings">
-<input id="first-pass" type="radio" name="chloride" value="209591" aria-describedby="sample-result" checked>
-<label for="first-pass" data-pt="209.591 mg/L">209,591 mg/L</label>
-<input id="second-pass" type="radio" name="chloride" value="109591" aria-describedby="sample-result">
-<label for="second-pass" data-pt="109.591 mg/L">109,591 mg/L</label>
-<div id="sample-result" role="status" aria-atomic="true">
-<p class="mismatch" data-pt="&lt;b&gt;Confira o primeiro dígito.&lt;/b&gt; A conversão da segunda coluna dá cerca de 109.557 mg/L."><b>Check the first digit.</b> The second column converts to about 109,557 mg/L.</p>
-<p class="match" data-pt="&lt;b&gt;As duas colunas são compatíveis.&lt;/b&gt; O valor lido fica 0,03% acima dos 109.557 mg/L calculados."><b>The two columns agree.</b> This reading is 0.03% above the converted value of 109,557 mg/L.</p>
-</div>
-</div>
-</fieldset>
-<div class="detail"><a data-evt="open_demo" href="demos/source-audit/" data-pt="Conferir o laudo e exportar JSON →">Inspect the scan and export JSON →</a><small data-pt="Sem cadastro">No sign-in</small></div>
-</article>
-</div>
+<div class="who"><img src="photo.jpg" alt="Vinícius Freire" width="64" height="64"><span data-pt="Belém, Brasil · UTC−3">Belém, Brazil · UTC−3</span></div>
+<h1>Vinícius <em>Freire</em></h1>
+<p class="role" data-pt="Engenheiro de IA aplicada · &lt;span&gt;fundador da ResonAnza&lt;/span&gt;">Applied AI Engineer · <span>founder of ResonAnza</span></p>
+<p class="lead" data-pt="Construo sistemas que mostram de onde veio cada resposta.">I build systems that show where each answer came from.</p>
+<div class="cta"><a href="vinicius-freire-resume.pdf" class="btn p" data-pt="Currículo (PDF)">Résumé (PDF)</a><a href="mailto:vpaes.freire02@gmail.com" class="btn s" data-pt="Fale comigo">Email me</a><a class="plain" href="https://www.linkedin.com/in/viniciuspaesfreire/">LinkedIn</a><a class="plain" href="https://github.com/prinny2">GitHub</a></div>
 </div></section>
-<section id="demos"><div class="wrap">
-<div class="sec-h">
-<span class="eyebrow" data-pt="Aplicativo · Documento · Pesquisa">App · Document · Research</span>
-<h2 data-pt="Projetos em &lt;em&gt;detalhe&lt;/em&gt;">Inside the <em>projects</em></h2>
-<p class="lead" data-pt="Capturas reais, laudos do acervo e dados públicos — cada exemplo ligado à sua origem.">Real captures, archival scans, and public datasets — each linked to its source.</p>
-</div>
-<div class="g3">
-<a class="card demo-feat" data-evt="open_demo" href="panorama-native.html">
-<div class="demo-thumb"><img src="assets/panorama-trace.jpg" alt="" loading="lazy" width="2260" height="1470"></div>
-<div class="demo-body">
-<div class="demo-meta"><span class="demo-for">Panorama · Swift + Metal</span><span class="demo-pill real" data-pt="Capturas do app">App captures</span></div>
-<h3><span data-pt="Siga o caminho de um registro">Trace a missing record</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Três telas geradas pelo meu app nativo para macOS. Os serviços são fictícios para preservar a privacidade.">Three views rendered by my Swift and Metal app. The service names and connections are fictional for privacy.</p>
-</div></a>
-<a class="card demo-feat" data-evt="open_demo" href="demos/source-audit/">
-<div class="demo-thumb is-scan"><img src="assets/ocr-lab-table.webp" alt="" loading="lazy" width="1503" height="837"></div>
-<div class="demo-body">
-<div class="demo-meta"><span class="demo-for">Orquestra · OCR · EN</span><span class="demo-pill real" data-pt="Laudo de 1983">1983 ANP scan</span></div>
-<h3><span data-pt="Encontre o erro de OCR">Catch a misread digit</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Oculte a segunda coluna do laudo de 1983 e veja por que a leitura precisa de revisão humana.">Hide the second column on the 1983 scan. See why the reading now needs human review.</p>
-</div></a>
-<a class="card demo-feat" href="https://resonanza.com.br/atlas/">
-<div class="demo-thumb"><img src="assets/proximity-map.webp" alt="" loading="lazy" width="976" height="900"></div>
-<div class="demo-body">
-<div class="demo-meta"><span class="demo-for" data-pt="Atlas · ANP × SIAGAS">Water Atlas · ANP × SIAGAS</span><span class="demo-pill real" data-pt="Dados públicos">Public data</span></div>
-<h3><span data-pt="Explore o mapa do Brasil">Explore the map of Brazil</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Explore mapas e fontes públicas. A proximidade entre poços orienta a investigação, sem demonstrar contaminação.">Explore public records and regional studies. Proximity helps prioritize follow-up. It cannot establish contamination.</p>
-</div></a>
-</div>
 
-<article id="panorama" aria-labelledby="pw-title">
-<div>
-<span class="eyebrow">Panorama · macOS · Swift + Metal</span>
-<h2 id="pw-title" data-pt="E se eu desligar o Mac?">What stops when I shut down my Mac?</h2>
-<p data-pt="Criei o Panorama para visualizar quais serviços dependem do meu Mac. Nesta simulação, os documentos chegam à nuvem. Como manter o site atualizado com o Mac desligado? Mova uma tarefa por vez. Os serviços são fictícios.">I built Panorama to map which services depend on my Mac. In this simulation, scans arrive in cloud storage. Can you keep the site up to date with the Mac off? Try moving one job at a time. All services here are fictional.</p>
-<a href="panorama-native.html" data-pt="Ver o grafo do app no Mac →">Explore the native Mac graph →</a><br>
-<a href="demos/tool-review/#terminal" data-evt="open_demo" data-pt="Testar a aprovação de comandos da Iara →">Try Iara’s command review →</a>
+<section class="atlas" id="resonanza" aria-labelledby="atlas-title"><div class="wrap"><div class="panel">
+<div class="pitch">
+<span class="kicker" data-pt="Em desenvolvimento · não lançado">In development · not launched</span>
+<h2 id="atlas-title">ResonAnza <em>Atlas</em></h2>
+<p class="lead" data-pt="Poços, água subterrânea e documentos num só mapa, com a fonte de cada número.">Wells, groundwater and documents on one map, with the source of every number.</p>
+<div class="who-for">
+<div><h3 data-pt="Óleo e gás">Oil and gas</h3><p data-pt="Seus poços perto de água doce, em ordem de triagem, com o motivo de cada um e relatório em PDF.">Your wells near fresh water, in screening order, with the reason for each and a PDF report.</p></div>
+<div><h3 data-pt="Agronegócio">Agribusiness</h3><p data-pt="Poços de água registrados no entorno: profundidade e salinidade estimada, antes de planejar a irrigação.">Registered water wells around your site: depth and estimated salinity, before you plan irrigation.</p></div>
 </div>
-<div class="sim"><label><input id="mac-off" type="checkbox" aria-controls="mac-states"><span data-pt="Simular o Mac desligado">Simulate Mac shutdown</span></label>
-<div class="moves">
-<label><input type="checkbox" id="worker-cloud"><span data-pt="OCR na nuvem">Move OCR to cloud</span></label>
-<label><input type="checkbox" id="sync-cloud"><span data-pt="Sincronização na nuvem">Move sync to cloud</span></label>
+<a class="btn p" id="field-test" data-evt="request_field_test" href="mailto:contato@resonanza.com.br?subject=Free%20field%20test%20%C2%B7%20ResonAnza%20Atlas&amp;body=Organisation%3A%0AOil%20and%20gas%20or%20agribusiness%3A%0AArea%20of%20interest%3A%0A" data-en-href="mailto:contato@resonanza.com.br?subject=Free%20field%20test%20%C2%B7%20ResonAnza%20Atlas&amp;body=Organisation%3A%0AOil%20and%20gas%20or%20agribusiness%3A%0AArea%20of%20interest%3A%0A" data-pt-href="mailto:contato@resonanza.com.br?subject=Teste%20de%20campo%20sem%20custo%20%C2%B7%20ResonAnza%20Atlas&amp;body=Organiza%C3%A7%C3%A3o%3A%0A%C3%93leo%20e%20g%C3%A1s%20ou%20agroneg%C3%B3cio%3A%0A%C3%81rea%20de%20interesse%3A%0A" data-pt="Pedir teste de campo sem custo">Request a free field test</a>
+<p class="note" data-pt="Triagem, não prova de contaminação. Sem revisão por profissional com registro.">Screening, not proof of contamination. Not reviewed by a registered professional.</p>
 </div>
-<div id="mac-states" aria-live="polite" aria-atomic="true">
-<ul>
-<li><span data-pt="Leitura por OCR">OCR worker</span><b id="ocr-state">Mac · Running</b></li>
-<li><span data-pt="Sincronização">Sync job</span><b id="sync-state">Mac · Running</b></li>
-<li><span data-pt="API na nuvem">Cloud API</span><b data-pt="Ativa">Running</b></li>
-<li><span data-pt="Site publicado">Published site</span><b data-pt="No ar">Online</b></li>
-<li><span data-pt="Dados exibidos">Displayed data</span><b id="fresh">Current</b></li>
-</ul>
-<small id="explain">New scans reach the site. Switch off the Mac to test this setup.</small>
-</div><button type="button" id="pw-reset" data-pt="Reiniciar">Reset simulation</button>
-</div></article>
+<figure class="map">
+<div class="readout" aria-live="polite" aria-atomic="true"><b id="st-value">657</b><span id="st-name">Sergipe</span></div>
+<div class="tiles" role="group" aria-label="Screening by state" data-pt-aria="Triagem por estado">
+<button type="button" class="tile dim" style="--c:3;--r:1;--h:0%" data-name="Roraima" data-v="" aria-pressed="false" aria-label="Roraima"><span>RR</span></button>
+<button type="button" class="tile dim" style="--c:5;--r:1;--h:0%" data-name="Amapá" data-v="" aria-pressed="false" aria-label="Amapá"><span>AP</span></button>
+<button type="button" class="tile" style="--c:3;--r:2;--h:39%" data-name="Amazonas" data-v="60" aria-pressed="false" aria-label="Amazonas: 60"><span>AM</span></button>
+<button type="button" class="tile dim" style="--c:4;--r:2;--h:0%" data-name="Pará" data-v="" aria-pressed="false" aria-label="Pará"><span>PA</span></button>
+<button type="button" class="tile" style="--c:5;--r:2;--h:30%" data-name="Maranhão" data-v="26" aria-pressed="false" aria-label="Maranhão: 26"><span>MA</span></button>
+<button type="button" class="tile dim" style="--c:6;--r:2;--h:0%" data-name="Ceará" data-v="" aria-pressed="false" aria-label="Ceará"><span>CE</span></button>
+<button type="button" class="tile" style="--c:7;--r:2;--h:46%" data-name="Rio Grande do Norte" data-v="99" aria-pressed="false" aria-label="Rio Grande do Norte: 99"><span>RN</span></button>
+<button type="button" class="tile dim" style="--c:1;--r:3;--h:0%" data-name="Acre" data-v="" aria-pressed="false" aria-label="Acre"><span>AC</span></button>
+<button type="button" class="tile dim" style="--c:2;--r:3;--h:0%" data-name="Rondônia" data-v="" aria-pressed="false" aria-label="Rondônia"><span>RO</span></button>
+<button type="button" class="tile dim" style="--c:4;--r:3;--h:0%" data-name="Tocantins" data-v="" aria-pressed="false" aria-label="Tocantins"><span>TO</span></button>
+<button type="button" class="tile dim" style="--c:5;--r:3;--h:0%" data-name="Piauí" data-v="" aria-pressed="false" aria-label="Piauí"><span>PI</span></button>
+<button type="button" class="tile dim" style="--c:6;--r:3;--h:0%" data-name="Pernambuco" data-v="" aria-pressed="false" aria-label="Pernambuco"><span>PE</span></button>
+<button type="button" class="tile dim" style="--c:7;--r:3;--h:0%" data-name="Paraíba" data-v="" aria-pressed="false" aria-label="Paraíba"><span>PB</span></button>
+<button type="button" class="tile dim" style="--c:3;--r:4;--h:0%" data-name="Mato Grosso" data-v="" aria-pressed="false" aria-label="Mato Grosso"><span>MT</span></button>
+<button type="button" class="tile dim" style="--c:4;--r:4;--h:0%" data-name="Goiás" data-v="" aria-pressed="false" aria-label="Goiás"><span>GO</span></button>
+<button type="button" class="tile" style="--c:5;--r:4;--h:55%" data-name="Bahia" data-v="154" aria-pressed="false" aria-label="Bahia: 154"><span>BA</span></button>
+<button type="button" class="tile" style="--c:6;--r:4;--h:100%" data-name="Sergipe" data-v="657" aria-pressed="true" aria-label="Sergipe: 657"><span>SE</span></button>
+<button type="button" class="tile" style="--c:7;--r:4;--h:42%" data-name="Alagoas" data-v="76" aria-pressed="false" aria-label="Alagoas: 76"><span>AL</span></button>
+<button type="button" class="tile dim" style="--c:3;--r:5;--h:0%" data-name="Mato Grosso do Sul" data-v="" aria-pressed="false" aria-label="Mato Grosso do Sul"><span>MS</span></button>
+<button type="button" class="tile dim" style="--c:4;--r:5;--h:0%" data-name="Distrito Federal" data-v="" aria-pressed="false" aria-label="Distrito Federal"><span>DF</span></button>
+<button type="button" class="tile dim" style="--c:5;--r:5;--h:0%" data-name="Minas Gerais" data-v="" aria-pressed="false" aria-label="Minas Gerais"><span>MG</span></button>
+<button type="button" class="tile" style="--c:6;--r:5;--h:60%" data-name="Espírito Santo" data-v="199" aria-pressed="false" aria-label="Espírito Santo: 199"><span>ES</span></button>
+<button type="button" class="tile" style="--c:3;--r:6;--h:20%" data-name="Paraná" data-v="5" aria-pressed="false" aria-label="Paraná: 5"><span>PR</span></button>
+<button type="button" class="tile dim" style="--c:4;--r:6;--h:0%" data-name="São Paulo" data-v="" aria-pressed="false" aria-label="São Paulo"><span>SP</span></button>
+<button type="button" class="tile dim" style="--c:5;--r:6;--h:0%" data-name="Rio de Janeiro" data-v="" aria-pressed="false" aria-label="Rio de Janeiro"><span>RJ</span></button>
+<button type="button" class="tile" style="--c:3;--r:7;--h:20%" data-name="Rio Grande do Sul" data-v="6" aria-pressed="false" aria-label="Rio Grande do Sul: 6"><span>RS</span></button>
+<button type="button" class="tile" style="--c:4;--r:7;--h:20%" data-name="Santa Catarina" data-v="5" aria-pressed="false" aria-label="Santa Catarina: 5"><span>SC</span></button>
+</div>
+<figcaption data-pt="&lt;b&gt;Triagem de óleo e gás por estado.&lt;/b&gt; Poços abandonados ou de injeção a até 1 km de água doce: 1.303 em 19 estados, cruzados com 157.282 poços de água registrados. Dados públicos, 10 maiores estados. Toque num estado."><b>Oil and gas screening by state.</b> Abandoned or injection wells within 1 km of fresh water: 1,303 in 19 states, cross-checked with 157,282 registered groundwater wells. Public data, top 10 states shown. Tap a state.</figcaption>
+</figure>
+</div></div></section>
 
-<div class="demo-tier2">
-<div class="sec-h">
-<span class="eyebrow" data-pt="Dados fictícios · Sem chamadas a modelos">Fictional data · No live model calls</span>
-<h2 data-pt="Simulações no &lt;em&gt;navegador&lt;/em&gt;">Browser <em>simulations</em></h2>
-<p class="lead" data-pt="Modos de falha extraídos de projetos reais para testar cada regra diretamente no navegador.">Interactive failure modes extracted from real projects so you can test each safeguard directly in the browser.</p>
-<div class="demo-links">
-<a href="https://github.com/Resonanza/lead-intelligence" data-pt="LeadSolar: código e testes no GitHub ↗">LeadSolar source &amp; tests ↗</a>
-<a href="https://github.com/prinny2/statement-check" data-pt="Statement Check: Python e 41 testes ↗">Statement Check · 41 tests ↗</a>
-</div>
-</div>
+<section id="projects"><div class="wrap">
+<h2 data-pt="Três &lt;em&gt;projetos&lt;/em&gt;">Three <em>projects</em></h2>
+<article class="proj" id="orquestra">
+<a class="shot" href="demos/source-audit/" data-evt="open_demo"><img src="assets/cover-ocr.jpg" alt="A 1983 water analysis report" data-pt-alt="Laudo de água de 1983" width="1200" height="630" loading="lazy"></a>
+<div><span class="kicker">Python · Swift · OCR</span><h3>Orquestra</h3>
+<p data-pt="Transforma registros escaneados de poços em valores que se conferem na página. Defini requisitos e testes e construí com agentes de IA que programam.">Turns scanned well records into values you can trace to the page. I set the requirements and tests and built it with AI coding agents.</p>
+<p class="links"><a href="demos/source-audit/" data-evt="open_demo" data-pt="Conferir um erro de OCR →">Check an OCR error →</a><a href="genai.html#orquestra" data-pt="Avaliação com 30 casos">30-case evaluation</a></p></div>
+</article>
+<article class="proj" id="panorama">
+<a class="shot" href="panorama-native.html" data-evt="open_demo"><img src="assets/panorama-trace.jpg" alt="Dependency graph in the Panorama Mac app" data-pt-alt="Grafo de dependências no app Panorama para Mac" width="1200" height="630" loading="lazy"></a>
+<div><span class="kicker">macOS · Swift · Metal</span><h3>Panorama</h3>
+<p data-pt="App para Mac que mostra o que para quando meu computador desliga. Os serviços exibidos são fictícios.">A Mac app that shows which services stop when my computer does. Services shown are fictional.</p>
+<p class="links"><a href="panorama-native.html" data-evt="open_demo" data-pt="Seguir uma falha →">Trace a sync failure →</a><a href="panorama.html" data-pt="Simular o desligamento">Try the shutdown simulation</a></p></div>
+</article>
+<article class="proj" id="leadbellus">
+<a class="shot" href="genai.html#leadbellus" data-evt="open_demo"><img src="assets/cover-replies.jpg" alt="Clinic staff reviewing a drafted reply" data-pt-alt="Equipe de clínica revisando um rascunho de resposta" width="1200" height="630" loading="lazy"></a>
+<div><span class="kicker">TypeScript · Next.js · LLMs</span><h3>LeadBellus</h3>
+<p data-pt="Prepara respostas de WhatsApp para clínicas. Preço ou horário inventado é reescrito, e a equipe decide o que enviar.">Drafts WhatsApp replies for clinics. An invented price or time gets rewritten, and staff decide what to send.</p>
+<p class="links"><a href="genai.html#leadbellus" data-pt="Regras e testes →">Checks and tests →</a><a href="demos/clinic-replies/" data-evt="open_demo" data-pt="Revisar um rascunho">Review a draft</a></p></div>
+</article>
+</div></section>
 
-<div class="demo-toolbar">
+<section id="more"><div class="wrap">
+<details class="more" id="more-box"><summary><span data-pt="Mais: simulações, pesquisa e ferramentas">More: simulations, research and tools</span></summary>
+<div class="groups">
+<div class="group wide" id="demos"><h3 data-pt="Simulações no navegador">Browser simulations</h3><p class="note" data-pt="Dados fictícios ou históricos públicos. Sem cadastro.">Fictional or public historical data. No sign-in.</p>
 <div class="demo-filters" id="demo-filters" role="group" aria-label="Filter simulations by topic" data-pt-aria="Filtrar simulações por tema">
 <button type="button" class="demo-chip" data-filter="all" aria-pressed="true"><span data-pt="Todas">All</span><span class="chip-n">6</span></button>
 <button type="button" class="demo-chip" data-filter="grounding" aria-pressed="false"><span data-pt="IA com fontes">Grounded AI</span><span class="chip-n">2</span></button>
 <button type="button" class="demo-chip" data-filter="agents" aria-pressed="false"><span data-pt="Agentes e eventos">Agents &amp; Events</span><span class="chip-n">2</span></button>
 <button type="button" class="demo-chip" data-filter="rules" aria-pressed="false"><span data-pt="Regras e auditoria">Rules &amp; Audits</span><span class="chip-n">2</span></button>
 </div>
-<span class="demo-count" id="demo-filter-status" aria-live="polite">Showing all 6 simulations.</span>
+<p class="note" id="demo-filter-status" aria-live="polite">Showing all 6 simulations.</p>
+<ul class="cols" id="demo-sim-grid">
+<li data-cat="grounding"><a href="demos/answer-check/" data-evt="open_demo" data-pt="Conferir citação · EN">Citation check · EN</a></li>
+<li data-cat="grounding"><a href="demos/clinic-replies/" data-evt="open_demo" data-pt="Respostas de clínica · PT / EN">Clinic replies · EN / PT</a></li>
+<li data-cat="agents"><a href="demos/tool-review/" data-evt="open_demo" data-pt="Permissões da Iara · EN">Iara permissions · EN</a></li>
+<li data-cat="agents"><a href="demos/webhook-replay/" data-evt="open_demo" data-pt="Evento repetido · EN">Webhook replay · EN</a></li>
+<li data-cat="rules"><a href="demos/lead-scoring/" data-evt="open_demo" data-pt="Pontuação de lead · PT / EN">Lead scoring · EN / PT</a></li>
+<li data-cat="rules"><a href="https://prinny2.github.io/statement-check/" data-evt="open_demo" data-pt="Saldo divergente · Statement Check">Mismatched balance · Statement Check</a></li>
+</ul>
+<h4 data-pt="Outras simulações">More simulations</h4>
+<ul class="cols">
+<li><a href="demos/source-audit/" data-evt="open_demo" data-pt="Auditoria de OCR · EN">OCR audit · EN</a></li>
+<li><a href="demos/tool-review/#terminal" data-evt="open_demo" data-pt="Aprovação de comandos · EN">Iara command review · EN</a></li>
+<li><a href="demos/reply-review/" data-evt="open_demo" data-pt="Revisar resposta · EN">Reply review · EN</a></li>
+<li><a href="demos/note-check/" data-evt="open_demo" data-pt="Conferir agendamento · EN">Booking check · EN</a></li>
+<li><a href="demos/threshold-lab/" data-evt="open_demo" data-pt="Limite de alerta · EN">Alert threshold · EN</a></li>
+<li><a href="demos/lead-routing/" data-evt="open_demo" data-pt="Triagem de proposta · EN">Intake routing · EN</a></li>
+<li><a href="panorama.html" data-evt="open_demo" data-pt="Mac desligado">Mac shutdown</a></li>
+<li><a href="scenario.html" data-evt="open_demo" data-pt="Decisões de engenharia · EN">Engineering decisions · EN</a></li>
+</ul></div>
+<div class="group" id="lab"><h3 data-pt="Estudos de caso e laboratório">Case studies and lab</h3><ul>
+<li><a href="genai.html" data-pt="Sistemas com LLM">LLM systems</a></li>
+<li><a href="genai.html#agents" data-pt="Como a Iara usa ferramentas">How Iara uses tools</a></li>
+<li><a href="case-studies.html" data-pt="Estudos de caso">Case studies</a></li>
+<li><a href="lab.html" data-pt="Laboratório">Lab</a></li>
+<li><a href="lab.html#documents" data-pt="Documentos escaneados">Scanned documents</a></li>
+<li><a href="lab.html#models" data-pt="Modelagem do subsolo">Subsurface modelling</a></li>
+<li><a href="lab.html#prototype" data-pt="Protótipo de bancada (simulação)">Bench prototype (simulation)</a></li>
+</ul></div>
+<div class="group" id="open-water"><h3 data-pt="Pesquisa aberta">Open research</h3><p class="note" data-pt="Pesquisa preliminar. Sem revisão por profissional com registro.">Preliminary research. Not reviewed by a registered professional.</p><ul>
+<li><a href="https://resonanza.com.br/atlas/" data-pt="Atlas Água Brasil Aberto">Brazil Open Water Atlas</a></li>
+<li><a href="https://resonanza.com.br/#water" data-pt="Hidroquímica histórica">Historical water chemistry</a></li>
+<li><a href="https://resonanza.com.br/#heat" data-pt="Gradientes geotérmicos">Geothermal gradients</a></li>
+<li><a href="https://resonanza.com.br/atlas/docs/engineering.html" data-pt="Estudos de engenharia">Engineering case studies</a></li>
+<li><a href="https://resonanza.com.br/atlas/docs/potiguar.html" data-pt="Estudo Potiguar e Açu">Potiguar and Açu study</a></li>
+<li><a href="https://resonanza.com.br/atlas/docs/barcarena.html" data-pt="Estudo Barcarena e Pará">Barcarena and Pará study</a></li>
+<li><a href="https://resonanza.com.br/pesquisa/" data-pt="Validação e limites">Validation and limits</a></li>
+<li><a href="https://resonanza.com.br/orquestra/" data-pt="Sobre a Orquestra">About Orquestra</a></li>
+<li><a href="https://github.com/Resonanza/agua-brasil-aberto" data-pt="Código-fonte">Source code</a></li>
+<li><a href="https://github.com/Resonanza/agua-brasil-aberto/blob/main/data/potiguar-acu/acu_validation_summary.json" data-pt="Dados da validação">Validation data</a></li>
+</ul></div>
+<div class="group" id="other"><h3 data-pt="Outras ferramentas">Other tools</h3><ul>
+<li><a href="https://github.com/prinny2/statement-check" data-pt="Código do Statement Check">Statement Check code</a></li>
+<li><a href="https://github.com/Resonanza/lead-intelligence" data-pt="Código do LeadSolar">LeadSolar code</a></li>
+</ul></div>
 </div>
-
-<div class="g3" id="demo-sim-grid">
-<a class="card sim-card" data-cat="grounding" data-evt="open_demo" href="demos/answer-check/">
-<div class="demo-meta"><span class="demo-for">Orquestra · RAG</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Confira a fonte da resposta">Spot a wrong citation</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="O poço tem 84 m de profundidade. A água está a 18 m. Troque a citação e veja qual resposta a fonte sustenta.">The well is 84 m deep. The water level is 18 m. Change the citation and see which answer the evidence supports.</p>
-<div class="sim-case"><span data-pt="Texto 18 m">18 m claim</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Poço 84 m">84 m file</span><span class="sep" aria-hidden="true">→</span><span class="out bad" data-pt="Rejeitar">Reject</span></div>
-</a>
-
-<a class="card sim-card" data-cat="agents" data-evt="open_demo" href="demos/tool-review/">
-<div class="demo-meta"><span class="demo-for">Iara · TypeScript</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Teste a autorização do agente">Test an agent’s permissions</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Autorize uma anotação. Mude uma palavra ou troque o modelo. O agente simulado precisa pedir permissão de novo.">Approve a note, then change one word or switch models. The simulated agent has to ask again.</p>
-<div class="sim-case"><span data-pt="Aprovado">Approved</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="1 palavra mudou">1 word edited</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Revogado">Revoked</span></div>
-</a>
-
-<a class="card sim-card" data-cat="grounding" data-evt="open_demo" href="demos/clinic-replies/">
-<div class="demo-meta"><span class="demo-for">LeadBellus · Next.js</span><span class="demo-pill" data-pt="Fictício · PT / EN">Fictional · EN / PT</span></div>
-<h3><span data-pt="Revise uma resposta no WhatsApp">Review a WhatsApp reply</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Deixe a agenda sem informação. Peça a reescrita e veja qual resposta ainda promete a consulta às 14h.">Leave the schedule blank. Ask for a rewrite and see which reply still promises a 2 PM appointment.</p>
-<div class="sim-case"><span data-pt="Consulta 14h">2 PM slot</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Agenda vazia">No schedule</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Revisar">Rewrite</span></div>
-</a>
-
-<a class="card sim-card" data-cat="agents" data-evt="open_demo" href="demos/webhook-replay/">
-<div class="demo-meta"><span class="demo-for">LeadBellus · Node.js</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Repita um evento">Replay a webhook</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Repita um aviso de entrega e depois envie um evento atrasado. Veja quais atualizações o sistema ignora.">Send the same delivery update twice, then send an earlier status. Watch which events the handler skips.</p>
-<div class="sim-case"><span data-pt="Duplicado">Duplicate</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Atrasado">Out-of-order</span><span class="sep" aria-hidden="true">→</span><span class="out ok" data-pt="Ignorado">Skipped</span></div>
-</a>
-
-<a class="card sim-card" data-cat="rules" data-evt="open_demo" href="demos/lead-scoring/">
-<div class="demo-meta"><span class="demo-for">LeadSolar · FastAPI</span><span class="demo-pill" data-pt="Fictício · PT / EN">Fictional · EN / PT</span></div>
-<h3><span data-pt="Teste a pontuação de um lead">Test a lead score</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Marque “Telefone válido”. O cadastro passa de rejeitado para revisão, mas a nota continua 10/10.">Check “Valid phone number”. The lead moves from rejection to review while its score stays at 10/10.</p>
-<div class="sim-case"><span data-pt="Nota 10/10">Score 10/10</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Sem telefone">No phone</span><span class="sep" aria-hidden="true">→</span><span class="out bad" data-pt="Rejeitado">Rejected</span></div>
-</a>
-
-<a class="card sim-card" data-cat="rules" data-evt="open_demo" href="https://prinny2.github.io/statement-check/">
-<div class="demo-meta"><span class="demo-for">Statement Check</span><span class="demo-pill" data-pt="Sintético · 41 testes">Synthetic · 41 tests</span></div>
-<h3><span data-pt="Detecte um saldo divergente">Flag a mismatched balance</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Um depósito subiu de 1.380 para 7.380 num extrato sintético enquanto o saldo manteve +1.380. Compare as três amostras.">A deposit was altered from 1,380 to 7,380 on a synthetic bank statement while the balance only rose by 1,380. Compare all three samples.</p>
-<div class="sim-case"><span data-pt="1.380 → 7.380">1,380 → 7,380</span><span class="sep" aria-hidden="true">→</span><span class="ctx" data-pt="Saldo +1.380">Bal +1,380</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Sinalizado">Flagged</span></div>
-</a>
-</div>
-
-<details class="demo-more">
-<summary>
-<span class="demo-more-title">
-<b data-pt="4 simulações independentes">4 standalone simulations</b>
-<span data-pt="Atendimento, agenda, limite de detecção e triagem de vendas">Support fallback, booking checks, alert thresholds &amp; brief routing</span>
-</span>
-<span class="demo-more-right">
-<span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span>
-<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-</span>
-</summary>
-<div class="g2">
-<a class="card sim-card" data-evt="open_demo" href="demos/reply-review/">
-<div class="demo-meta"><span class="demo-for" data-pt="Independente · Atendimento">Standalone · Support</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Revisar uma resposta">Review a reply</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="O agente pode prometer uma entrega sem a previsão da transportadora? Teste uma reescrita e confira a resposta de segurança.">Can an agent promise delivery when the carrier feed goes down? Try one rewrite and inspect the fallback.</p>
-<div class="sim-case"><span data-pt="Sem previsão">No carrier ETA</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Resposta segura">Safe fallback</span></div>
-</a>
-
-<a class="card sim-card" data-evt="open_demo" href="demos/note-check/">
-<div class="demo-meta"><span class="demo-for" data-pt="Independente · Agenda">Standalone · Scheduling</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Conferir um agendamento">Check a booking</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Um pedido para as 10h virou uma confirmação. Altere a agenda e confira a fonte de cada afirmação.">A request for 10 AM turns into a confirmation. Change the calendar and trace each claim to its source.</p>
-<div class="sim-case"><span data-pt="Pedido 10h">10 AM request</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Checar fonte">Trace source</span></div>
-</a>
-
-<a class="card sim-card" data-evt="open_demo" href="demos/threshold-lab/">
-<div class="demo-meta"><span class="demo-for" data-pt="Independente · Detecção">Standalone · Detection</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Ajustar o limite de detecção">Tune an alert threshold</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Mude o limite de 65% para 88%. Veja quais alarmes falsos desaparecem e quais pessoas deixam de ser detectadas.">Raise the threshold from 65% to 88%. See which false alarms disappear and which people the system misses.</p>
-<div class="sim-case"><span>65% → 88%</span><span class="sep" aria-hidden="true">→</span><span class="out warn" data-pt="Precisão vs. cobertura">Precision vs. recall</span></div>
-</a>
-
-<a class="card sim-card" data-evt="open_demo" href="demos/lead-routing/">
-<div class="demo-meta"><span class="demo-for" data-pt="Independente · Vendas">Standalone · Sales</span><span class="demo-pill" data-pt="Fictício · EN">Fictional · EN</span></div>
-<h3><span data-pt="Triar uma proposta">Route a project brief</span> <span class="arr" aria-hidden="true">↗</span></h3>
-<p data-pt="Altere o orçamento ou o prazo, veja a regra que determinou o resultado e copie o resumo para a equipe.">Change the budget or deadline, inspect the rule that decided the outcome and copy the handoff.</p>
-<div class="sim-case"><span data-pt="Orçamento / prazo">Budget / deadline</span><span class="sep" aria-hidden="true">→</span><span class="out ok" data-pt="Resumo da regra">Rule handoff</span></div>
-</a>
-</div>
+<p class="note" data-pt="Também: a Iara, assistente de voz para macOS que pergunta antes de mudar algo, e um gerador de propostas em PDF em Python.">Also: Iara, a macOS voice assistant that asks before changing anything, and a PDF proposal engine in Python.</p>
 </details>
-</div>
 </div></section>
-<section id="projects" class="alt"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Projetos selecionados">Selected projects</span><h2 data-pt="Como verifico os &lt;em&gt;resultados&lt;/em&gt;">How I check the <em>results</em></h2></div>
-<div class="g3">
-<article class="card feat"><a class="project-cover" data-evt="open_demo" href="demos/source-audit/"><img src="assets/cover-ocr.jpg" width="1200" height="630" alt="Inspect the original water analysis report" data-pt-alt="Ver o laudo de água original"></a><span class="k">Python · Swift · OCR</span><h3>Orquestra</h3>
-<p data-pt="O OCR leu 209.591 mg/L de cloreto num laudo de 1983. O mesmo laudo trazia o valor em outra unidade. A conversão ajudou a confirmar a segunda leitura de 109.591 mg/L.">OCR read a chloride concentration of 209,591 mg/L on a 1983 lab sheet. The same sheet listed it in a second unit. Converting it helped confirm the corrected reading of 109,591 mg/L.</p>
-<a class="more" href="lab.html#documents" data-pt="Conferir o laudo original →">Inspect the original scan →</a>
-<a data-evt="open_demo" href="demos/answer-check/" data-pt="Testar uma citação em inglês →">Try the citation check →</a>
-<a href="genai.html#orquestra" data-pt="Resultados de 30 testes">Read the 30-case evaluation</a></article>
-<article class="card feat"><a class="project-cover" href="https://prinny2.github.io/statement-check/"><img src="assets/cover-statement.jpg" width="1200" height="630" alt="Compare three synthetic bank statements" data-pt-alt="Comparar três extratos fictícios"></a><span class="k">Python · Apple Vision</span><h3>Statement Check</h3>
-<p data-pt="Num extrato fictício, alterei um depósito de 1.380 para 7.380. Como o saldo só aumentou 1.380, o programa sinalizou a linha para revisão.">I changed a deposit from 1,380 to 7,380 on a synthetic bank statement. The balance only rose by 1,380. The checker flagged the row for review.</p>
-<a class="more" href="https://prinny2.github.io/statement-check/" data-pt="Comparar os três extratos →">Compare all three samples →</a>
-<a href="https://github.com/prinny2/statement-check" data-pt="Código Python e 41 testes">Python code and 41 tests</a></article>
-<article class="card feat" id="leadbellus"><a class="project-cover" href="genai.html#leadbellus"><img src="assets/cover-replies.jpg" width="1200" height="630" alt="See how clinic staff review AI drafts" data-pt-alt="Ver como a equipe revisa as respostas da IA"></a><span class="k">TypeScript · Next.js · LLMs</span><h3>LeadBellus</h3>
-<p data-pt="O sistema prepara respostas de WhatsApp para clínicas. Se o modelo inventa um preço ou horário, o código pede uma revisão. A equipe decide o que enviar.">I built a WhatsApp drafting tool for clinics. If a model invents a price or appointment time, the system requests a rewrite. Clinic staff decide what to send.</p>
-<a class="more" href="genai.html#leadbellus" data-pt="Ver as regras e os testes →">Read the checks and tests →</a>
-<a href="demos/clinic-replies/" data-evt="open_demo" data-pt="Revisar um rascunho →">Review a draft →</a>
-<a href="demos/webhook-replay/" data-evt="open_demo" data-pt="Testar eventos duplicados em inglês →">Test duplicate events →</a></article>
-</div></div></section>
-<section id="open-water"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="ResonAnza · Pesquisa aberta">ResonAnza · Open research</span><h2 data-pt="Atlas &lt;em&gt;Água Brasil Aberto&lt;/em&gt;">Brazil Open Subsurface <em>Water Atlas</em></h2><p class="lead" data-pt="Fundei a ResonAnza em Belém. No Atlas, reuni décadas de registros públicos de poços e dados de satélite. Dá para explorar o mapa ou seguir o caminho entre uma página escaneada e o resultado publicado.">I founded ResonAnza in Belém, Brazil. For the Atlas, I brought together decades of public well records and satellite data. Explore the map or follow the engineering work from a scanned page to a published result.</p></div>
-<figure class="fig card" style="margin-bottom:22px"><picture><source media="(max-width: 640px)" srcset="assets/acu-infographic-mobile.webp"><img src="assets/acu-infographic-1400.webp" srcset="assets/acu-infographic-1400.webp 1400w, assets/acu-infographic.webp 3000w" sizes="(min-width: 1280px) 1160px, 100vw" width="3000" height="850" alt="Açu aquifer, onshore Potiguar Basin: maps of depth to the top, preliminary thickness and 90% prediction interval, on a 1-km grid inferred from 451 oil-well records."></picture>
-<figcaption class="figcap"><span data-pt="Aquífero Açu, Bacia Potiguar em terra. Topos lidos de 451 poços, grade de 1 km inferida (erro mediano de 24 m até 10 km; 55–70 m entre 15 e 30 km; sem poços de validação além de 30 km; intervalo de predição de 90% com cobertura de 88,5%). Base e espessura são preliminares.">Açu aquifer, onshore Potiguar Basin. Tops read from 451 wells, 1-km grid inferred (24 m median error within 10 km; 55–70 m at 15–30 km; no validation wells beyond 30 km; 90% PI covered 88.5%). Base and thickness are preliminary.</span><a href="https://github.com/Resonanza/agua-brasil-aberto/blob/main/data/potiguar-acu/acu_validation_summary.json" data-pt="Dados da validação">Validation data</a></figcaption></figure>
 
-<div class="cta" style="margin:0 0 22px">
-<a class="btn p" href="https://resonanza.com.br/atlas/" data-pt="Explorar o mapa">Explore the map</a>
-<a class="btn p" href="https://resonanza.com.br/atlas/docs/engineering.html" data-pt="Estudos de engenharia">Engineering case studies</a>
-<a class="btn s" href="https://resonanza.com.br/atlas/docs/barcarena.html" data-pt="Estudo Barcarena e Pará">Barcarena &amp; Pará Study</a>
-<a class="btn s" href="https://resonanza.com.br/atlas/docs/potiguar.html" data-pt="Estudo Potiguar e Açu">Potiguar &amp; Açu Study</a>
-<a class="btn s" href="https://github.com/Resonanza/agua-brasil-aberto" data-pt="Repositório GitHub (AGPL-3.0 / CC BY-SA 4.0)">GitHub Repo (AGPL-3.0 / CC BY-SA 4.0)</a>
-</div>
-
-<div class="stats">
-<div class="stat card"><b data-pt="52.701">52,701</b><span data-pt="PDFs históricos da ANP inventariados na pesquisa">historical ANP PDFs in research inventory</span><span class="tag l" data-pt="Inventário">Inventory</span></div>
-<div class="stat card"><b data-pt="8.099">8,099</b><span data-pt="PDFs com dado estruturado extraído (17.856 linhas de água)">PDFs with extracted structured data (17,856 water rows)</span><span class="tag l" data-pt="Extraído">Extracted</span></div>
-<div class="stat card"><b>377 / 729</b><span data-pt="candidatos de OCR aceitos (360 corroborados por verificações estequiométricas; 352 na fila)">OCR review candidates accepted (360 corroborated by stoichiometric checks; 352 queued)</span><span class="tag c" data-pt="Auditado">Audited</span></div>
-<div class="stat card"><b data-pt="1.526">1,526</b><span data-pt="registros ANP × SIAGAS liberados (1.303 ≤1 km + 223 cedidos) em 44 bacias">released ANP × SIAGAS screening rows (1,303 ≤1 km + 223 ceded) across 44 basins</span><span class="tag c" data-pt="Triagem">Screening</span></div>
-<div class="stat card"><b data-pt="74.201">74,201</b><span data-pt="arquivos (286,6 GB) conferidos por SHA-256 na Azure ZRS (SP) + 121 suítes no Mac">files (286.6 GB) SHA-256 verified on Azure ZRS + 121 Mac test suites</span><span class="tag c" data-pt="Engenharia">Engineering</span></div>
-</div>
-
-<div class="front" style="margin-bottom:22px">
-<figure class="fig card" style="margin:0"><img src="assets/brazil-onshore-water-screening-map.png" loading="lazy" alt="Brazilian onshore oil and groundwater well screening across 26 states and 44 basins" data-pt-alt="Triagem de poços de petróleo em terra e de água subterrânea em 26 estados e 44 bacias"><figcaption class="figcap"><span data-pt="Ciência · Triagem nacional: 31.363 poços ANP × 157.282 poços SIAGAS em 26 estados e 44 bacias. Proximidade é triagem, não prova de contaminação.">Science · National screening: 31,363 ANP wells × 157,282 SIAGAS water wells across 26 states &amp; 44 basins. Proximity is triage only, not proof of contamination.</span></figcaption></figure>
-<figure class="fig card" style="margin:0"><img src="assets/engineering-architecture-and-benchmarks.png" loading="lazy" alt="Hybrid Mac and Azure architecture and OCR/LLM benchmark charts"><figcaption class="figcap"><span data-pt="Engenharia · Topologia híbrida Mac + Azure (zero portas abertas, SHA-256) e benchmarks reais de OCR (92,4% recall combinado) e Qwen3-4B LoRA.">Engineering · Hybrid Mac + Azure topology (zero open ports, SHA-256) plus real OCR benchmarks (92.4% union recall) and Qwen3-4B LoRA evals.</span></figcaption></figure>
-<figure class="fig card" style="margin:0"><img src="assets/para-barcarena-groundwater-public-data.png" loading="lazy" alt="Pará and Barcarena public SIAGAS groundwater wells, depth vs pH and municipal counts"><figcaption class="figcap"><span data-pt="Pará e Barcarena: 3.313 poços no Pará e 76 em Barcarena (20–252 m, pH médio 5,28, 51% sem aquífero informado); estação RIMAS prevista para Paragominas (2012) sem registro público de instalação na consulta WFS de dez/2026.">Pará &amp; Barcarena: 3,313 Pará wells and 76 in Barcarena (20–252 m, mean pH 5.28, 51% unlabeled aquifer); Paragominas's 2012 planned RIMAS station has no public record of installation in Dec 2026 WFS.</span></figcaption></figure>
-<figure class="fig card" style="margin:0"><img src="assets/acu_cross_section_ns.svg" loading="lazy" alt="Potiguar Basin real N-S geological cross-section of the Açu Aquifer"><figcaption class="figcap"><span data-pt="Bacia Potiguar · Seção geológica N–S real gerada de aquifero_acu.json (451 poços em validação cruzada espacial: 24 m até 10 km; 88,5% de cobertura).">Potiguar Basin · Real N–S cross-section plotted from aquifero_acu.json (451 wells under spatial cross-validation: 24 m within 10 km; 88.5% interval coverage).</span></figcaption></figure>
-</div>
-
-<div class="callout" style="margin-top:16px" data-pt="&lt;b&gt;Por que isso importa (ciência e engenharia):&lt;/b&gt; o Brasil tem décadas de informação geológica e hidrológica presa em formatos incompatíveis e PDFs antigos. Os 9 módulos do Atlas separam estritamente o que é medido, extraído, calculado, estimado e inferido, conectando cada estudo à sua arquitetura, validação e limites. A pesquisa publicada permanece separada da tecnologia proprietária e do trabalho confidencial da ResonAnza."><b>Why it matters (science &amp; engineering):</b> Brazil holds decades of geological and hydrological evidence trapped in incompatible registries and legacy scans. All 9 Atlas modules separate measured, extracted, calculated, estimated, and inferred claims and pair each study with its architecture, validation, and limits. The publicly released research is kept separate from ResonAnza's proprietary technology and confidential work.</div>
+<section id="stack"><div class="wrap">
+<h2 data-pt="Tecnologias">Skills</h2>
+<dl class="skills"><div><dt data-pt="Linguagens">Languages</dt><dd>Python, TypeScript, Swift, JavaScript, SQL</dd></div><div><dt data-pt="Dados e IA">Data and AI</dt><dd>OCR, RAG, kriging, pandas, Claude, OpenAI, Gemini, MLX</dd></div><div><dt data-pt="Produto">Product</dt><dd>FastAPI, Next.js, React, Node.js, PostgreSQL</dd></div><div><dt data-pt="Infraestrutura">Infrastructure</dt><dd>Azure, AWS, Terraform, Docker, GitHub Actions</dd></div></dl>
+<p class="note" data-pt="Cinco semestres de Engenharia de Produção na UEPA, sem concluir. Português nativo, inglês fluente.">Five semesters of Production Engineering at UEPA, not completed. Native Portuguese, fluent English.</p>
 </div></section>
-<section class="alt" id="orquestra"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Orquestra">Orquestra</span><h2 data-pt="O sistema que transforma registros públicos em valores &lt;em&gt;rastreáveis&lt;/em&gt;.">The system that turns public records into <em>traceable</em> values.</h2><p class="lead" data-pt="Projetei e construí com agentes de IA que programam; os requisitos, os testes e as regras de aceite são meus. Seis etapas, todas repetíveis.">I designed it and built it with AI coding agents; I set the requirements, the tests and the merge rules. Six stages, each one repeatable.</p></div>
-<ol class="pipe"><li class="card"><h3 data-pt="Coletar">Collect</h3><p data-pt="Cadastros públicos e pastas de poço, guardados com a origem.">Public registries and well folders, kept with their origin.</p></li><li class="card"><h3 data-pt="Ler">Read</h3><p data-pt="Páginas escaneadas viram texto por OCR, com arquivo e página.">Scanned pages become text by OCR, keeping file and page.</p></li><li class="card"><h3 data-pt="Extrair">Extract</h3><p data-pt="Topos de formação, revestimento, cimento, temperatura e análises de água.">Formation tops, casing, cement, temperature and water analyses.</p></li><li class="card"><h3 data-pt="Conferir">Check</h3><p data-pt="Unidades, balanço iônico, releitura da página, revisão humana.">Units, ionic balance, rereading the page, human review.</p></li><li class="card"><h3 data-pt="Validar espacialmente">Spatial CV</h3><p data-pt="Esconde blocos inteiros de 15 km, prevê e compara.">Hide whole 15-km blocks, predict them, compare.</p></li><li class="card"><h3 data-pt="Reportar">Report</h3><p data-pt="Mapas e fichas em que cada número leva seu selo.">Maps and well sheets where every number carries its label.</p></li></ol><div class="g3" style="margin-top:22px"><div class="card feat"><h3 data-pt="App no Mac e painel web">Mac app and web atlas</h3><p data-pt="App nativo em Swift e atlas web público: mapa de poços de petróleo e de água, ficha por poço e acompanhamento de tarefas.">A native Swift app plus a public web atlas: map of oil and water wells, well-by-well records and live pipeline status.</p></div><div class="card feat"><h3 data-pt="Rotinas que se refazem sozinhas">Pipelines that rerun themselves</h3><p data-pt="Tarefas em Python agendadas com launchd que baixam, fazem OCR, refazem a validação espacial e redesenham os mapas.">Python jobs scheduled with launchd that download, OCR, rerun spatial cross-validation and rebuild the maps.</p></div><div class="card feat"><h3 data-pt="Geoestatística e LLMs">Geostatistics and LLMs</h3><p data-pt="Krigagem e gradient boosting com intervalo por célula; modelos locais e em nuvem para ler documentos, com verificação determinística do que devolvem.">Kriging and gradient boosting with a prediction interval per cell; local and cloud language models to read documents, with deterministic checks on what they return.</p></div></div><p style="margin-top:18px"><a href="demos/source-audit/" data-evt="open_demo" data-pt="Testar o OCR">Try the OCR demo</a> · <a href="demos/answer-check/" data-evt="open_demo" data-pt="Conferir uma citação">Check a citation</a> · <a href="https://resonanza.com.br/orquestra/" data-pt="Descrição pública da Orquestra">Public description of Orquestra</a> &middot; <a href="https://resonanza.com.br/atlas/docs/engineering.html" data-pt="Arquitetura e 9 casos de engenharia">Architecture &amp; 9 engineering case studies</a></p></div></section>
-<section id="resonanza"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="ResonAnza">ResonAnza</span><h2 data-pt="Geociência aplicada à &lt;em&gt;água&lt;/em&gt;, à energia e à integridade de poços.">Applied geoscience for <em>water</em>, energy and well integrity.</h2><p class="lead" data-pt="Décadas de registros públicos de exploração de petróleo, cruzados com 157.282 poços de água públicos. O selo diz até onde cada linha foi testada.">Decades of public oil-exploration records, cross-checked with 157,282 public water wells. The stage label says how far each line has been tested.</p></div>
-<div class="front"><a class="card" href="https://resonanza.com.br/atlas/"><span class="n" data-pt="1.303">1,303</span><h3 data-pt="Triagem de campos maduros">Screening of mature oil fields</h3><span class='stage ok' data-pt="Triagem operacional">Operational screening</span><p data-pt="Poços abandonados ou de injeção a até 1 km de água doce. Lista de verificação, não veredito.">Abandoned or injection wells within 1 km of fresh water. A list for verification, not a verdict.</p></a><a class="card" href="https://resonanza.com.br/atlas/docs/potiguar.html"><span class="n" data-pt="24 m">24 m</span><h3 data-pt="Onde está o aquífero e a que profundidade">Where the aquifer is, and how deep</h3><span class='stage val' data-pt="Validação cruzada espacial (≤10 km); base preliminar">Spatial CV (≤10 km); base preliminary</span><p data-pt="451 poços em 22.232 células: 24 m até 10 km, 55–70 m (15–30 km), sem validação além de 30 km. O intervalo de predição de 90% cobriu 88,5% (399/451).">451 wells on 22,232 cells: 24 m within 10 km, 55–70 m (15–30 km), unvalidated beyond 30 km. The 90% prediction interval covered 88.5% (399/451).</p></a><a class="card" href="https://resonanza.com.br/#water"><span class="n" data-pt="6.983">6,983</span><h3 data-pt="Hidroquímica histórica">Historical water chemistry</h3><span class='stage pre' data-pt="Extraído, sem revisão">Extracted, not reviewed</span><p data-pt="Laudos reconstruídos de 1.735 poços (510 com balanço ≤5%), cada um com arquivo e página. Ainda sem revisão por profissional com registro.">Rebuilt lab records from 1,735 wells (510 within ≤5% charge balance), each with file and page. Not yet reviewed by a registered professional.</p></a><a class="card" href="https://resonanza.com.br/#heat"><span class="n" data-pt="26–29 °C/km">26–29 °C/km</span><h3 data-pt="Gradientes geotérmicos">Geothermal gradients</h3><span class='stage pre' data-pt="Preliminar">Preliminary</span><p data-pt="De 2.918 poços após controle de qualidade em 20 bacias terrestres (11 Horner multi-corrida separados de BHT cru).">From 2,918 wells after quality control across 20 onshore basins (11 multi-run Horner kept separate from raw BHT).</p></a></div><div class="gap" style="margin-top:28px"><figure class="fig card mapa" style="margin:0"><img src="assets/proximity-map.webp" width="976" height="900" loading="lazy" alt="Map of eastern Brazil with onshore oil wells that have a fresh-water well within 1 km."></figure>
-<div><h3 data-pt="Honestidade por construção">Honest by design</h3>
-<p class="lead" style="margin-top:12px" data-pt="Cada valor é marcado como medido, extraído, calculado, estimado, inferido ou simulado. O que foi testado e não se sustentou fica registrado.">Every value is labelled as measured, extracted, calculated, estimated, inferred or simulated. What was tested and did not hold stays on record.</p>
-<div class="callout" data-pt="&lt;b&gt;Exemplo.&lt;/b&gt; Só 67 de 447 poços que atravessam o topo do aquífero têm revestimento documentado abaixo dele. É lacuna de documentação, não evidência de contaminação."><b>Example.</b> Only 67 of 447 wells crossing the aquifer top have casing documented below it. That is a documentation gap, not evidence of contamination.</div>
-<p style="margin-top:14px"><a href="https://resonanza.com.br/pesquisa/" data-pt="Pesquisa, validação e limitações">Research, validation and limitations</a></p></div></div></div></section>
-<section class="alt" id="lab"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Laboratório">Lab</span><h2 data-pt="Documentos, modelos e um &lt;em&gt;protótipo&lt;/em&gt;.">Documents, models and a <em>prototype</em>.</h2></div>
-<div class="front labc"><a class="card" href="lab.html#documents"><img src="assets/ocr-lab-table.webp" width="1503" height="837" loading="lazy" alt="Scanned lab table from 1983" data-pt-alt="Tabela de laudo escaneada de 1983"><h3 data-pt="Leitura de documentos escaneados">Reading scanned documents</h3><p data-pt="Um dígito errado num laudo de 1983, denunciado pela própria conta do laudo.">One wrong digit in a 1983 form, caught by the form’s own arithmetic.</p></a><a class="card" href="lab.html#models"><img src="assets/acu-depth.webp" width="880" height="495" loading="lazy" alt="Map of the depth to the top of the Açu aquifer" data-pt-alt="Mapa da profundidade do topo do aquífero Açu"><h3 data-pt="Modelagem do subsolo">Modelling the subsurface</h3><p data-pt="Veja como o erro da previsão cresce com a distância até o poço mais próximo.">See how prediction errors grow with distance from the nearest well.</p></a><a class="card" href="lab.html#prototype"><img src="assets/rz01-bench-3d.webp" width="1390" height="620" loading="lazy" alt="3D model of a sand-bed flow bench" data-pt-alt="Modelo 3D de uma bancada de fluxo em areia"><h3 data-pt="Um protótipo em simulação">A prototype in simulation</h3><p data-pt="Uma bancada de fluxo em areia num app nativo para Mac. Ainda não construída.">A sand-bed flow bench in a native Mac app. Not built yet.</p></a></div></div></section>
-<section id="other"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Outros projetos">Other work</span><h2 data-pt="Outras ferramentas">More tools</h2></div>
-<div class="g3"><div class="card feat"><h3>LeadSolar Intelligence</h3><p data-pt="Qualificação de leads para instaladores solares: regras em Python que explicam cada decisão, com camada de LLM em FastAPI.">Lead qualification for solar installers: a Python rules engine that explains each decision, with a FastAPI LLM layer.</p><a class="more" href="demos/lead-scoring/" data-evt="open_demo" data-pt="Testar a qualificação →">Try lead scoring →</a><p data-pt="&lt;a href=&quot;https://github.com/Resonanza/lead-intelligence&quot;&gt;Código público&lt;/a&gt;"><a href="https://github.com/Resonanza/lead-intelligence">Public code</a></p></div><div class="card feat"><h3 data-pt="Iara">Iara</h3><p data-pt="Assistente de voz para macOS em TypeScript. Pergunta antes de mudar qualquer coisa.">A voice assistant for macOS in TypeScript. Asks before changing anything.</p><a class="more" href="demos/tool-review/" data-evt="open_demo" data-pt="Testar permissões em inglês →">Try the approval simulation →</a><a href="genai.html#agents" data-pt="Como a Iara usa ferramentas">How Iara uses tools</a></div><div class="card feat"><h3 data-pt="Motor de PDFs">PDF engine</h3><p data-pt="Um comando transforma um arquivo YAML em proposta com a marca. Python, Jinja e Playwright.">One command turns a YAML file into a branded proposal. Python, Jinja and Playwright.</p></div></div><p style="margin-top:18px"><a href="genai.html" data-pt="Sistemas com LLM: arquitetura, avaliação e limites">LLM systems: architecture, evaluations and limits</a> &middot; <a href="case-studies.html" data-pt="Estudos de caso">Case studies</a></p></div></section>
-<section class="alt" id="stack"><div class="wrap">
-<div class="sec-h"><span class="eyebrow" data-pt="Tecnologias">Stack</span><h2 data-pt="Ferramentas que uso">Tools I use</h2></div>
-<div class="g3"><div class="card feat"><h3 data-pt="Linguagens">Languages</h3><p>Python, TypeScript, Swift, JavaScript, SQL</p></div><div class="card feat"><h3 data-pt="Dados e modelos">Data and models</h3><p>pandas, NumPy, SciPy, kriging, Gaussian processes, OCR</p></div><div class="card feat"><h3 data-pt="IA">AI</h3><p>RAG, BM25, Pydantic, Claude, OpenAI, Gemini, Ollama, MLX</p></div><div class="card feat"><h3 data-pt="Produto">Product</h3><p>Next.js, React, Node.js, FastAPI, Tailwind</p></div><div class="card feat"><h3 data-pt="Bancos de dados">Data stores</h3><p>PostgreSQL, Supabase, Firestore, SQLite</p></div><div class="card feat"><h3 data-pt="Infraestrutura">Infrastructure</h3><p>Azure, Terraform, AWS, Google Cloud Run, Docker, Caddy, GitHub Actions</p></div></div><p class="note-s" data-pt="Cursei cinco semestres de Engenharia de Produção na UEPA, de onde vêm a matemática e a física, e saí antes de concluir. Português é minha língua materna e falo inglês fluente.">I studied Production Engineering at UEPA for five semesters, which is where the math and physics come from, and left before finishing. Portuguese is my first language, and I speak English fluently.</p></div></section>
-<section id="contact"><div class="wrap"><div class="cta-band card"><h2 data-pt="Vamos conversar.">Let's talk.</h2>
-<p class="lead" data-pt="Quer discutir um projeto ou uma decisão de arquitetura? Fale comigo em português ou inglês.">Have a question about a project or an engineering decision? Write to me in English or Portuguese.</p>
-<div class="cta"><a class="btn p" href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a><a class="btn s" href="https://www.linkedin.com/in/viniciuspaesfreire/">LinkedIn</a><a class="btn s" href="https://github.com/prinny2">GitHub</a><a class="btn s" href="https://wa.me/5591992875776">WhatsApp</a><a class="btn s" href="mailto:contato@resonanza.com.br">ResonAnza</a></div></div></div></section>
+
+<section id="contact"><div class="wrap">
+<h2 data-pt="Vamos &lt;em&gt;conversar&lt;/em&gt;.">Let's <em>talk</em>.</h2>
+<a class="mail" href="mailto:vpaes.freire02@gmail.com">vpaes.freire02@gmail.com</a>
+<div class="cta"><a href="vinicius-freire-resume.pdf" data-pt="Currículo (PDF)">Résumé (PDF)</a><a href="https://www.linkedin.com/in/viniciuspaesfreire/">LinkedIn</a><a href="https://github.com/prinny2">GitHub</a><a href="https://wa.me/5591992875776">WhatsApp</a><a href="mailto:contato@resonanza.com.br">ResonAnza</a></div>
+</div></section>
 </main>
-<footer><div class="wrap"><div class="foot-b"><span data-pt="© 2026 Vinícius Freire · Belém/PA, Brasil">© 2026 Vinícius Freire · Belém/PA, Brazil</span><span data-pt="Números de 24/12/2026. Pesquisa preliminar é identificada como tal.">Figures as of 24 Dec 2026. Preliminary research is labelled as such.</span></div></div></footer>
+<footer><div class="wrap"><div class="foot-b"><span data-pt="© 2026 Vinícius Freire · Belém/PA, Brasil">© 2026 Vinícius Freire · Belém/PA, Brazil</span><span data-pt="Números de 24/12/2026.">Figures as of 24 Dec 2026.</span></div></div></footer>
 <script src="assets/site.js?v=lang2" defer></script>
+<script src="assets/home.js" defer></script>
+<script src="assets/demos-filter.js" defer></script>
 </body>
 </html>
