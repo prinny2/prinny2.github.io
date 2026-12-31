@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="/favicon.png">
-<title>Engineering decisions · Vinícius Freire</title>
+<title>Failure scenarios and design choices · Vinícius Freire</title>
+<link rel="canonical" href="https://prinny2.github.io/scenario.html">
 <meta name="description" content="Try a small failure scenario, then see the engineering pattern that informed it.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5ee;color:#112e27;font:17px/1.48 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}
@@ -26,7 +27,6 @@ const scenarios=[["crm","CRM integrations","Which CRM record gets the update?","
 const by=id=>document.getElementById(id);
 function show(){
  const [key,area,title,intro,facts,labels,notes,success,explain,path,link]=scenarios.find(row=>row[0]===location.hash.slice(1))||scenarios[0];
- document.title=area+' · Vinícius Freire';
  for (const [id,t] of Object.entries({category:area,title,intro,first:labels[0],second:labels[1],next:link+' →'}))by(id).textContent=t;
  by('next').href='demos/'+path+'/';
  by('facts').replaceChildren(...facts.map(t=>{const item=document.createElement('span');item.textContent=t;return item}));
