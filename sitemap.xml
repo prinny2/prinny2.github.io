@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://prinny2.github.io/</loc></url>
+  <url><loc>https://prinny2.github.io/case-studies.html</loc></url>
+  <url><loc>https://prinny2.github.io/genai.html</loc></url>
+  <url><loc>https://prinny2.github.io/lab.html</loc></url>
+  <url><loc>https://prinny2.github.io/panorama.html</loc></url>
+  <url><loc>https://prinny2.github.io/panorama-native.html</loc></url>
+  <url><loc>https://prinny2.github.io/scenario.html</loc></url>
+  <url><loc>https://prinny2.github.io/demos/answer-check/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/clinic-replies/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/lead-routing/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/lead-scoring/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/note-check/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/reply-review/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/source-audit/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/threshold-lab/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/tool-review/</loc></url>
+  <url><loc>https://prinny2.github.io/demos/webhook-replay/</loc></url>
+</urlset>
