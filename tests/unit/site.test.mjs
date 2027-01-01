@@ -88,6 +88,15 @@ test('enquanto houver preço não aprovado, a prévia avisa', () => {
 test('sitemap lista as páginas e o robots aponta para ele', () => {
   const sm = readFileSync(join(raiz, 'sitemap.xml'), 'utf8');
   for (const [c] of conteudo) assert.ok(sm.includes(`<loc>https://prinny2.github.io${c}</loc>`), `sitemap sem ${c}`);
+  for (const c of ['/en/', '/case-studies.html', '/genai.html', '/lab.html', '/panorama.html',
+    '/panorama-native.html', '/scenario.html', '/demos/answer-check/', '/demos/clinic-replies/',
+    '/demos/lead-routing/', '/demos/lead-scoring/', '/demos/note-check/', '/demos/reply-review/',
+    '/demos/source-audit/', '/demos/threshold-lab/', '/demos/tool-review/', '/demos/webhook-replay/',
+    '/statement-check/']) {
+    assert.ok(sm.includes(`<loc>https://prinny2.github.io${c}</loc>`), `sitemap sem ${c}`);
+  }
+  const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(urls).size, urls.length, 'sitemap contém URLs repetidas');
   assert.ok(readFileSync(join(raiz, 'robots.txt'), 'utf8').includes('Sitemap: https://prinny2.github.io/sitemap.xml'));
 });
 
@@ -105,6 +114,7 @@ test('o portfólio em inglês e os PDFs continuam nos mesmos endereços', () => 
 test('o portfólio atualizado funciona em /en/', () => {
   const html = readFileSync(join(raiz, 'en/index.html'), 'utf8');
   assert.equal(tag(html, /<link rel="canonical" href="([^"]+)">/), 'https://prinny2.github.io/en/');
+  assert.ok(html.includes('SIAGAS water points with pH or conductivity on record'));
   assert.ok(html.includes('Orquestra'));
   assert.ok(html.includes('../demos/lead-routing/'));
   for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {

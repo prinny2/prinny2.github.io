@@ -40,10 +40,17 @@ for (const [caminho, fn] of paginas) {
 if (!previa) {
   const hoje = new Date().toISOString().slice(0, 10);
   const urls = gerados.filter((c) => !c.endsWith('.html')).concat(['/en/']);
+  const portfolio = [
+    '/case-studies.html', '/genai.html', '/lab.html', '/panorama.html', '/panorama-native.html', '/scenario.html',
+    '/demos/answer-check/', '/demos/clinic-replies/', '/demos/lead-routing/', '/demos/lead-scoring/',
+    '/demos/note-check/', '/demos/reply-review/', '/demos/source-audit/', '/demos/threshold-lab/',
+    '/demos/tool-review/', '/demos/webhook-replay/', '/statement-check/'
+  ];
   writeFileSync(
     join(saida, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((u) => `  <url><loc>${site.baseUrl}${u}</loc><lastmod>${hoje}</lastmod></url>`)
+      .concat(portfolio.map((u) => `  <url><loc>${site.baseUrl}${u}</loc></url>`))
       .join('\n')}\n</urlset>\n`
   );
   writeFileSync(join(saida, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /scripts/\nDisallow: /tests/\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
