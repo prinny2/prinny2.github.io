@@ -27,7 +27,7 @@ a,button{color:#80ffd6;text-underline-offset:4px}header button{background:none;b
 <script defer src="assets/panorama.js"></script>
 <script defer src="assets/vf-metrics.js" data-page="home"></script></head>
 <body><main>
-<header><a href="./">Vinícius Freire</a><button id="lang" type="button" data-pt="English">Português</button></header>
+<header><a href="en/">Vinícius Freire</a><button id="lang" type="button" data-pt="English">Português</button></header>
 <article id="panorama" aria-labelledby="pw-title"><div>
 <strong>PANORAMA / SWIFT + METAL</strong>
 <h1 id="pw-title" data-pt="O site está no ar. E os dados?">The site is live. Is the data fresh?</h1>
@@ -48,7 +48,7 @@ a,button{color:#80ffd6;text-underline-offset:4px}header button{background:none;b
 <small id="explain">New scans reach the site. Switch off the Mac to test this setup.</small>
 </div><button type="button" id="pw-reset" data-pt="Reiniciar">Reset simulation</button>
 </div></article>
-<footer><span data-pt="Simulação fictícia baseada no meu app para macOS.">Fictional pipeline based on my macOS app.</span><a href="./#demos" data-pt="Ver mais demos →">Explore my other demos →</a></footer>
+<footer><span data-pt="Simulação fictícia baseada no meu app para macOS.">Fictional pipeline based on my macOS app.</span><a href="en/#demos" data-pt="Ver mais demos →">Explore my other demos →</a></footer>
 </main><script>
 const translations = [...document.querySelectorAll('[data-pt]')].map(el=>[el,el.textContent]);
 function initialPortuguese(){
@@ -59,7 +59,7 @@ function initialPortuguese(){
 function syncLanguage(pt,changed){
  const code=pt?'pt':'en',url=new URL(location.href);
  document.documentElement.lang=pt?'pt-BR':'en';
- document.querySelector('header a').href='./?lang='+code;
+ document.querySelector('header a').href='en/?lang='+code;
  if(changed||url.searchParams.get('lang')===code){
   try{localStorage.setItem('rz-lang',code)}catch{}
  }
@@ -70,7 +70,7 @@ function syncLanguage(pt,changed){
 }
 function setLanguage(pt,changed=false){
  syncLanguage(pt,changed);
- document.querySelector('footer a').href='./?lang='+(pt?'pt':'en')+'#demos';
+ document.querySelector('footer a').href='en/?lang='+(pt?'pt':'en')+'#demos';
  for (const [el,en] of translations) el.textContent=pt?el.dataset.pt:en;
 }
 document.getElementById('lang').onclick=()=>setLanguage(document.documentElement.lang==='en',true);

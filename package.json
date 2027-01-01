@@ -1,0 +1,26 @@
+{
+  "name": "vinicius-freire-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site comercial de Vinícius Freire. Site estático gerado por um script Node sem dependências.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:producao": "node scripts/build.mjs --producao",
+    "previa": "node scripts/build.mjs --previa _previa",
+    "servir": "python3 -m http.server 8080",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "verificar": "npm run build && npm test && npm run test:integracao",
+    "test:integracao": "node --test tests/integracao/*.test.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.49.1",
+    "axe-core": "4.10.2",
+    "jsdom": "25.0.1"
+  }
+}

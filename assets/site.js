@@ -19,7 +19,7 @@
   });
   d.querySelectorAll('a[href]').forEach(function(a){
    var href=a.getAttribute('href');
-   if(!/^(?:\.\/|\/|lab\.html|panorama-native\.html|demos\/(?:clinic-replies|lead-scoring)\/)(?:[?#]|$)/.test(href))return;
+   if(!/^(?:\.\/|\/en\/|en\/|(?:\.\.\/)?(?:lab\.html|panorama-native\.html|demos\/(?:clinic-replies|lead-scoring)\/))(?:[?#]|$)/.test(href))return;
    var link=new URL(href,location.href);
    link.searchParams.set('lang',l);
    a.setAttribute('href',href.split(/[?#]/)[0]+link.search+link.hash);

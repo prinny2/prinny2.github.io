@@ -1,0 +1,20 @@
+{
+  "nome": "Vinícius Freire",
+  "titulo": "Desenvolvedor independente de software e soluções tecnológicas",
+  "cidade": "Belém",
+  "estado": "PA",
+  "pais": "BR",
+  "baseUrl": "https://prinny2.github.io",
+  "idioma": "pt-BR",
+  "whatsapp": "5591992875776",
+  "whatsappExibicao": "(91) 99287-5776",
+  "email": "vpaes.freire02@gmail.com",
+  "atendimento": "Segunda a sexta, das 9h às 18h (horário de Belém). Respondo pedidos de orçamento em até 1 dia útil.",
+  "links": {
+    "github": "https://github.com/prinny2",
+    "linkedin": "https://www.linkedin.com/in/viniciuspaesfreire/",
+    "portfolioIngles": "/en/",
+    "resonanza": "https://resonanza.com.br"
+  },
+  "imagemCompartilhamento": "/assets/img/og.jpg"
+}

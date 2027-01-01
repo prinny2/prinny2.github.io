@@ -29,7 +29,7 @@ figcaption{margin-top:12px;font-size:16px;min-height:3.1em}aside{padding-block:2
 .play{display:block;width:fit-content;background:#88f4d1;color:#051a15;font-weight:700;text-decoration:none;padding:12px 16px;margin:14px 0;border-radius:10px}.play:hover{background:#b4ffe6}
 </style></head><body>
 <main>
-<header><a href="./">← Vinícius Freire</a><button type="button" id="lang">Português</button></header>
+<header><a href="en/">← Vinícius Freire</a><button type="button" id="lang">Português</button></header>
 <article><div>
 <small>PANORAMA / macOS · SWIFT + METAL</small>
 <h1 data-pt="Como retomo o fio da meada">How I pick up where I left off</h1>
@@ -67,7 +67,7 @@ function initialPortuguese(){
 function syncLanguage(pt,changed){
  const code=pt?'pt':'en',url=new URL(location.href);
  document.documentElement.lang=pt?'pt-BR':'en';
- document.querySelector('header a').href='./?lang='+code;
+ document.querySelector('header a').href='en/?lang='+code;
  if(changed||url.searchParams.get('lang')===code){
   try{localStorage.setItem('rz-lang',code)}catch{}
  }
