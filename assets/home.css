@@ -123,3 +123,25 @@ section{padding:clamp(48px,7vw,96px) 0;border-top:0;scroll-margin-top:0}
 .mail{display:inline-block;margin:20px 0 4px;font:400 clamp(24px,4.6vw,52px)/1.2 var(--serif);overflow-wrap:anywhere}
 #contact .cta{gap:4px 24px;margin-top:10px}
 #contact .cta a{min-height:44px;display:inline-flex;align-items:center}
+
+/* video feature and services page */
+.feature-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.feature h2{margin:12px 0 16px}.feature .note{margin-top:14px;max-width:56ch}.feature .links{margin-top:10px}
+.clip{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line2);background:#03100d}
+.svc-hero{padding-bottom:clamp(20px,3vw,36px)}
+.svc-hero h1{font-size:clamp(52px,8.4vw,116px);line-height:.94;letter-spacing:-.02em;margin:16px 0 20px;max-width:12ch}
+.svc-hero .cta{gap:10px;margin-top:24px}
+.wide-clip{aspect-ratio:16/9;object-fit:cover}
+.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(16px,3.4vw,48px);padding:clamp(24px,3vw,38px) 0;border-top:1px solid var(--line2)}
+.svc h3{font:400 clamp(28px,3vw,40px)/1.08 var(--serif)}
+.svc p{color:var(--mut);max-width:48ch}.svc .ex{font-size:15px;color:var(--mut)}
+.svc .ex b{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--agua);margin-bottom:6px}
+.svc .ex a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.go-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:30px 0 0;padding:0;list-style:none}
+.go-steps li{border-top:2px solid var(--agua);padding-top:14px}.go-steps h3{margin-bottom:6px}.go-steps p{font-size:15px;color:var(--mut)}
+.ally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.ally div{border-top:2px solid var(--panel-accent);padding-top:14px}.ally h3{margin-bottom:6px}.ally p{color:var(--panel-mut);font-size:15px;line-height:1.5}
+.panel.one{display:block}.panel.one .btn{margin-top:26px}
+#contact .lead{margin-top:14px}
+@media(max-width:900px){.feature-g,.svc{grid-template-columns:1fr}.go-steps{grid-template-columns:1fr 1fr}.ally{grid-template-columns:1fr}.feature .clip{max-width:460px}}
+@media(max-width:560px){.go-steps{grid-template-columns:1fr}.svc-hero .btn{width:100%;justify-content:center}}
